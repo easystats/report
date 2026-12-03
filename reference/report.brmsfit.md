@@ -110,15 +110,15 @@ r
 #>   - The effect of b Intercept (Median = 19.90, 95% CI [9.42, 30.61]) has a 99.67%
 #> probability of being positive (> 0), 99.67% of being significant (> 0.30), and
 #> 99.67% of being large (> 1.81). The estimation successfully converged (Rhat =
-#> 1.003)
+#> 1.003) but the indices are unreliable (ESS = 428)
 #>   - The effect of b qsec (Median = 0.92, 95% CI [0.37, 1.48]) has a 99.83%
 #> probability of being positive (> 0), 98.83% of being significant (> 0.30), and
 #> 0.33% of being large (> 1.81). The estimation successfully converged (Rhat =
-#> 1.009)
+#> 1.009) but the indices are unreliable (ESS = 455)
 #>   - The effect of b wt (Median = -5.09, 95% CI [-6.14, -4.12]) has a 100.00%
 #> probability of being negative (< 0), 100.00% of being significant (< -0.30),
 #> and 100.00% of being large (< -1.81). The estimation successfully converged
-#> (Rhat = 1.008)
+#> (Rhat = 1.008) but the indices are unreliable (ESS = 357)
 #> 
 #> Following the Sequential Effect eXistence and sIgnificance Testing (SEXIT)
 #> framework, we report the median of the posterior distribution and its 95% CI
@@ -137,7 +137,8 @@ summary(r)
 #> 
 #>   - The effect of b Intercept (Median = 19.90, 95% CI [9.42, 30.61]) has 99.67%,
 #> 99.67% and 99.67% probability of being positive (> 0), significant (> 0.30) and
-#> large (> 1.81). The estimation successfully converged (Rhat = 1.003)
+#> large (> 1.81). The estimation successfully converged (Rhat = 1.003) but the
+#> indices are unreliable (ESS = 428)
 #>   - The effect of b qsec (Median = 0.92, 95% CI [0.37, 1.48]) has 99.83%, 98.83%
 #> and 0.33% probability of being positive (> 0), significant (> 0.30) and large
 #> (> 1.81)NANA

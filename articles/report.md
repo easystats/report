@@ -213,13 +213,13 @@ And its close cousin ANOVA is also covered by `report`:
 [`report`](https://easystats.github.io/report/reference/report.md)`(``model``)`\
 `# We fitted a linear mixed model (estimated using REML and`\
 `# nloptwrap optimizer) to predict Reaction with Days`\
-`# (formula: Reaction ~ Days). The model included Days as`\
-`# random effects (formula: ~Days | Subject). The model's`\
-`# total explanatory power is substantial (conditional R2 =`\
-`# 0.80) and the part related to the fixed effects alone`\
-`# (marginal R2) is of 0.28. The model's intercept,`\
-`# corresponding to Days = 0, is at 251.41 (95% CI [237.94,`\
-`# 264.87], t(174) = 36.84, p < .001). Within this model:`\
+`# (formula: Reaction ~ Days). The model included Subject as`\
+`# random effect (formula: ~Days | Subject). The model's total`\
+`# explanatory power is substantial (conditional R2 = 0.80)`\
+`# and the part related to the fixed effects alone (marginal`\
+`# R2) is of 0.28. The model's intercept, corresponding to`\
+`# Days = 0, is at 251.41 (95% CI [237.94, 264.87], t(174) =`\
+`# 36.84, p < .001). Within this model:`\
 `# `\
 `#   - The effect of Days is statistically significant and`\
 `# positive (beta = 10.47, 95% CI [7.42, 13.52], t(174) =`\

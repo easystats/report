@@ -101,11 +101,11 @@ r
 #>   - The effect of qsec (Median = 0.93, 95% CI [0.42, 1.48]) has a 100.00%
 #> probability of being positive (> 0), 99.50% of being significant (> 0.30), and
 #> 0.40% of being large (> 1.81). The estimation successfully converged (Rhat =
-#> 1.001)
+#> 1.001) but the indices are unreliable (ESS = 513)
 #>   - The effect of wt (Median = -5.04, 95% CI [-5.96, -4.10]) has a 100.00%
 #> probability of being negative (< 0), 100.00% of being significant (< -0.30),
 #> and 100.00% of being large (< -1.81). The estimation successfully converged
-#> (Rhat = 1.000)
+#> (Rhat = 1.000) but the indices are unreliable (ESS = 732)
 #> 
 #> Following the Sequential Effect eXistence and sIgnificance Testing (SEXIT)
 #> framework, we report the median of the posterior distribution and its 95% CI

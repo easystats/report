@@ -46,7 +46,7 @@ r
 #> 2026), rstanarm (version 2.32.2; Goodrich B et al., 2025), performance (version
 #> 0.20.0; Lüdecke D et al., 2021), bayestestR (version 0.20.0; Makowski D et al.,
 #> 2019), modelbased (version 0.19.0; Makowski D et al., 2025), report (version
-#> 0.6.4; Makowski D et al., 2023), BayesFactor (version 0.9.12.4.8; Morey R,
+#> 0.6.4.5; Makowski D et al., 2023), BayesFactor (version 0.9.12.4.8; Morey R,
 #> Rouder J, 2026), coda (version 0.19.4.1; Plummer M et al., 2006), lavaan
 #> (version 0.7.3; Rosseel Y et al., 2026) and dplyr (version 1.2.1; Wickham H et
 #> al., 2026).
@@ -131,7 +131,7 @@ summary(r)
 #> The analysis was done using the R Statistical language (v4.6.2; R Core Team,
 #> 2026) on Ubuntu 26.04.1 LTS, using the packages Matrix (v1.7.6), lme4 (v2.1.0),
 #> brms (v2.24.0), Rcpp (v1.1.2), rstanarm (v2.32.2), performance (v0.20.0),
-#> bayestestR (v0.20.0), modelbased (v0.19.0), report (v0.6.4), BayesFactor
+#> bayestestR (v0.20.0), modelbased (v0.19.0), report (v0.6.4.5), BayesFactor
 #> (v0.9.12.4.8), coda (v0.19.4.1), lavaan (v0.7.3) and dplyr (v1.2.1).
 
 # Data
@@ -280,11 +280,11 @@ r
 #>   - The effect of cyl (Median = -1.47, 95% CI [-2.35, -0.64]) has a 100.00%
 #> probability of being negative (< 0), 99.83% of being significant (< -0.30), and
 #> 20.50% of being large (< -1.81). The estimation successfully converged (Rhat =
-#> 1.005)
+#> 1.005) but the indices are unreliable (ESS = 754)
 #>   - The effect of wt (Median = -3.23, 95% CI [-4.71, -1.73]) has a 99.92%
 #> probability of being negative (< 0), 99.92% of being significant (< -0.30), and
 #> 96.75% of being large (< -1.81). However, the estimation might not have
-#> successfuly converged (Rhat = 1.014)
+#> successfuly converged (Rhat = 1.014) and the indices are unreliable (ESS = 467)
 #> 
 #> Following the Sequential Effect eXistence and sIgnificance Testing (SEXIT)
 #> framework, we report the median of the posterior distribution and its 95% CI

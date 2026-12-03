@@ -153,4 +153,12 @@ report(cor.test(iris$Sepal.Width, iris$Sepal.Length))
 #> The Pearson's product-moment correlation between iris$Sepal.Width and
 #> iris$Sepal.Length is negative, statistically not significant, and small (r =
 #> -0.12, 95% CI [-0.27, 0.04], t(148) = -1.44, p = 0.152)
+
+# Assumption tests
+report(shapiro.test(iris$Sepal.Length))
+#> The Shapiro-Wilk normality test for iris$Sepal.Length returned W = 0.98, p =
+#> 0.010.
+report(bartlett.test(Sepal.Length ~ Species, data = iris))
+#> The Bartlett test of homogeneity of variances for Sepal.Length by Species
+#> returned K-squared(2) = 16.01, p < .001.
 ```
