@@ -26,6 +26,8 @@ Bug fixes
 
 * Fixed an issue in `report()` where the random effects of mixed models named only the first grouping factor, or named a random slope instead of its grouping factor. Interaction grouping factors such as `island:sex` are now described as "the interaction of island and sex" (@jmgirard, #616).
 
+* Fixed factor reports when a real level is named `"missing"`, and corrected automatic percentages in factor summaries.
+
 * `report()` and `format_model()` now describe multinomial and ordinal models with a logit or probit link as "multinomial logistic", "ordinal logistic", or "ordinal probit" models, instead of "logistic" or "probit" models (@jmgirard, #616).
 
 * Structural equation model reports preserve the sign and integer part of fit indices, and Bayesian diagnostics filter `only_when_insufficient` per parameter and support bulk effective sample size columns.
