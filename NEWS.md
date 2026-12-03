@@ -14,11 +14,13 @@ Bug fixes
 
 * `report()` and `format_model()` now describe multinomial and ordinal models with a logit or probit link as "multinomial logistic", "ordinal logistic", or "ordinal probit" models, instead of "logistic" or "probit" models (@jmgirard, #616).
 
+* Structural equation model reports preserve the sign and integer part of fit indices, and Bayesian diagnostics filter `only_when_insufficient` per parameter and support bulk effective sample size columns.
+
 # report 0.6.4
 
 New features
 
-* `report_ai()`: add support for `glm`, `merMod` (lme4), and `glmmTMB` model classes.
+* `report_ai()`: add support for `glm`, `merMod` (`lme4`), and `glmmTMB` model classes.
 
 * `report_ai()`: `## Model` section now includes a CI / degrees-of-freedom estimation line (e.g., `Inference: 95% CI [Satterthwaite df]`) when the information is available from `parameters::model_parameters()`.
 
