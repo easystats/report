@@ -433,6 +433,8 @@ report_model.htest <- function(x, table = NULL, ...) {
 
     if (grepl("Friedman", attributes(x$statistic)$names, fixed = TRUE)) {
       txt <- .report_model_friedman(x, table)
+    } else if (grepl("Kruskal", attributes(x$statistic)$names, fixed = TRUE)) {
+      txt <- .report_model_kruskal(x, table)
     } else {
       # For wilcox test ---------------
 
