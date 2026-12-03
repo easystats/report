@@ -333,6 +333,9 @@ summary(as.data.frame(r))
 library(lme4)
 model <- lme4::lmer(Sepal.Length ~ Petal.Length + (1 | Species), data = iris)
 r <- report(model)
+#> Consider setting `ci_method = "satterthwaite"` for better coverage and
+#>   type-1 error control.
+#>   This message will only show once per session.
 r
 #> We fitted a linear mixed model (estimated using REML and nloptwrap optimizer)
 #> to predict Sepal.Length with Petal.Length (formula: Sepal.Length ~

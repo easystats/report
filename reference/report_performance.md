@@ -70,7 +70,7 @@ structure <- "ind60 =~ x1 + x2 + x3
 model <- lavaan::sem(structure, data = PoliticalDemocracy)
 suppressWarnings(report_performance(model))
 #> The model is not significantly different from a baseline model (Chi2(8) = 7.98,
-#> p = 0.435). The GFI (.97 > .95) suggest a satisfactory fit., The model is not
+#> p = 0.435). The GFI (.00 > .95) suggest a satisfactory fit., The model is not
 #> significantly different from a baseline model (Chi2(8) = 7.98, p = 0.435). The
 #> AGFI (.91 > .90) suggest a satisfactory fit., The model is not significantly
 #> different from a baseline model (Chi2(8) = 7.98, p = 0.435). The NFI (.97 >

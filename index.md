@@ -15,55 +15,47 @@ produces reports of models and data frames according to **best
 practices** guidelines (e.g., [APA](https://apastyle.apa.org/)’s style),
 ensuring **standardization** and **quality** in results reporting.
 
-``` r
-
-library(report)
-
-model <- lm(Sepal.Length ~ Species, data = iris)
-report(model)
-# We fitted a linear model (estimated using OLS) to predict Sepal.Length with
-# Species (formula: Sepal.Length ~ Species). The model explains a statistically
-# significant and substantial proportion of variance (R2 = 0.62, F(2, 147) =
-# 119.26, p < .001, adj. R2 = 0.61). The model's intercept, corresponding to
-# Species = setosa, is at 5.01 (95% CI [4.86, 5.15], t(147) = 68.76, p < .001).
-# Within this model:
-# 
-#   - The effect of Species [versicolor] is statistically significant and positive
-# (beta = 0.93, 95% CI [0.73, 1.13], t(147) = 9.03, p < .001; Std. beta = 1.12,
-# 95% CI [0.88, 1.37])
-#   - The effect of Species [virginica] is statistically significant and positive
-# (beta = 1.58, 95% CI [1.38, 1.79], t(147) = 15.37, p < .001; Std. beta = 1.91,
-# 95% CI [1.66, 2.16])
-# 
-# Standardized parameters were obtained by fitting the model on a standardized
-# version of the dataset. 95% Confidence Intervals (CIs) and p-values were
-# computed using a Wald t-distribution approximation.
-```
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`report`](https://easystats.github.io/report/)`)`\
+\
+`model`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``Sepal.Length`` ``~`` ``Species``, data ``=`` ``iris``)`\
+[`report`](https://easystats.github.io/report/reference/report.md)`(``model``)`\
+`# We fitted a linear model (estimated using OLS) to predict Sepal.Length with`\
+`# Species (formula: Sepal.Length ~ Species). The model explains a statistically`\
+`# significant and substantial proportion of variance (R2 = 0.62, F(2, 147) =`\
+`# 119.26, p < .001, adj. R2 = 0.61). The model's intercept, corresponding to`\
+`# Species = setosa, is at 5.01 (95% CI [4.86, 5.15], t(147) = 68.76, p < .001).`\
+`# Within this model:`\
+`# `\
+`#   - The effect of Species [versicolor] is statistically significant and positive`\
+`# (beta = 0.93, 95% CI [0.73, 1.13], t(147) = 9.03, p < .001; Std. beta = 1.12,`\
+`# 95% CI [0.88, 1.37])`\
+`#   - The effect of Species [virginica] is statistically significant and positive`\
+`# (beta = 1.58, 95% CI [1.38, 1.79], t(147) = 15.37, p < .001; Std. beta = 1.91,`\
+`# 95% CI [1.66, 2.16])`\
+`# `\
+`# Standardized parameters were obtained by fitting the model on a standardized`\
+`# version of the dataset. 95% Confidence Intervals (CIs) and p-values were`\
+`# computed using a Wald t-distribution approximation.`
 
 ## Installation
 
 The package is available on `CRAN` and can be downloaded by running:
 
-``` r
-
-install.packages("report")
-```
+\
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"report"``)`
 
 If you would instead like to experiment with the development version,
 you can download it from `GitHub`:
 
-``` r
-
-install.packages("remotes")
-remotes::install_github("easystats/report") # You only need to do that once
-```
+\
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"remotes"``)`\
+`remotes``::``install_github``(``"easystats/report"``)`` ``# You only need to do that once`
 
 Load the package every time you start R
 
-``` r
-
-library("report")
-```
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`"report"`](https://easystats.github.io/report/)`)`
 
 > **Tip**
 >
@@ -101,10 +93,8 @@ The [`report()`](https://easystats.github.io/report/reference/report.md)
 function works on a variety of models, as well as other objects such as
 dataframes:
 
-``` r
-
-report(iris)
-```
+\
+[`report`](https://easystats.github.io/report/reference/report.md)`(``iris``)`
 
 ``` R
 # The data contains 150 observations of the following 5 variables:
@@ -124,14 +114,12 @@ report(iris)
 These reports nicely work within the
 [*tidyverse*](https://github.com/tidyverse) workflow:
 
-``` r
-
-iris %>%
-  select(-starts_with("Sepal")) %>%
-  group_by(Species) %>%
-  report() %>%
-  summary()
-```
+\
+`iris`` ``%>%`\
+`  ``select``(``-``starts_with``(``"Sepal"``)``)`` ``%>%`\
+`  ``group_by``(``Species``)`` ``%>%`\
+`  `[`report`](https://easystats.github.io/report/reference/report.md)`(``)`` ``%>%`\
+`  `[`summary`](https://rdrr.io/r/base/summary.html)`(``)`
 
 ``` R
 # The data contains 150 observations, grouped by Species, of the following 3
@@ -155,10 +143,8 @@ iris %>%
 Reports can be used to automatically format tests like *t*-tests or
 correlations.
 
-``` r
-
-report(t.test(mtcars$mpg ~ mtcars$am))
-```
+\
+[`report`](https://easystats.github.io/report/reference/report.md)`(`[`t.test`](https://rdrr.io/r/stats/t.test.html)`(``mtcars``$``mpg`` ``~`` ``mtcars``$``am``)``)`
 
 ``` R
 # Effect sizes were labelled following Cohen's (1988) recommendations.
@@ -174,30 +160,26 @@ As mentioned, you can also create tables with the
 [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html)
 functions, like for example with this correlation test:
 
-``` r
-
-cor.test(iris$Sepal.Length, iris$Sepal.Width) %>%
-  report() %>%
-  as.data.frame()
-# Pearson's product-moment correlation
-# 
-# Parameter1        |       Parameter2 |     r |        95% CI | t(148) |     p
-# -----------------------------------------------------------------------------
-# iris$Sepal.Length | iris$Sepal.Width | -0.12 | [-0.27, 0.04] |  -1.44 | 0.152
-# 
-# Alternative hypothesis: two.sided
-```
+\
+[`cor.test`](https://rdrr.io/r/stats/cor.test.html)`(``iris``$``Sepal.Length``, ``iris``$``Sepal.Width``)`` ``%>%`\
+`  `[`report`](https://easystats.github.io/report/reference/report.md)`(``)`` ``%>%`\
+`  `[`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html)`(``)`\
+`# Pearson's product-moment correlation`\
+`# `\
+`# Parameter1        |       Parameter2 |     r |        95% CI | t(148) |     p`\
+`# -----------------------------------------------------------------------------`\
+`# iris$Sepal.Length | iris$Sepal.Width | -0.12 | [-0.27, 0.04] |  -1.44 | 0.152`\
+`# `\
+`# Alternative hypothesis: two.sided`
 
 ### ANOVAs
 
 This works great with ANOVAs, as it includes **effect sizes** and their
 interpretation.
 
-``` r
-
-aov(Sepal.Length ~ Species, data = iris) %>%
-  report()
-```
+\
+[`aov`](https://rdrr.io/r/stats/aov.html)`(``Sepal.Length`` ``~`` ``Species``, data ``=`` ``iris``)`` ``%>%`\
+`  `[`report`](https://easystats.github.io/report/reference/report.md)`(``)`
 
 ``` R
 # The ANOVA (formula: Sepal.Length ~ Species) suggests that:
@@ -213,12 +195,10 @@ aov(Sepal.Length ~ Species, data = iris) %>%
 Reports are also compatible with GLMs, such as this **logistic
 regression**:
 
-``` r
-
-model <- glm(vs ~ mpg * drat, data = mtcars, family = "binomial")
-
-report(model)
-```
+\
+`model`` ``<-`` `[`glm`](https://rdrr.io/r/stats/glm.html)`(``vs`` ``~`` ``mpg`` ``*`` ``drat``, data ``=`` ``mtcars``, family ``=`` ``"binomial"``)`\
+\
+[`report`](https://easystats.github.io/report/reference/report.md)`(``model``)`
 
 ``` R
 # We fitted a logistic model (estimated using ML) to predict vs with mpg and drat
@@ -245,14 +225,12 @@ report(model)
 Mixed models, whose popularity and usage is exploding, can also be
 reported:
 
-``` r
-
-library(lme4)
-
-model <- lme4::lmer(Sepal.Length ~ Petal.Length + (1 | Species), data = iris)
-
-report(model)
-```
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`lme4`](https://github.com/lme4/lme4/)`)`\
+\
+`model`` ``<-`` ``lme4``::`[`lmer`](https://rdrr.io/pkg/lme4/man/lmer.html)`(``Sepal.Length`` ``~`` ``Petal.Length`` ``+`` ``(``1`` ``|`` ``Species``)``, data ``=`` ``iris``)`\
+\
+[`report`](https://easystats.github.io/report/reference/report.md)`(``model``)`
 
 ``` R
 # We fitted a linear mixed model (estimated using REML and nloptwrap optimizer)
@@ -278,14 +256,12 @@ Bayesian models can also be reported using the new
 [**SEXIT**](https://easystats.github.io/bayestestR/reference/sexit.html)
 framework, which combines clarity, precision and usefulness.
 
-``` r
-
-library(rstanarm)
-
-model <- stan_glm(mpg ~ qsec + wt, data = mtcars)
-
-report(model)
-```
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`rstanarm`](https://mc-stan.org/rstanarm/)`)`\
+\
+`model`` ``<-`` `[`stan_glm`](https://mc-stan.org/rstanarm/reference/stan_glm.html)`(``mpg`` ``~`` ``qsec`` ``+`` ``wt``, data ``=`` ``mtcars``)`\
+\
+[`report`](https://easystats.github.io/report/reference/report.md)`(``model``)`
 
 ``` R
 # We fitted a Bayesian linear model (estimated using MCMC sampling with 4 chains
@@ -322,40 +298,36 @@ report(model)
 
 One can, for complex reports, directly access the pieces of the reports:
 
-``` r
-
-model <- lm(Sepal.Length ~ Species, data = iris)
-
-report_model(model)
-# linear model (estimated using OLS) to predict Sepal.Length with Species (formula: Sepal.Length ~ Species)
-
-report_performance(model)
-# The model explains a statistically significant and substantial proportion of
-# variance (R2 = 0.62, F(2, 147) = 119.26, p < .001, adj. R2 = 0.61)
-
-report_statistics(model)
-# beta = 5.01, 95% CI [4.86, 5.15], t(147) = 68.76, p < .001; Std. beta = -1.01, 95% CI [-1.18, -0.84]
-# beta = 0.93, 95% CI [0.73, 1.13], t(147) = 9.03, p < .001; Std. beta = 1.12, 95% CI [0.88, 1.37]
-# beta = 1.58, 95% CI [1.38, 1.79], t(147) = 15.37, p < .001; Std. beta = 1.91, 95% CI [1.66, 2.16]
-```
+\
+`model`` ``<-`` `[`lm`](https://rdrr.io/r/stats/lm.html)`(``Sepal.Length`` ``~`` ``Species``, data ``=`` ``iris``)`\
+\
+[`report_model`](https://easystats.github.io/report/reference/report_model.md)`(``model``)`\
+`# linear model (estimated using OLS) to predict Sepal.Length with Species (formula: Sepal.Length ~ Species)`\
+\
+[`report_performance`](https://easystats.github.io/report/reference/report_performance.md)`(``model``)`\
+`# The model explains a statistically significant and substantial proportion of`\
+`# variance (R2 = 0.62, F(2, 147) = 119.26, p < .001, adj. R2 = 0.61)`\
+\
+[`report_statistics`](https://easystats.github.io/report/reference/report_statistics.md)`(``model``)`\
+`# beta = 5.01, 95% CI [4.86, 5.15], t(147) = 68.76, p < .001; Std. beta = -1.01, 95% CI [-1.18, -0.84]`\
+`# beta = 0.93, 95% CI [0.73, 1.13], t(147) = 9.03, p < .001; Std. beta = 1.12, 95% CI [0.88, 1.37]`\
+`# beta = 1.58, 95% CI [1.38, 1.79], t(147) = 15.37, p < .001; Std. beta = 1.91, 95% CI [1.66, 2.16]`
 
 ### Report participants’ details
 
 This can be useful to complete the **Participants** paragraph of your
 manuscript.
 
-``` r
-
-data <- data.frame(
-  "Age" = c(22, 23, 54, 21),
-  "Sex" = c("F", "F", "M", "M")
-)
-
-paste(
-  report_participants(data, spell_n = TRUE),
-  "were recruited in the study by means of torture and coercion."
-)
-```
+\
+`data`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
+`  ``"Age"`` ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``22``, ``23``, ``54``, ``21``)``,`\
+`  ``"Sex"`` ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"F"``, ``"F"``, ``"M"``, ``"M"``)`\
+`)`\
+\
+[`paste`](https://rdrr.io/r/base/paste.html)`(`\
+`  `[`report_participants`](https://easystats.github.io/report/reference/report_participants.md)`(``data``, spell_n ``=`` ``TRUE``)``,`\
+`  ``"were recruited in the study by means of torture and coercion."`\
+`)`
 
 ``` R
 # Four participants (Mean age = 30.0, SD = 16.0, range: [21, 54]; Sex:
@@ -368,10 +340,8 @@ paste(
 Report can also help you create a sample description table (also
 referred to as **Table 1**).
 
-``` r
-
-report_sample(iris, by = "Species")
-```
+\
+[`report_sample`](https://easystats.github.io/report/reference/report_sample.md)`(``iris``, by ``=`` ``"Species"``)`
 
 | Variable | setosa (n=50) | versicolor (n=50) | virginica (n=50) | Total (n=150) |
 |:---|:---|:---|:---|:---|
@@ -385,10 +355,8 @@ report_sample(iris, by = "Species")
 Finally, **report** includes some functions to help you write the data
 analysis paragraph about the tools used.
 
-``` r
-
-report(sessionInfo())
-```
+\
+[`report`](https://easystats.github.io/report/reference/report.md)`(`[`sessionInfo`](https://rdrr.io/r/utils/sessionInfo.html)`(``)``)`
 
 ``` R
 # Analyses were conducted using the R Statistical language (version 4.4.1; R Core

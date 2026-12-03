@@ -131,7 +131,7 @@ cite_easystats(packages = "all")
 #>     https://doi.org/10.21105/joss.02815
 #> - Ben-Shachar, M. S., Makowski, D., Lüdecke, D., Patil, I., & Wiernik, B.
 #>     M. (2022). effectsize: Indices of effect size and standardized
-#>     parameters (1.0.2) [R package].
+#>     parameters (1.0.3) [R package].
 #>     https://CRAN.R-project.org/package=effectsize (Original work published
 #>     2019)
 #> - Lüdecke, D., Ben-Shachar, M., Patil, I., & Makowski, D. (2020).
@@ -144,16 +144,16 @@ cite_easystats(packages = "all")
 #>     3139. https://doi.org/10.21105/joss.03139
 #> - Lüdecke, D., Makowski, D., Ben-Shachar, M. S., Patil, I., Højsgaard, S.,
 #>     & Wiernik, B. M. (2022). parameters: Processing of model parameters
-#>     (0.29.0) [R package]. https://CRAN.R-project.org/package=parameters
+#>     (0.31.0) [R package]. https://CRAN.R-project.org/package=parameters
 #>     (Original work published 2019)
 #> - Lüdecke, D., Makowski, D., Ben-Shachar, M. S., Patil, I., Waggoner, P., &
 #>     Wiernik, B. M. (2021). performance: Assessment of regression models
-#>     performance (0.16.0) [R package].
+#>     performance (0.20.0) [R package].
 #>     https://CRAN.R-project.org/package=performance (Original work published
 #>     2019)
 #> - Lüdecke, D., Makowski, D., Patil, I., Waggoner, P., Ben-Shachar, M. S.,
 #>     Wiernik, B. M., & Arel-Bundock, V. (2022). insight: Easy access to
-#>     model information for various model objects (1.5.0) [R package].
+#>     model information for various model objects (1.7.0) [R package].
 #>     https://CRAN.R-project.org/package=insight (Original work published
 #>     2019)
 #> - Lüdecke, D., Waggoner, P., & Makowski, D. (2019). insight: A unified
@@ -165,15 +165,15 @@ cite_easystats(packages = "all")
 #>     1541. https://doi.org/10.21105/joss.01541
 #> - Makowski, D., Lüdecke, D., Ben-Shachar, M. S., & Patil, I. (2022).
 #>     modelbased: Estimation of model-based predictions, contrasts and means
-#>     (0.15.0) [R package]. https://CRAN.R-project.org/package=modelbased
+#>     (0.19.0) [R package]. https://CRAN.R-project.org/package=modelbased
 #>     (Original work published 2020)
 #> - Makowski, D., Lüdecke, D., Ben-Shachar, M. S., Patil, I., Wilson, M. D.,
 #>     & Wiernik, B. M. (2021). bayestestR: Understand and describe Bayesian
-#>     models and posterior distributions (0.17.0) [R package].
+#>     models and posterior distributions (0.20.0) [R package].
 #>     https://CRAN.R-project.org/package=bayestestR (Original work published
 #>     2019)
 #> - Makowski, D., Lüdecke, D., Patil, I., Ben-Shachar, M. S., & Wiernik, B.
-#>     M. (2022). datawizard: Easy data wrangling (1.3.1) [R package].
+#>     M. (2022). datawizard: Easy data wrangling (1.5.0) [R package].
 #>     https://CRAN.R-project.org/package=datawizard (Original work published
 #>     2021)
 #> - Makowski, D., Lüdecke, D., Patil, I., Thériault, R., Ben-Shachar, M. S.,
@@ -202,7 +202,7 @@ summary(cite_easystats(packages = "all"), what = "all")
 #>     https://doi.org/10.21105/joss.02815
 #> - Ben-Shachar, M. S., Makowski, D., Lüdecke, D., Patil, I., & Wiernik, B.
 #>     M. (2022). effectsize: Indices of effect size and standardized
-#>     parameters (1.0.2) [R package].
+#>     parameters (1.0.3) [R package].
 #>     https://CRAN.R-project.org/package=effectsize (Original work published
 #>     2019)
 #> - Lüdecke, D., Ben-Shachar, M., Patil, I., & Makowski, D. (2020).
@@ -215,16 +215,16 @@ summary(cite_easystats(packages = "all"), what = "all")
 #>     3139. https://doi.org/10.21105/joss.03139
 #> - Lüdecke, D., Makowski, D., Ben-Shachar, M. S., Patil, I., Højsgaard, S.,
 #>     & Wiernik, B. M. (2022). parameters: Processing of model parameters
-#>     (0.29.0) [R package]. https://CRAN.R-project.org/package=parameters
+#>     (0.31.0) [R package]. https://CRAN.R-project.org/package=parameters
 #>     (Original work published 2019)
 #> - Lüdecke, D., Makowski, D., Ben-Shachar, M. S., Patil, I., Waggoner, P., &
 #>     Wiernik, B. M. (2021). performance: Assessment of regression models
-#>     performance (0.16.0) [R package].
+#>     performance (0.20.0) [R package].
 #>     https://CRAN.R-project.org/package=performance (Original work published
 #>     2019)
 #> - Lüdecke, D., Makowski, D., Patil, I., Waggoner, P., Ben-Shachar, M. S.,
 #>     Wiernik, B. M., & Arel-Bundock, V. (2022). insight: Easy access to
-#>     model information for various model objects (1.5.0) [R package].
+#>     model information for various model objects (1.7.0) [R package].
 #>     https://CRAN.R-project.org/package=insight (Original work published
 #>     2019)
 #> - Lüdecke, D., Waggoner, P., & Makowski, D. (2019). insight: A unified
@@ -236,15 +236,15 @@ summary(cite_easystats(packages = "all"), what = "all")
 #>     1541. https://doi.org/10.21105/joss.01541
 #> - Makowski, D., Lüdecke, D., Ben-Shachar, M. S., & Patil, I. (2022).
 #>     modelbased: Estimation of model-based predictions, contrasts and means
-#>     (0.15.0) [R package]. https://CRAN.R-project.org/package=modelbased
+#>     (0.19.0) [R package]. https://CRAN.R-project.org/package=modelbased
 #>     (Original work published 2020)
 #> - Makowski, D., Lüdecke, D., Ben-Shachar, M. S., Patil, I., Wilson, M. D.,
 #>     & Wiernik, B. M. (2021). bayestestR: Understand and describe Bayesian
-#>     models and posterior distributions (0.17.0) [R package].
+#>     models and posterior distributions (0.20.0) [R package].
 #>     https://CRAN.R-project.org/package=bayestestR (Original work published
 #>     2019)
 #> - Makowski, D., Lüdecke, D., Patil, I., Ben-Shachar, M. S., & Wiernik, B.
-#>     M. (2022). datawizard: Easy data wrangling (1.3.1) [R package].
+#>     M. (2022). datawizard: Easy data wrangling (1.5.0) [R package].
 #>     https://CRAN.R-project.org/package=datawizard (Original work published
 #>     2021)
 #> - Makowski, D., Lüdecke, D., Patil, I., Thériault, R., Ben-Shachar, M. S.,
@@ -272,7 +272,7 @@ cite_easystats(packages = c("modelbased", "see"))
 #> 
 #> - Makowski, D., Lüdecke, D., Ben-Shachar, M. S., & Patil, I. (2022).
 #>     modelbased: Estimation of model-based predictions, contrasts and means
-#>     (0.15.0) [R package]. https://CRAN.R-project.org/package=modelbased
+#>     (0.19.0) [R package]. https://CRAN.R-project.org/package=modelbased
 #>     (Original work published 2020)
 #> 
 summary(cite_easystats(packages = c("modelbased", "see")), what = "all")
@@ -292,7 +292,7 @@ summary(cite_easystats(packages = c("modelbased", "see")), what = "all")
 #> 
 #> - Makowski, D., Lüdecke, D., Ben-Shachar, M. S., & Patil, I. (2022).
 #>     modelbased: Estimation of model-based predictions, contrasts and means
-#>     (0.15.0) [R package]. https://CRAN.R-project.org/package=modelbased
+#>     (0.19.0) [R package]. https://CRAN.R-project.org/package=modelbased
 #>     (Original work published 2020)
 #> 
 

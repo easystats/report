@@ -32,7 +32,7 @@ using **sophisticated conditional logic**:
 
 **For R package development tasks** (editing .R files, functions, tests,
 etc.), it pre-installs: - R and system dependencies\
-- Core development packages (rlang, dplyr, testthat, lintr, styler,
+\- Core development packages (rlang, dplyr, testthat, lintr, styler,
 roxygen2, reprex, devtools) - **Complete reprex setup**: knitr,
 rmarkdown, pandoc, clipr (all dependencies needed for creating
 reproducible examples) - Easystats ecosystem packages (insight,
@@ -79,7 +79,7 @@ installation (not necessary) ✅ - Perfect resource optimization
 best ability without full testing - Basic syntax checking and file
 editing - Commit initial code changes - **Second run: R installation
 triggered** (after code changes detected)\
-- Full R setup occurs because `git diff` now detects R file changes -
+\- Full R setup occurs because `git diff` now detects R file changes -
 Complete testing, building, and validation - Full development workflow
 available
 
@@ -260,7 +260,6 @@ if (length(result) > 0) {
 
 **ESSENTIAL**: Always run `export CLIPR_ALLOW=TRUE` before using reprex
 to prevent crashes.
-
 
     ### Install Function-Specific Dependencies Only
     **CRITICAL**: Only install packages that are actually used by the specific function you are modifying. DO NOT install all suggested packages upfront as this causes long installation times.
@@ -506,8 +505,8 @@ _R_CHECK_FORCE_SUGGESTS_=FALSE R CMD check report_0.6.1.1.tar.gz --no-manual --n
 
 Expected results: - Status: May show 1 ERROR (missing suggested
 packages - normal), few NOTEs\
-- Core functionality passes all checks - Tests pass correctly - Examples
-may fail due to missing optional packages (expected)
+\- Core functionality passes all checks - Tests pass correctly -
+Examples may fail due to missing optional packages (expected)
 
 ## Validation Scenarios
 
@@ -777,14 +776,12 @@ any functions to ensure compatibility across all supported environments.
 
 3.  **Safe function usage**:
 
-    ``` r
-
-    # CORRECT: Use functions available in R 3.6+
-    result <- grep(pattern, x, value = TRUE)
-
-    # INCORRECT: Don't use functions from later R versions
-    # result <- grepv(pattern, x)  # Not available in R 3.6
-    ```
+    \
+    `# CORRECT: Use functions available in R 3.6+`\
+    `result`` ``<-`` `[`grep`](https://rdrr.io/r/base/grep.html)`(``pattern``, ``x``, value ``=`` ``TRUE``)`\
+    \
+    `# INCORRECT: Don't use functions from later R versions`\
+    `# result <- grepv(pattern, x)  # Not available in R 3.6`
 
 #### Documentation for Minimum R Versions:
 
@@ -805,39 +802,33 @@ fail.
 
 1.  **For dplyr operations**: Use `.data[[variable_name]]` notation
 
-    ``` r
-
-    # CORRECT: Use .data[[var]] notation
-    data %>%
-      group_by(.data[[group_var]]) %>%
-      summarize(mean_val = mean(.data[[response_var]], na.rm = TRUE))
-
-    # INCORRECT: Direct variable names (causes binding warnings)
-    data %>%
-      group_by(group_var) %>%
-      summarize(mean_val = mean(response_var, na.rm = TRUE))
-    ```
+    \
+    `# CORRECT: Use .data[[var]] notation`\
+    `data`` ``%>%`\
+    `  ``group_by``(``.data``[[``group_var``]``]``)`` ``%>%`\
+    `  ``summarize``(``mean_val ``=`` `[`mean`](https://rdrr.io/r/base/mean.html)`(``.data``[[``response_var``]``]``, na.rm ``=`` ``TRUE``)``)`\
+    \
+    `# INCORRECT: Direct variable names (causes binding warnings)`\
+    `data`` ``%>%`\
+    `  ``group_by``(``group_var``)`` ``%>%`\
+    `  ``summarize``(``mean_val ``=`` `[`mean`](https://rdrr.io/r/base/mean.html)`(``response_var``, na.rm ``=`` ``TRUE``)``)`
 
 2.  **For ggplot2 operations**: Use `.data[[variable_name]]` or
     `aes_string()`
 
-    ``` r
-
-    # CORRECT: Use .data[[var]] in aes()
-    ggplot(data, aes(x = .data[[x_var]], y = .data[[y_var]]))
-
-    # ALTERNATIVE: Use aes_string() for string variables
-    ggplot(data, aes_string(x = x_var, y = y_var))
-    ```
+    \
+    `# CORRECT: Use .data[[var]] in aes()`\
+    `ggplot``(``data``, ``aes``(``x ``=`` ``.data``[[``x_var``]``]``, y ``=`` ``.data``[[``y_var``]``]``)``)`\
+    \
+    `# ALTERNATIVE: Use aes_string() for string variables`\
+    `ggplot``(``data``, ``aes_string``(``x ``=`` ``x_var``, y ``=`` ``y_var``)``)`
 
 3.  **Import required functions**: Always explicitly import from other
     packages
 
-    ``` r
-
-    #' @importFrom dplyr group_by summarize
-    #' @importFrom ggplot2 ggplot aes
-    ```
+    \
+    `#' @importFrom dplyr group_by summarize`\
+    `#' @importFrom ggplot2 ggplot aes`
 
 #### Discouraged Approaches:
 
@@ -855,12 +846,10 @@ prevent “Codoc mismatches” warnings.
 
 1.  **Match all parameter names exactly**:
 
-    ``` r
-
-    #' @param response The dependent variable name
-    #' @param group The grouping variable name  
-    function_name <- function(response, group) { ... }
-    ```
+    \
+    `#' @param response The dependent variable name`\
+    `#' @param group The grouping variable name  `\
+    `function_name`` ``<-`` ``function``(``response``, ``group``)`` ``{`` ``...`` ``}`
 
 2.  **Update documentation when changing parameters**:
 
@@ -1020,13 +1009,11 @@ WRONG - Commit 3: “Update docs, bump to 0.6.1.4” ❌ WRONG
 
 2.  **Version update pattern**:
 
-    ``` r
-
-    # Current version: 0.6.1.1
-    # For your PR: 0.6.1.2
-    # Next PR: 0.6.1.3
-    # etc.
-    ```
+    \
+    `# Current version: 0.6.1.1`\
+    `# For your PR: 0.6.1.2`\
+    `# Next PR: 0.6.1.3`\
+    `# etc.`
 
 ### How to Update NEWS.md
 
@@ -1248,26 +1235,24 @@ rejected.
 
 4.  **Generate ACTUAL reprex output** using this workflow:
 
-    ``` r
-
-    library(reprex)
-
-    # For BEFORE behavior (if modifying existing function):
-    before_code <- "
-    library(report)
-    data(mtcars)
-    # [your code showing current behavior]
-    "
-    before_reprex <- reprex(input = before_code, venue = "gh", advertise = FALSE)
-
-    # For AFTER behavior (with your changes):
-    after_code <- "
-    library(report)
-    data(mtcars)
-    # [your code showing improved behavior]
-    "
-    after_reprex <- reprex(input = after_code, venue = "gh", advertise = FALSE)
-    ```
+    \
+    [`library`](https://rdrr.io/r/base/library.html)`(`[`reprex`](https://reprex.tidyverse.org)`)`\
+    \
+    `# For BEFORE behavior (if modifying existing function):`\
+    `before_code`` ``<-`` ``"`\
+    `library(report)`\
+    `data(mtcars)`\
+    `# [your code showing current behavior]`\
+    `"`\
+    `before_reprex`` ``<-`` ``reprex``(``input ``=`` ``before_code``, venue ``=`` ``"gh"``, advertise ``=`` ``FALSE``)`\
+    \
+    `# For AFTER behavior (with your changes):`\
+    `after_code`` ``<-`` ``"`\
+    `library(report)`\
+    `data(mtcars)`\
+    `# [your code showing improved behavior]`\
+    `"`\
+    `after_reprex`` ``<-`` ``reprex``(``input ``=`` ``after_code``, venue ``=`` ``"gh"``, advertise ``=`` ``FALSE``)`
 
 5.  **Include both ACTUAL reprex outputs** in your PR description:
 
@@ -1312,14 +1297,13 @@ cat(paste(reprex_result, collapse = "\n"))
 Plots automatically uploaded to imgur (whitelisted domain) - ✅ **No
 local artifacts**: No PNG files left in repository to accidentally
 commit\
-- ✅ **Complete format**: Includes “Created on \[date\] with reprex
+\- ✅ **Complete format**: Includes “Created on \[date\] with reprex
 v\[version\]” footer - ✅ **Direct embedding**: Images display directly
 in GitHub responses - ✅ **Clean workflow**: No manual upload or cleanup
 steps required
 
 **CRITICAL**: Always set `advertise = TRUE` to get the complete format
 with date/version info that provides authority to your reprex.
-
 
     **RStudio Users**: Use the reprex addin for faster creation:
     - Install reprex: `install.packages("reprex")`
@@ -1632,34 +1616,30 @@ instead of running bash commands to save time.
 
 #### CORRECT: Proper Variable Referencing and Imports
 
-``` r
-
-# In report functions - USE proper imports and namespacing:
-#' @importFrom insight get_parameters
-#' @importFrom bayestestR describe_posterior
-#' @importFrom effectsize effectsize
-
-# Always include proper imports for external functions:
-#' @importFrom stats lm
-#' @importFrom utils head
-```
+\
+`# In report functions - USE proper imports and namespacing:`\
+`#' @importFrom insight get_parameters`\
+`#' @importFrom bayestestR describe_posterior`\
+`#' @importFrom effectsize effectsize`\
+\
+`# Always include proper imports for external functions:`\
+`#' @importFrom stats lm`\
+`#' @importFrom utils head`
 
 #### INCORRECT: Missing Imports (Causes CI Failures)
 
-``` r
-
-# DO NOT: Use functions without proper imports
-get_parameters(model)  # Should be insight::get_parameters or use @importFrom
-
-# DO NOT: Missing namespace declarations
-describe_posterior(model)  # Should have @importFrom bayestestR describe_posterior
-```
+\
+`# DO NOT: Use functions without proper imports`\
+`get_parameters``(``model``)``  ``# Should be insight::get_parameters or use @importFrom`\
+\
+`# DO NOT: Missing namespace declarations`\
+`describe_posterior``(``model``)``  ``# Should have @importFrom bayestestR describe_posterior`
 
 ## CI/CD Integration
 
 The package uses GitHub Actions with these workflows: - **R-CMD-check**:
 Multi-platform testing (Ubuntu, macOS, Windows)\
-- **lint-changed-files**: Code style checking with lintr (only on
+\- **lint-changed-files**: Code style checking with lintr (only on
 changed files - efficient!) - **test-coverage**: Code coverage reporting
 with covr - **pkgdown**: Documentation website generation
 
@@ -1723,18 +1703,16 @@ R --no-restore --no-save -e 'library(testthat); library(report); test_local()'
 **CRITICAL**: Always include reprexes in PR descriptions to demonstrate
 code changes:
 
-``` r
-
-# Create examples showing before/after behavior:
-library(report)
-data(mtcars)
-
-# BEFORE (if modifying existing function):
-# [show current behavior]
-
-# AFTER (with your changes):
-# [show improved behavior]
-```
+\
+`# Create examples showing before/after behavior:`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`report`](https://easystats.github.io/report/)`)`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``mtcars``)`\
+\
+`# BEFORE (if modifying existing function):`\
+`# [show current behavior]`\
+\
+`# AFTER (with your changes):`\
+`# [show improved behavior]`
 
 ## Performance Notes
 

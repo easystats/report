@@ -51,12 +51,10 @@ used package’s citation using the
 function from the [**report**](https://github.com/easystats/report)
 package. For example:
 
-``` r
-
-library(report)
-
-cite_packages()
-```
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`report`](https://easystats.github.io/report/)`)`\
+\
+[`cite_packages`](https://easystats.github.io/report/reference/report.sessionInfo.md)`(``)`
 
 - Makowski D, Lüdecke D, Patil I, Thériault R, Ben-Shachar M, Wiernik B
   (2023). “Automated Results Reporting as a Practical Tool to Improve
@@ -109,10 +107,8 @@ If you want to cite the **easystats** ecosystem, you can use the
 [`cite_easystats()`](https://easystats.github.io/report/reference/cite_easystats.html)
 function:
 
-``` r
-
-cite_easystats()
-```
+\
+[`cite_easystats`](https://easystats.github.io/report/reference/cite_easystats.md)`(``)`
 
 Thanks for crediting us! 😀 You can cite the easystats ecosystem as
 follows:

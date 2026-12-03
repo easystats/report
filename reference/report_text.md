@@ -39,23 +39,23 @@ library(report)
 # Miscellaneous
 r <- report_text(sessionInfo())
 r
-#> Analyses were conducted using the R Statistical language (version 4.6.0; R Core
-#> Team, 2026) on Ubuntu 24.04.4 LTS, using the packages Matrix (version 1.7.5;
-#> Bates D et al., 2026), lme4 (version 2.0.1; Bates D et al., 2015), brms
-#> (version 2.23.0; Bürkner P, 2017), Rcpp (version 1.1.1.1.1; Eddelbuettel D et
-#> al., 2026), rstanarm (version 2.32.2; Goodrich B et al., 2025), performance
-#> (version 0.16.0; Lüdecke D et al., 2021), bayestestR (version 0.17.0; Makowski
-#> D et al., 2019), modelbased (version 0.15.0; Makowski D et al., 2025), report
-#> (version 0.6.4; Makowski D et al., 2023), BayesFactor (version 0.9.12.4.8;
-#> Morey R, Rouder J, 2026), coda (version 0.19.4.1; Plummer M et al., 2006),
-#> lavaan (version 0.6.21; Rosseel Y et al., 2025) and dplyr (version 1.2.1;
-#> Wickham H et al., 2026).
+#> Analyses were conducted using the R Statistical language (version 4.6.2; R Core
+#> Team, 2026) on Ubuntu 26.04.1 LTS, using the packages Matrix (version 1.7.6;
+#> Bates D et al., 2026), lme4 (version 2.1.0; Bates D et al., 2015), brms
+#> (version 2.24.0; Bürkner P, 2017), Rcpp (version 1.1.2; Eddelbuettel D et al.,
+#> 2026), rstanarm (version 2.32.2; Goodrich B et al., 2025), performance (version
+#> 0.20.0; Lüdecke D et al., 2021), bayestestR (version 0.20.0; Makowski D et al.,
+#> 2019), modelbased (version 0.19.0; Makowski D et al., 2025), report (version
+#> 0.6.4; Makowski D et al., 2023), BayesFactor (version 0.9.12.4.8; Morey R,
+#> Rouder J, 2026), coda (version 0.19.4.1; Plummer M et al., 2006), lavaan
+#> (version 0.7.3; Rosseel Y et al., 2026) and dplyr (version 1.2.1; Wickham H et
+#> al., 2026).
 #> 
 #> References
 #> ----------
 #>   - Bates D, Maechler M, Jagan M (2026). _Matrix: Sparse and Dense Matrix Classes
 #> and Methods_. doi:10.32614/CRAN.package.Matrix
-#> <https://doi.org/10.32614/CRAN.package.Matrix>. R package version 1.7-5,
+#> <https://doi.org/10.32614/CRAN.package.Matrix>. R package version 1.7-6,
 #> <https://CRAN.R-project.org/package=Matrix>.
 #>   - Bates D, Mächler M, Bolker B, Walker S (2015). “Fitting Linear Mixed-Effects
 #> Models Using lme4.” _Journal of Statistical Software_, *67*(1), 1-48.
@@ -71,7 +71,7 @@ r
 #> <https://doi.org/10.18637/jss.v100.i05>.
 #>   - Eddelbuettel D, Francois R, Allaire J, Ushey K, Kou Q, Russell N, Ucar I,
 #> Bates D, Chambers J (2026). _Rcpp: Seamless R and C++ Integration_. R package
-#> version 1.1.1-1.1, <https://www.rcpp.org>. Eddelbuettel D, François R (2011).
+#> version 1.1.2, <https://www.rcpp.org>. Eddelbuettel D, François R (2011).
 #> “Rcpp: Seamless R and C++ Integration.” _Journal of Statistical Software_,
 #> *40*(8), 1-18. doi:10.18637/jss.v040.i08
 #> <https://doi.org/10.18637/jss.v040.i08>. Eddelbuettel D (2013). _Seamless R and
@@ -118,9 +118,9 @@ r
 #> Computing_. R Foundation for Statistical Computing, Vienna, Austria.
 #> doi:10.32614/R.manuals <https://doi.org/10.32614/R.manuals>.
 #> <https://www.R-project.org/>.
-#>   - Rosseel Y, Jorgensen T, De Wilde L (2025). _lavaan: Latent Variable
+#>   - Rosseel Y, Jorgensen T, De Wilde L (2026). _lavaan: Latent Variable
 #> Analysis_. doi:10.32614/CRAN.package.lavaan
-#> <https://doi.org/10.32614/CRAN.package.lavaan>. R package version 0.6-20,
+#> <https://doi.org/10.32614/CRAN.package.lavaan>. R package version 0.7-2,
 #> <https://CRAN.R-project.org/package=lavaan>. Rosseel Y (2012). “lavaan: An R
 #> Package for Structural Equation Modeling.” _Journal of Statistical Software_,
 #> *48*(2), 1-36. doi:10.18637/jss.v048.i02
@@ -128,11 +128,11 @@ r
 #>   - Wickham H, François R, Henry L, Müller K, Vaughan D (2026). _dplyr: A Grammar
 #> of Data Manipulation_. R package version 1.2.1, <https://dplyr.tidyverse.org>.
 summary(r)
-#> The analysis was done using the R Statistical language (v4.6.0; R Core Team,
-#> 2026) on Ubuntu 24.04.4 LTS, using the packages Matrix (v1.7.5), lme4 (v2.0.1),
-#> brms (v2.23.0), Rcpp (v1.1.1.1.1), rstanarm (v2.32.2), performance (v0.16.0),
-#> bayestestR (v0.17.0), modelbased (v0.15.0), report (v0.6.4), BayesFactor
-#> (v0.9.12.4.8), coda (v0.19.4.1), lavaan (v0.6.21) and dplyr (v1.2.1).
+#> The analysis was done using the R Statistical language (v4.6.2; R Core Team,
+#> 2026) on Ubuntu 26.04.1 LTS, using the packages Matrix (v1.7.6), lme4 (v2.1.0),
+#> brms (v2.24.0), Rcpp (v1.1.2), rstanarm (v2.32.2), performance (v0.20.0),
+#> bayestestR (v0.20.0), modelbased (v0.19.0), report (v0.6.4), BayesFactor
+#> (v0.9.12.4.8), coda (v0.19.4.1), lavaan (v0.7.3) and dplyr (v1.2.1).
 
 # Data
 report_text(iris$Sepal.Length)
@@ -280,11 +280,11 @@ r
 #>   - The effect of cyl (Median = -1.47, 95% CI [-2.35, -0.64]) has a 100.00%
 #> probability of being negative (< 0), 99.83% of being significant (< -0.30), and
 #> 20.50% of being large (< -1.81). The estimation successfully converged (Rhat =
-#> 1.005) but the indices are unreliable (ESS = 830)
+#> 1.005)
 #>   - The effect of wt (Median = -3.23, 95% CI [-4.71, -1.73]) has a 99.92%
 #> probability of being negative (< 0), 99.92% of being significant (< -0.30), and
 #> 96.75% of being large (< -1.81). However, the estimation might not have
-#> successfuly converged (Rhat = 1.014) and the indices are unreliable (ESS = 684)
+#> successfuly converged (Rhat = 1.014)
 #> 
 #> Following the Sequential Effect eXistence and sIgnificance Testing (SEXIT)
 #> framework, we report the median of the posterior distribution and its 95% CI

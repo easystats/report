@@ -107,27 +107,27 @@ r
 summary(r)
 #> We compared three models; lm (), lm () and lm ().
 as.data.frame(r)
-#> Name | Model |      BF | df | df_diff |  Chi2 |      p
-#> ------------------------------------------------------
-#> m1   |    lm |         |  7 |         |       |       
-#> m2   |    lm |   26.52 |  5 |      -2 |  3.47 | 0.177 
-#> m3   |    lm | < 0.001 |  3 |      -2 | 57.81 | < .001
+#> Name | Model |      BF | df | df_diff | Criterion |  Chi2 |      p
+#> ------------------------------------------------------------------
+#> m1   |    lm |         |  7 |         |     92.77 |       |       
+#> m2   |    lm |   26.52 |  5 |      -2 |     96.23 |  3.47 | 0.177 
+#> m3   |    lm | < 0.001 |  3 |      -2 |    154.04 | 57.81 | < .001
 #> Models were detected as nested (in terms of fixed parameters) and are compared in sequential order.
 summary(as.data.frame(r))
-#> Name | Model |      BF | df | df_diff |  Chi2 |      p
-#> ------------------------------------------------------
-#> m1   |    lm |         |  7 |         |       |       
-#> m2   |    lm |   26.52 |  5 |      -2 |  3.47 | 0.177 
-#> m3   |    lm | < 0.001 |  3 |      -2 | 57.81 | < .001
+#> Name | Model |      BF | df | df_diff | Criterion |  Chi2 |      p
+#> ------------------------------------------------------------------
+#> m1   |    lm |         |  7 |         |     92.77 |       |       
+#> m2   |    lm |   26.52 |  5 |      -2 |     96.23 |  3.47 | 0.177 
+#> m3   |    lm | < 0.001 |  3 |      -2 |    154.04 | 57.81 | < .001
 #> Models were detected as nested (in terms of fixed parameters) and are compared in sequential order.
 
 # Specific reports
 report_table(x)
-#> Name | Model |      BF | df | df_diff |  Chi2 |      p
-#> ------------------------------------------------------
-#> m1   |    lm |         |  7 |         |       |       
-#> m2   |    lm |   26.52 |  5 |      -2 |  3.47 | 0.177 
-#> m3   |    lm | < 0.001 |  3 |      -2 | 57.81 | < .001
+#> Name | Model |      BF | df | df_diff | Criterion |  Chi2 |      p
+#> ------------------------------------------------------------------
+#> m1   |    lm |         |  7 |         |     92.77 |       |       
+#> m2   |    lm |   26.52 |  5 |      -2 |     96.23 |  3.47 | 0.177 
+#> m3   |    lm | < 0.001 |  3 |      -2 |    154.04 | 57.81 | < .001
 #> Models were detected as nested (in terms of fixed parameters) and are compared in sequential order.
 report_statistics(x)
 #> BF = 26.52

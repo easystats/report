@@ -37,11 +37,11 @@ to Improve Reproducibility and Methodological Best Practices Adoption.
 CRAN. Available from https://easystats.github.io/report/ doi:
 10.32614/CRAN.package.report
 
-    @Article{,
-      title = {Automated Results Reporting as a Practical Tool to Improve Reproducibility and Methodological Best Practices Adoption},
-      author = {Dominique Makowski and Daniel Lüdecke and Indrajeet Patil and Rémi Thériault and Mattan S. Ben-Shachar and Brenton M. Wiernik},
-      year = {2023},
-      journal = {CRAN},
-      doi = {10.32614/CRAN.package.report},
-      url = {https://easystats.github.io/report/},
-    }
+@Article{,\
+  title = {Automated Results Reporting as a Practical Tool to Improve Reproducibility and Methodological Best Practices Adoption},\
+  author = {Dominique Makowski and Daniel Lüdecke and Indrajeet Patil and Rémi Thériault and Mattan S. Ben-Shachar and Brenton M. Wiernik},\
+  year = {2023},\
+  journal = {CRAN},\
+  doi = {10.32614/CRAN.package.report},\
+  url = {https://easystats.github.io/report/},\
+}

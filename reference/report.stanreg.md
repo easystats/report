@@ -101,11 +101,11 @@ r
 #>   - The effect of qsec (Median = 0.93, 95% CI [0.42, 1.48]) has a 100.00%
 #> probability of being positive (> 0), 99.50% of being significant (> 0.30), and
 #> 0.40% of being large (> 1.81). The estimation successfully converged (Rhat =
-#> 1.001) but the indices are unreliable (ESS = 739)
+#> 1.001)
 #>   - The effect of wt (Median = -5.04, 95% CI [-5.96, -4.10]) has a 100.00%
 #> probability of being negative (< 0), 100.00% of being significant (< -0.30),
 #> and 100.00% of being large (< -1.81). The estimation successfully converged
-#> (Rhat = 1.000) and the indices are reliable (ESS = 1033)
+#> (Rhat = 1.000)
 #> 
 #> Following the Sequential Effect eXistence and sIgnificance Testing (SEXIT)
 #> framework, we report the median of the posterior distribution and its 95% CI
@@ -130,18 +130,18 @@ summary(r)
 #> and 100.00% probability of being negative (< 0), significant (< -0.30) and
 #> large (< -1.81)NANA
 as.data.frame(r)
-#> Parameter   | Median |         95% CI |     pd |  Rhat |  ESS
-#> -------------------------------------------------------------
-#> (Intercept) |  19.74 | [ 8.59, 29.70] | 99.70% | 1.002 |  668
-#> qsec        |   0.93 | [ 0.42,  1.48] |   100% | 1.001 |  739
-#> wt          |  -5.04 | [-5.96, -4.10] |   100% | 1.000 | 1033
-#>             |        |                |        |       |     
-#> ELPD        |        |                |        |       |     
-#> LOOIC       |        |                |        |       |     
-#> WAIC        |        |                |        |       |     
-#> R2          |        |                |        |       |     
-#> R2 (adj.)   |        |                |        |       |     
-#> Sigma       |        |                |        |       |     
+#> Parameter   | Median |         95% CI |     pd |  Rhat | ESS (tail)
+#> -------------------------------------------------------------------
+#> (Intercept) |  19.74 | [ 8.59, 29.70] | 99.70% | 1.002 |        592
+#> qsec        |   0.93 | [ 0.42,  1.48] |   100% | 1.001 |        513
+#> wt          |  -5.04 | [-5.96, -4.10] |   100% | 1.000 |        732
+#>             |        |                |        |       |           
+#> ELPD        |        |                |        |       |           
+#> LOOIC       |        |                |        |       |           
+#> WAIC        |        |                |        |       |           
+#> R2          |        |                |        |       |           
+#> R2 (adj.)   |        |                |        |       |           
+#> Sigma       |        |                |        |       |           
 #> 
 #> Parameter   |                   Prior |    Fit
 #> ----------------------------------------------

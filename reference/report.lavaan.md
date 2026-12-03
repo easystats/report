@@ -83,7 +83,7 @@ Template file for supporting new models:
 # \donttest{
 # Structural Equation Models (SEM)
 library(lavaan)
-#> This is lavaan 0.6-21
+#> This is lavaan 0.7-3
 #> lavaan is FREE software! Please report any bugs.
 structure <- "ind60 =~ x1 + x2 + x3
               dem60 =~ y1 + y2 + y3
@@ -117,7 +117,7 @@ suppressWarnings(report_table(model))
 #> Chi2_df       |             |              |       |        |            |    8.00
 #> p_Chi2        |             |              |       |        |            |    0.44
 #> p_Baseline    |             |              |       |        |            |    0.00
-#> GFI           |             |              |       |        |            |    0.97
+#> GFI           |             |              |       |        |            |    1.00
 #> AGFI          |             |              |       |        |            |    0.91
 #> NFI           |             |              |       |        |            |    0.97
 #> NNFI          |             |              |       |        |            |    1.00
@@ -138,7 +138,7 @@ suppressWarnings(report_table(model))
 #> BIC (adj.)    |             |              |       |        |            | 1571.69
 suppressWarnings(report_performance(model))
 #> The model is not significantly different from a baseline model (Chi2(8) = 7.98,
-#> p = 0.435). The GFI (.97 > .95) suggest a satisfactory fit., The model is not
+#> p = 0.435). The GFI (.00 > .95) suggest a satisfactory fit., The model is not
 #> significantly different from a baseline model (Chi2(8) = 7.98, p = 0.435). The
 #> AGFI (.91 > .90) suggest a satisfactory fit., The model is not significantly
 #> different from a baseline model (Chi2(8) = 7.98, p = 0.435). The NFI (.97 >
