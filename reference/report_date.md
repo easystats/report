@@ -71,9 +71,9 @@ Template file for supporting new models:
 library(report)
 
 report_date()
-#> It's Thursday, December 03 of the year 2026, at  6am 48 and 16 seconds
+#> It's Thursday, December 03 of the year 2026, at 10am 12 and 58 seconds
 summary(report_date())
-#> 03/12/26 - 06:48:16
+#> 03/12/26 - 10:12:58
 report_story()
 #> Did you ever hear the tragedy of Darth Plagueis The Wise? I thought not. It's
 #> not a story the Jedi would tell you. It's a Sith legend. Darth Plagueis was a
