@@ -97,28 +97,24 @@
 # report_model ----------------------------
 
 .report_model_kruskal <- function(x, table) {
-  # two-sample
-  if ("Parameter1" %in% names(table)) {
-    vars_full <- paste0(table$Parameter1[[1]], ", and ", table$Parameter2[[1]])
-
-    kruskal_text <- paste0(
-      trimws(x$method),
-      " testing the difference in ranks between ",
-      vars_full
-    )
-  } else {
-    # one-sample
-    vars_full <- paste0(table$Parameter[[1]])
-
-    kruskal_text <- paste0(
-      trimws(x$method),
-      " testing the difference in rank for ",
-      vars_full,
-      " and true location of 0"
-    )
+  if ("Parameter2" %in% names(table)) {
+    group_labels <- as.character(table$Parameter2)
+    group <- tryCatch(str2lang(group_labels[1L]), error = function(e) NULL)
+    if (
+      is.call(group) &&
+        length(group) == 2L &&
+        (identical(group[[1L]], quote(as.factor)) ||
+          identical(group[[1L]], quote(base::as.factor)))
+    ) {
+      group_label <- insight::safe_deparse(group[[2L]])
+      if (nzchar(group_label)) {
+        group_labels[1L] <- group_label
+        table$Parameter2 <- group_labels
+      }
+    }
   }
 
-  kruskal_text
+  .report_model_wilcox(x, table)
 }
 
 .report_parameters_kruskal <- function(table, stats, effsize, ...) {
