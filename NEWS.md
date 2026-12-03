@@ -16,6 +16,8 @@ Bug fixes
 
 * Fixed confidence interval headers in `report_table()` for hypothesis tests using a non-default confidence level (#408).
 
+* `report()` now includes the instruments in the formula it prints for `ivreg` models (#281).
+
 * Fixed an issue in `report()` where the reference level for logical predictors was incorrectly displayed as `[?]` instead of `FALSE` for the intercept (@M-Colley, #598).
 
 * `report()` handles `var.test()` results and reports the F statistic with both degrees of freedom, the p-value, and the variance ratio with its confidence interval (#238).
