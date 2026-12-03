@@ -12,6 +12,8 @@ Bug fixes
 
 * `report()` now preserves the test statistic and p-value from `shapiro.test()` and `bartlett.test()`, and includes degrees of freedom for `bartlett.test()` (#256).
 
+* Fixed confidence interval headers in `report_table()` for hypothesis tests using a non-default confidence level (#408).
+
 * Fixed an issue in `report()` where the reference level for logical predictors was incorrectly displayed as `[?]` instead of `FALSE` for the intercept (@M-Colley, #598).
 
 * Fixed `report()` text for `stanreg` and `brmsfit` models with predictors out of alphabetical order, which gave parameters the wrong Rhat and ESS. Earlier reports of such models had wrong values (@jmgirard, #343).
