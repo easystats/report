@@ -40,7 +40,7 @@ and context memory. The answer to this challenge is
 [`report_ai()`](https://easystats.github.io/report/reference/report_ai.md),
 a function that can be triggered via an argument from the main
 [`report()`](https://easystats.github.io/report/reference/report.md)
-function. By stripping away the narrative bloat in favour of highly
+function. By stripping away the narrative bloat in favor of highly
 structured, token-efficient formats,
 [`report_ai()`](https://easystats.github.io/report/reference/report_ai.md)
 bridges the gap between R and the context window, giving your AI

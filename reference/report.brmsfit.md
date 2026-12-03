@@ -141,10 +141,12 @@ summary(r)
 #> indices are unreliable (ESS = 428)
 #>   - The effect of b qsec (Median = 0.92, 95% CI [0.37, 1.48]) has 99.83%, 98.83%
 #> and 0.33% probability of being positive (> 0), significant (> 0.30) and large
-#> (> 1.81)NANA
+#> (> 1.81). The estimation successfully converged (Rhat = 1.009) but the indices
+#> are unreliable (ESS = 455)
 #>   - The effect of b wt (Median = -5.09, 95% CI [-6.14, -4.12]) has 100.00%,
 #> 100.00% and 100.00% probability of being negative (< 0), significant (< -0.30)
-#> and large (< -1.81)NANA
+#> and large (< -1.81). The estimation successfully converged (Rhat = 1.008) but
+#> the indices are unreliable (ESS = 357)
 as.data.frame(r)
 #> Parameter   |   Component | Median |         95% CI |     pd |  Rhat
 #> --------------------------------------------------------------------

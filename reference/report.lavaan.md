@@ -138,14 +138,14 @@ suppressWarnings(report_table(model))
 #> BIC (adj.)    |             |              |       |        |            | 1571.69
 suppressWarnings(report_performance(model))
 #> The model is not significantly different from a baseline model (Chi2(8) = 7.98,
-#> p = 0.435). The GFI (.00 > .95) suggest a satisfactory fit., The model is not
+#> p = 0.435). The GFI (1.00 > .95) suggest a satisfactory fit., The model is not
 #> significantly different from a baseline model (Chi2(8) = 7.98, p = 0.435). The
 #> AGFI (.91 > .90) suggest a satisfactory fit., The model is not significantly
 #> different from a baseline model (Chi2(8) = 7.98, p = 0.435). The NFI (.97 >
 #> .90) suggest a satisfactory fit., The model is not significantly different from
-#> a baseline model (Chi2(8) = 7.98, p = 0.435). The NNFI (.00 > .90) suggest a
+#> a baseline model (Chi2(8) = 7.98, p = 0.435). The NNFI (1.00 > .90) suggest a
 #> satisfactory fit., The model is not significantly different from a baseline
-#> model (Chi2(8) = 7.98, p = 0.435). The CFI (.00 > .90) suggest a satisfactory
+#> model (Chi2(8) = 7.98, p = 0.435). The CFI (1.00 > .90) suggest a satisfactory
 #> fit., The model is not significantly different from a baseline model (Chi2(8) =
 #> 7.98, p = 0.435). The RMSEA (.00 < .05) suggest a satisfactory fit., The model
 #> is not significantly different from a baseline model (Chi2(8) = 7.98, p =
@@ -154,7 +154,7 @@ suppressWarnings(report_performance(model))
 #> RFI (.95 > .90) suggest a satisfactory fit., The model is not significantly
 #> different from a baseline model (Chi2(8) = 7.98, p = 0.435). The PNFI (.52 >
 #> .50) suggest a satisfactory fit. and The model is not significantly different
-#> from a baseline model (Chi2(8) = 7.98, p = 0.435). The IFI (.00 > .90) suggest
+#> from a baseline model (Chi2(8) = 7.98, p = 0.435). The IFI (1.00 > .90) suggest
 #> a satisfactory fit.
 # }
 ```

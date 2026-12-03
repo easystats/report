@@ -64,7 +64,7 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.6.4" id="report-064">report 0.6.4<a class="anchor" aria-label="anchor" href="#report-064"></a></h2><p class="text-muted">CRAN release: 2026-05-04</p>
 <p>New features</p>
-<ul><li><p><code><a href="../reference/report_ai.html">report_ai()</a></code>: add support for <code>glm</code>, <code>merMod</code> (lme4), and <code>glmmTMB</code> model classes.</p></li>
+<ul><li><p><code><a href="../reference/report_ai.html">report_ai()</a></code>: add support for <code>glm</code>, <code>merMod</code> (<code>lme4</code>), and <code>glmmTMB</code> model classes.</p></li>
 <li><p><code><a href="../reference/report_ai.html">report_ai()</a></code>: <code>## Model</code> section now includes a CI / degrees-of-freedom estimation line (e.g., <code>Inference: 95% CI [Satterthwaite df]</code>) when the information is available from <code><a href="https://easystats.github.io/parameters/reference/model_parameters.html" class="external-link">parameters::model_parameters()</a></code>.</p></li>
 <li><p><code>report_ai.default()</code>: instead of stopping with an error, now emits a warning and falls back to the standard <code><a href="../reference/report.html">report()</a></code> output so that documents continue to render for unsupported model classes.</p></li>
 <li><p><code><a href="../reference/report.html">report()</a></code>: new <code>audience</code> argument (<code>"humans"</code> (default) or <code>"ai"</code>). When <code>"ai"</code>, <code><a href="../reference/report.html">report()</a></code> delegates to <code><a href="../reference/report_ai.html">report_ai()</a></code>. The default can be set globally via <code>options(report_audience = "ai")</code>.</p></li>

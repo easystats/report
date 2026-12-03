@@ -89,10 +89,15 @@ objects above).</p></dd>
 
 <dt id="arg-audience">audience<a class="anchor" aria-label="anchor" href="#arg-audience"></a></dt>
 <dd><p>The intended audience for the report. <code>"humans"</code> (default)
-produces the standard formatted text report. <code>"ai"</code> produces a compact,
-structured output optimised for consumption by a Large Language Model (LLM)
-or AI agent via <code><a href="report_ai.html">report_ai()</a></code>. The default can be changed globally with
-<code>options(report_audience = "ai")</code>.</p></dd>
+produces the standard narrative text report. <code>"ai"</code> produces a compact,
+structured Markdown output designed for consumption by a Large Language
+Model (LLM) or AI agent. It strikes a careful balance between
+comprehensiveness, specificity, and compactness, giving the model the
+clearest and most relevant analytical information at the lowest possible
+token cost. The output is a single character vector of class <code>report_ai</code>
+that can be pasted directly into a chat window or fed to an LLM API.
+The default can be changed globally with <code>options(report_audience = "ai")</code>.
+See <code><a href="../articles/report_ai.html">vignette("report_ai", package = "report")</a></code> for details and examples.</p></dd>
 
 </dl></div>
     <div class="section level2">

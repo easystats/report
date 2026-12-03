@@ -304,9 +304,11 @@ summary(r)
 #> 
 #>   - The effect of cyl (Median = -1.47, 95% CI [-2.35, -0.64]) has 100.00%, 99.83%
 #> and 20.50% probability of being negative (< 0), significant (< -0.30) and large
-#> (< -1.81)NANA
+#> (< -1.81). The estimation successfully converged (Rhat = 1.005) but the indices
+#> are unreliable (ESS = 754)
 #>   - The effect of wt (Median = -3.23, 95% CI [-4.71, -1.73]) has 99.92%, 99.92%
 #> and 96.75% probability of being negative (< 0), significant (< -0.30) and large
-#> (< -1.81)NANA
+#> (< -1.81). However, the estimation might not have successfuly converged (Rhat =
+#> 1.014) and the indices are unreliable (ESS = 467)
 # }
 ```

@@ -7,7 +7,7 @@ CRAN release: 2026-05-04
 New features
 
 - [`report_ai()`](https://easystats.github.io/report/reference/report_ai.md):
-  add support for `glm`, `merMod` (lme4), and `glmmTMB` model classes.
+  add support for `glm`, `merMod` (`lme4`), and `glmmTMB` model classes.
 
 - [`report_ai()`](https://easystats.github.io/report/reference/report_ai.md):
   `## Model` section now includes a CI / degrees-of-freedom estimation
