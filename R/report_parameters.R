@@ -229,7 +229,8 @@ print.report_parameters <- function(x, ...) {
 #' @keywords internal
 .ess_values <- function(x) {
   # recent versions of bayestestR and parameters name this column "ESS_tail"
-  if ("ESS" %in% names(x)) x$ESS else x$ESS_tail
+  ess_column <- intersect(c("ESS", "ESS_tail", "ESS_bulk"), names(x))[1]
+  if (is.na(ess_column)) NULL else x[[ess_column]]
 }
 
 
@@ -261,52 +262,34 @@ print.report_parameters <- function(x, ...) {
 
     if ("ESS" %in% names(diagnostic)) {
       stability <- effectsize::interpret_ess(diagnostic$ESS, ...)
-      text_output <- lapply(seq_along(stability), function(x) {
-        y <- switch(
-          EXPR = paste(
-            stability[x] == "sufficient",
-            convergence[x] == "converged"
-          ),
-          "TRUE TRUE" = paste0(
-            text_output,
-            " and the indices are reliable (ESS = ",
-            insight::format_value(diagnostic$ESS, digits = 0),
-            ")"
-          ),
-          "TRUE FALSE" = paste0(
-            text_output,
-            " even though the indices appear as reliable (ESS = ",
-            insight::format_value(diagnostic$ESS, digits = 0),
-            ")"
-          ),
-          "FALSE TRUE" = paste0(
-            text_output,
-            " but the indices are unreliable (ESS = ",
-            insight::format_value(diagnostic$ESS, digits = 0),
-            ")"
-          ),
-          "FALSE FALSE" = paste0(
-            text_output,
-            " and the indices are unreliable (ESS = ",
-            insight::format_value(diagnostic$ESS, digits = 0),
-            ")"
-          )
-        )
-        y[[x]]
-      })
-      text_output <- unlist(text_output)
+      stability_text <- c(
+        "TRUE TRUE" = " and the indices are reliable",
+        "TRUE FALSE" = " even though the indices appear as reliable",
+        "FALSE TRUE" = " but the indices are unreliable",
+        "FALSE FALSE" = " and the indices are unreliable"
+      )[paste(
+        !is.na(stability) & stability == "sufficient",
+        !is.na(convergence) & convergence == "converged"
+      )]
+      text_output <- paste0(
+        text_output,
+        stability_text,
+        " (ESS = ",
+        insight::format_value(diagnostic$ESS, digits = 0),
+        ")"
+      )
     }
   } else {
     text_output <- ""
   }
 
   if (only_when_insufficient) {
-    ifelse(
-      !identical(convergence, "converged") |
-        !identical(stability, "sufficient"),
-      text_output,
-      ""
-    )
+    sufficient <- !is.na(convergence) & convergence == "converged"
+    if (!is.null(stability)) {
+      sufficient <- sufficient & !is.na(stability) & stability == "sufficient"
+    }
+    text_output[sufficient] <- ""
+    text_output
   } else {
     text_output
   }
