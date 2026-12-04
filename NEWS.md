@@ -14,6 +14,8 @@ Bug fixes
 
 * `report()` now preserves the test statistic and p-value from `shapiro.test()` and `bartlett.test()`, and includes degrees of freedom for `bartlett.test()` (#256).
 
+* Fixed confidence interval headers in `report_table()` for hypothesis tests using a non-default confidence level (#408).
+
 * Fixed an issue in `report()` where the reference level for logical predictors was incorrectly displayed as `[?]` instead of `FALSE` for the intercept (@M-Colley, #598).
 
 * `report()` handles `var.test()` results and reports the F statistic with both degrees of freedom, the p-value, and the variance ratio with its confidence interval (#238).
