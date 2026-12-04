@@ -639,7 +639,12 @@ report_model.lm <- function(x, table = NULL, ...) {
   }
 
   # Formula
-  text_full <- paste0(text_full, to_predict_text, " (", format_formula(x), ")")
+  formula_text <- if (inherits(x, "ivreg")) {
+    .format_formula_expression(stats::formula(x))
+  } else {
+    format_formula(x)
+  }
+  text_full <- paste0(text_full, to_predict_text, " (", formula_text, ")")
   model_text <- paste0(model_text, to_predict_text)
 
   # Random

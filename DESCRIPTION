@@ -111,6 +111,7 @@ Collate:
     'report.MixMod.R'
     'report_text.R'
     'report.R'
+    'report.TukeyHSD.R'
     'report.htest.R'
     'report.aov.R'
     'report.bayesfactor_models.R'

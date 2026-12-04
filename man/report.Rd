@@ -38,6 +38,7 @@ class:
 \item \link[=report.data.frame]{Dataframes and vectors}
 \item \link[=report.htest]{Correlations and t-tests} (\code{htest})
 \item \link[=report.aov]{ANOVAs} (\verb{aov, anova, aovlist, ...})
+\item \link[=report.TukeyHSD]{Tukey post-hoc comparisons} (\code{TukeyHSD})
 \item \link[=report.lm]{Regression models} (\verb{glm, lm, ...})
 \item \link[=report.lm]{Mixed models} (\verb{glmer, lmer, glmmTMB, ...})
 \item \link[=report.stanreg]{Bayesian models} (\verb{stanreg, brms...})
