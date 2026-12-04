@@ -94,6 +94,9 @@ print.report_intercept <- function(x, ...) {
       )
     } else if (is.factor(intercept_data[[col]])) {
       ref_level <- .find_reference_level(intercept_data[[col]])
+      if (length(ref_level) != 1L) {
+        return("")
+      }
       intercept_text <- c(
         intercept_text,
         paste0(col, " = ", levels(intercept_data[[col]])[ref_level])
@@ -101,6 +104,9 @@ print.report_intercept <- function(x, ...) {
     } else if (is.logical(intercept_data[[col]])) {
       logical_factor <- as.factor(intercept_data[[col]])
       ref_level <- .find_reference_level(logical_factor)
+      if (length(ref_level) != 1L) {
+        return("")
+      }
       intercept_text <- c(
         intercept_text,
         paste0(col, " = ", levels(logical_factor)[ref_level])
@@ -108,6 +114,9 @@ print.report_intercept <- function(x, ...) {
     } else {
       intercept_text <- c(intercept_text, paste0(col, " = [?]"))
     }
+  }
+  if (is.null(intercept_text)) {
+    return("")
   }
   paste0(
     ", corresponding to ",
@@ -121,7 +130,7 @@ print.report_intercept <- function(x, ...) {
   tryCatch(
     {
       con <- stats::contrasts(f)
-      unname(which(apply(con, 1, function(i) sum(i) == 0)))
+      which(rowSums(con != 0) == 0)
     },
     error = function(e) {
       1

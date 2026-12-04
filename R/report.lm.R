@@ -743,6 +743,9 @@ report_text.lm <- function(x, table = NULL, ...) {
   model <- report_model(x, table = report_table_data, ...)
   perf <- report_performance(x, table = report_table_data, ...)
   intercept <- report_intercept(x, table = report_table_data, ...)
+  if (is.null(intercept)) {
+    intercept <- as.report_intercept("", summary = "")
+  }
 
   if (suppressWarnings(insight::is_nullmodel(x))) {
     params_text_full <- params_text <- ""

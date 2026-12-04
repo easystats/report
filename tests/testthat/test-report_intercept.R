@@ -57,6 +57,39 @@ test_that("reflevel", {
   m4 <- lm(mpg ~ more_than_4_cyl, data = mtcars)
   expect_identical(
     as.character(report_intercept(m4)),
-    "The model's intercept, corresponding to more_than_4_cyl = FALSE, is at 26.66 (95% CI [24.41, 28.92], t(30) = 24.16, p < .001)."
+    paste0(
+      "The model's intercept, corresponding to more_than_4_cyl = FALSE, is at 26.66 ",
+      "(95% CI [24.41, 28.92], t(30) = 24.16, p < .001)."
+    )
   )
+})
+
+test_that("reports omit the intercept for models without one", {
+  model <- lm(mpg ~ 0 + wt, data = mtcars)
+  out <- report(model)
+
+  expect_null(report_intercept(model))
+  expect_length(as.character(out), 1L)
+  expect_length(as.character(summary(out)), 1L)
+  expect_match(as.character(out), "Within this model", fixed = TRUE)
+  expect_no_match(as.character(out), "model's intercept", fixed = TRUE)
+  expect_no_match(as.character(summary(out)), "model's intercept", fixed = TRUE)
+})
+
+test_that("reports name a reference level only for a unique zero contrast row", {
+  data <- mtcars
+  data$cyl <- factor(data$cyl)
+
+  # Sum coding has no reference level.
+  contrasts(data$cyl) <- contr.sum(3L)
+  model <- lm(mpg ~ cyl, data = data)
+  text <- as.character(report_intercept(model))
+  expect_match(text, "The model's intercept is at", fixed = TRUE)
+
+  # A row that sums to zero can still have nonzero contrast coefficients.
+  contrasts(data$cyl) <- rbind(c(1, -1), c(0, 0), c(1, 1))
+  model <- lm(mpg ~ cyl, data = data)
+  text <- as.character(report_intercept(model))
+  expect_length(text, 1L)
+  expect_match(text, "corresponding to cyl = 6", fixed = TRUE)
 })
