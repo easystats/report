@@ -6,6 +6,8 @@ Bug fixes
 
 * `report()` now reports intercept-only linear models with composite responses without refitting them to obtain standardized coefficients (#296).
 
+* Hypothesis-test reports now label one-sided confidence intervals (#205, #199).
+
 * `report()` displays the grouping label without the `as.factor()` wrapper in Kruskal-Wallis test summaries (#401).
 
 * Fixed `report()` for survey logistic models by retaining t-test degrees of freedom, and removed partial matching of degrees-of-freedom columns in linear-model statistics (#613, #228). Supplied performance tables are now reused, avoiding unnecessary model refits and repeated diagnostics.

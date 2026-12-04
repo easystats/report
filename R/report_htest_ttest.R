@@ -73,7 +73,12 @@
   statistics <- paste0(
     main,
     ", ",
-    insight::format_ci(es_table$CI_low, es_table$CI_high, ci)
+    .format_htest_ci(
+      es_table$CI_low,
+      es_table$CI_high,
+      ci,
+      alternative = attr(es_table, "alternative", exact = TRUE)
+    )
   )
 
   result_table <- datawizard::data_rename(
