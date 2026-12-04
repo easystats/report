@@ -23,7 +23,11 @@ report.TukeyHSD <- function(x, ...) {
 #' @export
 report_table.TukeyHSD <- function(x, ...) {
   results <- parameters::model_parameters(x, ...)
-  attr(results, "ci") <- attr(x, "conf.level")
+  ci <- attr(x, "conf.level")
+  if ("CI" %in% names(results)) {
+    results$CI <- ci
+  }
+  attr(results, "ci") <- ci
   as.report_table(results)
 }
 
@@ -34,11 +38,22 @@ report_text.TukeyHSD <- function(x, table = NULL, ...) {
     table <- report_table(x, ...)
   }
 
+  ci <- attr(table, "ci", exact = TRUE)
+  if (is.null(ci)) {
+    ci <- attr(x, "conf.level")
+  }
+
   comparisons <- paste0(
-    "  - ", table$Term, ": ", table$Contrast,
-    " (difference = ", insight::format_value(table$Coefficient),
-    ", ", insight::format_ci(table$CI_low, table$CI_high, ci = attr(x, "conf.level")),
-    ", Tukey-adjusted ", insight::format_p(table$p, stars = FALSE, digits = "apa"),
+    "  - ",
+    table$Term,
+    ": ",
+    table$Contrast,
+    " (difference = ",
+    insight::format_value(table$Coefficient),
+    ", ",
+    insight::format_ci(table$CI_low, table$CI_high, ci = ci),
+    ", Tukey-adjusted ",
+    insight::format_p(table$p, stars = FALSE, digits = "apa"),
     ")."
   )
   results_text <- paste0(
