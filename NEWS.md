@@ -14,6 +14,8 @@ Bug fixes
 
 * Fixed an issue in `report()` where the reference level for logical predictors was incorrectly displayed as `[?]` instead of `FALSE` for the intercept (@M-Colley, #598).
 
+* `report()` handles `var.test()` results and reports the F statistic with both degrees of freedom, the p-value, and the variance ratio with its confidence interval (#238).
+
 * Fixed `report()` text for `stanreg` and `brmsfit` models with predictors out of alphabetical order, which gave parameters the wrong Rhat and ESS. Earlier reports of such models had wrong values (@jmgirard, #343).
 
 * Fixed `report()` for `stanreg` and `brmsfit` models, where the text no longer showed ESS with recent versions of *bayestestR*. It now shows the tail ESS (@jmgirard, #343).

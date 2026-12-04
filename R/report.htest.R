@@ -36,8 +36,8 @@ report.htest <- function(x, ...) {
   as.report(txt, table = tbl, ...)
 }
 
-.is_assumption_htest <- function(model_info) {
-  model_info$family %in% c("shapiro", "bartlett")
+.is_htest_without_effectsize <- function(model_info) {
+  model_info$family %in% c("shapiro", "bartlett") || isTRUE(model_info$is_ftest)
 }
 
 
@@ -53,7 +53,7 @@ report_effectsize.htest <- function(x, table = NULL, ...) {
     model_info <- suppressWarnings(insight::model_info(x, verbose = FALSE))
   }
 
-  if (.is_assumption_htest(model_info)) {
+  if (.is_htest_without_effectsize(model_info)) {
     return(as.report_effectsize("", rules = ""))
   }
 
@@ -162,7 +162,20 @@ report_table.htest <- function(x, ...) {
     model_info <- suppressWarnings(insight::model_info(x, verbose = FALSE))
   }
 
-  if (.is_assumption_htest(model_info)) {
+  if (.is_htest_without_effectsize(model_info)) {
+    if (isTRUE(model_info$is_ftest)) {
+      statistics <- data.frame(
+        Estimate = unname(x$estimate),
+        CI_low = x$conf.int[[1L]],
+        CI_high = x$conf.int[[2L]],
+        F = unname(x$statistic),
+        df = x$parameter[["num df"]],
+        df_error = x$parameter[["denom df"]],
+        p = x$p.value
+      )
+      return(as.report_table(statistics, ci = attr(x$conf.int, "conf.level")))
+    }
+
     statistic <- unname(x$statistic)
     statistics <- if (model_info$family == "shapiro") {
       data.frame(W = statistic, p = x$p.value)
@@ -214,11 +227,24 @@ report_statistics.htest <- function(x, table = NULL, ...) {
   if (is.null(model_info)) {
     model_info <- suppressWarnings(insight::model_info(x, verbose = FALSE))
   }
-  if (.is_assumption_htest(model_info)) {
+  if (.is_htest_without_effectsize(model_info)) {
     if (is.null(table)) {
       table <- report_table(x, model_info = model_info)
     }
-    statistic <- if (model_info$family == "shapiro") {
+    statistic <- if (isTRUE(model_info$is_ftest)) {
+      paste0(
+        "F(",
+        insight::format_value(table$df, protect_integers = TRUE),
+        ", ",
+        insight::format_value(table$df_error, protect_integers = TRUE),
+        ") = ",
+        insight::format_value(table$F, missing = "NA"),
+        ", variance ratio = ",
+        insight::format_value(table$Estimate, missing = "NA"),
+        ", ",
+        insight::format_ci(table$CI_low, table$CI_high, ci = attr(x$conf.int, "conf.level"))
+      )
+    } else if (model_info$family == "shapiro") {
       paste0("W = ", insight::format_value(table$W, missing = "NA"))
     } else {
       paste0(
@@ -345,7 +371,7 @@ report_parameters.htest <- function(x, table = NULL, ...) {
   table <- attributes(stats)$table
   effsize <- attributes(stats)$effsize
 
-  if (.is_assumption_htest(model_info)) {
+  if (.is_htest_without_effectsize(model_info)) {
     return(as.report_parameters(
       as.character(stats),
       table = table,
@@ -407,7 +433,7 @@ report_model.htest <- function(x, table = NULL, ...) {
     model_info <- suppressWarnings(insight::model_info(x, verbose = FALSE))
   }
 
-  if (.is_assumption_htest(model_info)) {
+  if (.is_htest_without_effectsize(model_info)) {
     txt <- paste0(x$method, " for ", x$data.name)
     return(as.report_model(txt, summary = txt))
   }
@@ -498,7 +524,7 @@ report_text.htest <- function(x, table = NULL, ...) {
   call_args <- c(list(x, table = table, model_info = model_info), dot_args)
   model <- do.call(report_model, call_args)
 
-  if (.is_assumption_htest(model_info)) {
+  if (.is_htest_without_effectsize(model_info)) {
     txt <- paste0("The ", model, " returned ", params, ".")
     return(as.report_text(txt, summary = txt))
   }

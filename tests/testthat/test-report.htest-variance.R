@@ -1,0 +1,18 @@
+test_that("variance tests report F and both degrees of freedom", {
+  x <- var.test(1:6, c(2, 2, 5, 7, 8), ratio = 2, conf.level = 0.90)
+  result <- report(x)
+  table <- report_table(x)
+
+  expect_identical(as.report_table(result), table)
+  expect_identical(table$F, unname(x$statistic))
+  expect_identical(table$df, x$parameter[["num df"]])
+  expect_identical(table$df_error, x$parameter[["denom df"]])
+  expect_identical(table$p, x$p.value)
+  expect_identical(table$Estimate, unname(x$estimate))
+  expect_identical(table$CI_low, x$conf.int[[1L]])
+  expect_identical(table$CI_high, x$conf.int[[2L]])
+  expect_identical(attr(table, "ci"), 0.90)
+  expect_match(as.character(result), "F(5, 4) = 0.23", fixed = TRUE)
+  expect_match(as.character(result), "variance ratio = 0.45", fixed = TRUE)
+  expect_match(as.character(result), "90% CI", fixed = TRUE)
+})
