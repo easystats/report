@@ -8,6 +8,8 @@ Bug fixes
 
 * `report()` displays the grouping label without the `as.factor()` wrapper in Kruskal-Wallis test summaries (#401).
 
+* Fixed `report()` for survey logistic models by retaining t-test degrees of freedom, and removed partial matching of degrees-of-freedom columns in linear-model statistics (#613, #228). Supplied performance tables are now reused, avoiding unnecessary model refits and repeated diagnostics.
+
 * `report()` now preserves the test statistic and p-value from `shapiro.test()` and `bartlett.test()`, and includes degrees of freedom for `bartlett.test()` (#256).
 
 * Fixed an issue in `report()` where the reference level for logical predictors was incorrectly displayed as `[?]` instead of `FALSE` for the intercept (@M-Colley, #598).
