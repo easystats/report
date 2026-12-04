@@ -17,6 +17,10 @@
 #' format_formula(model, "random")
 #' @export
 format_formula <- function(x, what = "conditional") {
-  f <- insight::safe_deparse(insight::find_formula(x, verbose = FALSE)[[what]])
+  .format_formula_expression(insight::find_formula(x, verbose = FALSE)[[what]])
+}
+
+.format_formula_expression <- function(x) {
+  f <- insight::safe_deparse(x)
   paste0("formula: ", paste(f, collapse = " + "))
 }

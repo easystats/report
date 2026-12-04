@@ -16,11 +16,15 @@ Bug fixes
 
 * Fixed confidence interval headers in `report_table()` for hypothesis tests using a non-default confidence level (#408).
 
+* `report()` now includes the instruments in the formula it prints for `ivreg` models (#281).
+
 * Fixed an issue in `report()` where the reference level for logical predictors was incorrectly displayed as `[?]` instead of `FALSE` for the intercept (@M-Colley, #598).
 
 * `report()` handles `var.test()` results and reports the F statistic with both degrees of freedom, the p-value, and the variance ratio with its confidence interval (#238).
 
 * Fixed `report()` text for `stanreg` and `brmsfit` models with predictors out of alphabetical order, which gave parameters the wrong Rhat and ESS. Earlier reports of such models had wrong values (@jmgirard, #343).
+
+* Fixed `report()` for character vectors when `n_entries = "all"`, and corrected empty summaries when `n_entries = 0` or there are no observed entries.
 
 * Fixed `report()` for `stanreg` and `brmsfit` models, where the text no longer showed ESS with recent versions of *bayestestR*. It now shows the tail ESS (@jmgirard, #343).
 
@@ -31,6 +35,11 @@ Bug fixes
 * `report()` and `format_model()` now describe multinomial and ordinal models with a logit or probit link as "multinomial logistic", "ordinal logistic", or "ordinal probit" models, instead of "logistic" or "probit" models (@jmgirard, #616).
 
 * Structural equation model reports preserve the sign and integer part of fit indices, and Bayesian diagnostics filter `only_when_insufficient` per parameter and support bulk effective sample size columns.
+
+* Fixed duplicated report text for data frames grouped by multiple variables.
+New features
+
+* `report()` supports `TukeyHSD()` results, including mean differences, simultaneous confidence intervals, and Tukey-adjusted p-values (#259).
 
 # report 0.6.4
 
