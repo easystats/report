@@ -158,7 +158,7 @@ report_table.lm <- function(x, include_effectsize = TRUE, ...) {
 
   # Combine -----
   # Add effectsize
-  if (include_effectsize) {
+  if (include_effectsize && !.skip_intercept_only_refit(x, ...)) {
     effsize <- report_effectsize(x, ...)
     params <- .combine_tables_effectsize(params, effsize)
   } else {
@@ -693,7 +693,7 @@ report_info.lm <- function(
   parameters = NULL,
   ...
 ) {
-  if (is.null(effectsize)) {
+  if (is.null(effectsize) && !.skip_intercept_only_refit(x, ...)) {
     effectsize <- report_effectsize(x, ...)
   }
 
@@ -733,6 +733,15 @@ report_info.lm <- function(
   # }
 
   as.report_info(info_text)
+}
+
+.skip_intercept_only_refit <- function(x, effectsize_method = "refit", ...) {
+  # Refitting a composite response can standardize its inputs separately.
+  identical(effectsize_method, "refit") &&
+    inherits(x, "lm") &&
+    !inherits(x, c("aov", "glm", "mlm")) &&
+    length(all.vars(stats::formula(x)[[2L]])) > 1L &&
+    isTRUE(suppressWarnings(insight::is_nullmodel(x)))
 }
 
 
@@ -777,7 +786,11 @@ report_text.lm <- function(x, table = NULL, ...) {
   params_text_full <- sub("^\\s+", "", params_text_full)
   params_text <- sub("^\\s+", "", params_text)
   perf <- trimws(perf)
-  intercept <- trimws(intercept)
+  intercept_text <- intercept_summary <- ""
+  if (!is.null(intercept)) {
+    intercept_text <- trimws(intercept)
+    intercept_summary <- summary(intercept_text)
+  }
 
   # 1) text_full
   text_full <- paste0(
@@ -786,8 +799,8 @@ report_text.lm <- function(x, table = NULL, ...) {
     ". ",
     perf,
     sep_after(perf),
-    intercept,
-    sep_after(intercept),
+    intercept_text,
+    sep_after(intercept_text),
     params_text_full,
     "\n\n",
     info
@@ -800,8 +813,8 @@ report_text.lm <- function(x, table = NULL, ...) {
     ". ",
     summary(perf),
     sep_after(summary(perf)),
-    summary(intercept),
-    sep_after(summary(intercept)),
+    intercept_summary,
+    sep_after(intercept_summary),
     params_text
   )
 
