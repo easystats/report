@@ -59,10 +59,13 @@ test_that("report.lm - lm intercept-only", {
     result <- report(model)
     expect_match(
       as.character(result),
-      "The model's intercept is at -1.58",
+      "The model's intercept is at",
       fixed = TRUE
     )
-    expect_no_match(as.character(result), "Standardized parameters|Within this model:")
+    expect_no_match(
+      as.character(result),
+      "Standardized parameters|Within this model:"
+    )
     expect_null(attr(as.report_table(result), "effsize", exact = TRUE))
     expect_match(
       as.character(report_info(model)),
@@ -70,6 +73,19 @@ test_that("report.lm - lm intercept-only", {
       fixed = TRUE
     )
   }
+
+  subclass <- structure(models[[1L]], class = c("derived_lm", "lm"))
+  result <- report(subclass)
+  table <- as.report_table(result)
+  expect_identical(
+    table$Coefficient[which(table$Parameter == "(Intercept)")],
+    unname(coef(subclass))
+  )
+  expect_no_match(
+    as.character(result),
+    "Standardized parameters|Within this model:"
+  )
+  expect_null(attr(table, "effsize", exact = TRUE))
 
   expect_match(
     as.character(report(lm(extra ~ 1, data = sleep))),

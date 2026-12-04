@@ -728,9 +728,10 @@ report_info.lm <- function(
 .skip_intercept_only_refit <- function(x, effectsize_method = "refit", ...) {
   # Refitting a composite response can standardize its inputs separately.
   identical(effectsize_method, "refit") &&
-    identical(class(x), "lm") &&
+    inherits(x, "lm") &&
+    !inherits(x, c("aov", "glm", "mlm")) &&
     length(all.vars(stats::formula(x)[[2L]])) > 1L &&
-    suppressWarnings(insight::is_nullmodel(x))
+    isTRUE(suppressWarnings(insight::is_nullmodel(x)))
 }
 
 
