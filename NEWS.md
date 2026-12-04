@@ -24,6 +24,8 @@ Bug fixes
 
 * Fixed `report()` text for `stanreg` and `brmsfit` models with predictors out of alphabetical order, which gave parameters the wrong Rhat and ESS. Earlier reports of such models had wrong values (@jmgirard, #343).
 
+* Fixed `report()` for character vectors when `n_entries = "all"`, and corrected empty summaries when `n_entries = 0` or there are no observed entries.
+
 * Fixed `report()` for `stanreg` and `brmsfit` models, where the text no longer showed ESS with recent versions of *bayestestR*. It now shows the tail ESS (@jmgirard, #343).
 
 * Fixed an issue in `report()` where the random effects of mixed models named only the first grouping factor, or named a random slope instead of its grouping factor. Interaction grouping factors such as `island:sex` are now described as "the interaction of island and sex" (@jmgirard, #616).
