@@ -18,8 +18,8 @@
       
       The Wilcoxon signed rank exact test testing the difference in ranks between x
       and y suggests that the effect is positive, statistically not significant, and
-      very large (W = 40.00, p = 0.986; r (rank biserial) = 0.78, 95% CI [-1.00,
-      0.93])
+      very large (W = 40.00, p = 0.986; r (rank biserial) = 0.78, one-sided 95% CI
+      [-1.00, 0.93])
 
 ---
 
@@ -30,7 +30,8 @@
       
       The Wilcoxon signed rank exact test testing the difference in ranks between x
       and y suggests that the effect is positive, statistically significant, and very
-      large (W = 40.00, p = 0.020; r (rank biserial) = 0.78, 95% CI [0.40, 1.00])
+      large (W = 40.00, p = 0.020; r (rank biserial) = 0.78, one-sided 95% CI [0.40,
+      1.00])
 
 ---
 
@@ -54,7 +55,7 @@
       The Wilcoxon rank sum test with continuity correction testing the difference in
       ranks between mtcars$am and mtcars$wt suggests that the effect is negative,
       statistically significant, and very large (W = 0.00, p < .001; r (rank
-      biserial) = -1.00, 95% CI [-1.00, -1.00])
+      biserial) = -1.00, one-sided 95% CI [-1.00, -1.00])
 
 ---
 

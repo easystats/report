@@ -42,7 +42,12 @@
     statistics <- paste0(
       main,
       ", ",
-      insight::format_ci(cor_table$CI_low, cor_table$CI_high, ci)
+      .format_htest_ci(
+        cor_table$CI_low,
+        cor_table$CI_high,
+        ci,
+        alternative = attr(cor_table, "alternative", exact = TRUE)
+      )
     )
 
     result_table <- cor_table[c(estimate, "CI_low", "CI_high")]

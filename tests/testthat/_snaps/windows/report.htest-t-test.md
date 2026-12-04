@@ -19,8 +19,8 @@
       
       The One Sample t-test testing the difference between iris$Sepal.Width (mean =
       3.06) and mu = -1 suggests that the effect is positive, statistically not
-      significant, and large (difference = 4.06, 95% CI [-Inf, 3.12], t(149) =
-      114.01, p > .999; Cohen's d = 9.31, 95% CI [-Inf, 10.19])
+      significant, and large (difference = 4.06, one-sided 95% CI [-Inf, 3.12],
+      t(149) = 114.01, p > .999; Cohen's d = 9.31, one-sided 95% CI [-Inf, 10.19])
 
 ---
 
@@ -31,8 +31,8 @@
       
       The One Sample t-test testing the difference between iris$Sepal.Width (mean =
       3.06) and mu = 5 suggests that the effect is negative, statistically not
-      significant, and large (difference = -1.94, 95% CI [3.00, Inf], t(149) =
-      -54.59, p > .999; Cohen's d = -4.46, 95% CI [-4.89, Inf])
+      significant, and large (difference = -1.94, one-sided 95% CI [3.00, Inf],
+      t(149) = -54.59, p > .999; Cohen's d = -4.46, one-sided 95% CI [-4.89, Inf])
 
 ---
 
@@ -55,8 +55,9 @@
       
       The Welch Two Sample t-test testing the difference of mtcars$wt by mtcars$am
       (mean in group 0 = 3.77, mean in group 1 = 2.41) suggests that the effect is
-      positive, statistically not significant, and large (difference = 1.36, 95% CI
-      [-Inf, 1.78], t(29.23) = 5.49, p > .999; Cohen's d = 1.93, 95% CI [-Inf, 2.63])
+      positive, statistically not significant, and large (difference = 1.36,
+      one-sided 95% CI [-Inf, 1.78], t(29.23) = 5.49, p > .999; Cohen's d = 1.93,
+      one-sided 95% CI [-Inf, 2.63])
 
 ---
 
@@ -67,8 +68,9 @@
       
       The Welch Two Sample t-test testing the difference of mtcars$wt by mtcars$am
       (mean in group 0 = 3.77, mean in group 1 = 2.41) suggests that the effect is
-      positive, statistically significant, and large (difference = 1.36, 95% CI
-      [0.94, Inf], t(29.23) = 5.49, p < .001; Cohen's d = 1.93, 95% CI [1.21, Inf])
+      positive, statistically significant, and large (difference = 1.36, one-sided
+      95% CI [0.94, Inf], t(29.23) = 5.49, p < .001; Cohen's d = 1.93, one-sided 95%
+      CI [1.21, Inf])
 
 ---
 
@@ -95,8 +97,8 @@
       
       The Paired t-test testing the difference between x and y (mean difference =
       0.43) suggests that the effect is positive, statistically not significant, and
-      large (difference = 0.43, 95% CI [-Inf, 0.70], t(8) = 3.04, p = 0.992; Cohen's
-      d = 1.01, 95% CI [-Inf, 1.67])
+      large (difference = 0.43, one-sided 95% CI [-Inf, 0.70], t(8) = 3.04, p =
+      0.992; Cohen's d = 1.01, one-sided 95% CI [-Inf, 1.67])
 
 ---
 
@@ -109,8 +111,8 @@
       
       The Paired t-test testing the difference between x and y (mean difference =
       0.43) suggests that the effect is positive, statistically significant, and
-      large (difference = 0.43, 95% CI [0.17, Inf], t(8) = 3.04, p = 0.008; Cohen's d
-      = 1.01, 95% CI [0.30, Inf])
+      large (difference = 0.43, one-sided 95% CI [0.17, Inf], t(8) = 3.04, p = 0.008;
+      Cohen's d = 1.01, one-sided 95% CI [0.30, Inf])
 
 ---
 

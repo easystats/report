@@ -26,10 +26,11 @@
   statistics <- paste0(
     main,
     ", ",
-    insight::format_ci(
+    .format_htest_ci(
       wilcox_table$rank_biserial_CI_low,
       wilcox_table$rank_biserial_CI_high,
-      ci
+      ci,
+      alternative = attr(wilcox_table, "alternative", exact = TRUE)
     )
   )
 

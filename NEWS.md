@@ -6,6 +6,8 @@ Bug fixes
 
 * `report()` now reports intercept-only linear models with composite responses without refitting them to obtain standardized coefficients (#296).
 
+* Hypothesis-test reports now label one-sided confidence intervals (#205, #199).
+
 * `report()` displays the grouping label without the `as.factor()` wrapper in Kruskal-Wallis test summaries (#401).
 
 * Fixed `report()` for survey logistic models by retaining t-test degrees of freedom, and removed partial matching of degrees-of-freedom columns in linear-model statistics (#613, #228). Supplied performance tables are now reused, avoiding unnecessary model refits and repeated diagnostics.
@@ -15,6 +17,8 @@ Bug fixes
 * Fixed confidence interval headers in `report_table()` for hypothesis tests using a non-default confidence level (#408).
 
 * Fixed an issue in `report()` where the reference level for logical predictors was incorrectly displayed as `[?]` instead of `FALSE` for the intercept (@M-Colley, #598).
+
+* `report()` handles `var.test()` results and reports the F statistic with both degrees of freedom, the p-value, and the variance ratio with its confidence interval (#238).
 
 * Fixed `report()` text for `stanreg` and `brmsfit` models with predictors out of alphabetical order, which gave parameters the wrong Rhat and ESS. Earlier reports of such models had wrong values (@jmgirard, #343).
 

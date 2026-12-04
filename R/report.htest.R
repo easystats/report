@@ -36,8 +36,8 @@ report.htest <- function(x, ...) {
   as.report(txt, table = tbl, ...)
 }
 
-.is_assumption_htest <- function(model_info) {
-  model_info$family %in% c("shapiro", "bartlett")
+.use_htest_statistics_only <- function(model_info) {
+  model_info$family %in% c("shapiro", "bartlett") || isTRUE(model_info$is_ftest)
 }
 
 
@@ -53,7 +53,7 @@ report_effectsize.htest <- function(x, table = NULL, ...) {
     model_info <- suppressWarnings(insight::model_info(x, verbose = FALSE))
   }
 
-  if (.is_assumption_htest(model_info)) {
+  if (.use_htest_statistics_only(model_info)) {
     return(as.report_effectsize("", rules = ""))
   }
 
@@ -162,7 +162,33 @@ report_table.htest <- function(x, ...) {
     model_info <- suppressWarnings(insight::model_info(x, verbose = FALSE))
   }
 
-  if (.is_assumption_htest(model_info)) {
+  if (.use_htest_statistics_only(model_info)) {
+    if (isTRUE(model_info$is_ftest)) {
+      degrees <- unname(c(x$parameter, NA_integer_, NA_integer_))[1:2]
+      statistics <- data.frame(
+        F = unname(x$statistic),
+        df = degrees[1L],
+        df_error = degrees[2L],
+        p = x$p.value
+      )
+      if (
+        identical(x$method, "F test to compare two variances") &&
+          length(x$estimate) == 1L &&
+          length(x$conf.int) == 2L
+      ) {
+        statistics <- cbind(
+          data.frame(
+            Estimate = unname(x$estimate),
+            CI_low = x$conf.int[[1L]],
+            CI_high = x$conf.int[[2L]]
+          ),
+          statistics
+        )
+        return(as.report_table(statistics, ci = attr(x$conf.int, "conf.level")))
+      }
+      return(as.report_table(statistics))
+    }
+
     statistic <- unname(x$statistic)
     statistics <- if (model_info$family == "shapiro") {
       data.frame(W = statistic, p = x$p.value)
@@ -220,11 +246,42 @@ report_statistics.htest <- function(x, table = NULL, ...) {
   if (is.null(model_info)) {
     model_info <- suppressWarnings(insight::model_info(x, verbose = FALSE))
   }
-  if (.is_assumption_htest(model_info)) {
+  if (.use_htest_statistics_only(model_info)) {
     if (is.null(table)) {
       table <- report_table(x, model_info = model_info)
     }
-    statistic <- if (model_info$family == "shapiro") {
+    statistic <- if (isTRUE(model_info$is_ftest)) {
+      statistic_label <- "F"
+      degrees <- c(table$df, table$df_error)
+      if (length(degrees) == 2L && !anyNA(degrees)) {
+        statistic_label <- paste0(
+          "F(",
+          insight::format_value(table$df, protect_integers = TRUE),
+          ", ",
+          insight::format_value(table$df_error, protect_integers = TRUE),
+          ")"
+        )
+      }
+      f_statistic <- paste0(
+        statistic_label,
+        " = ",
+        insight::format_value(table$F, missing = "NA")
+      )
+      if ("Estimate" %in% names(table)) {
+        f_statistic <- paste0(
+          f_statistic,
+          ", variance ratio = ",
+          insight::format_value(table$Estimate, missing = "NA"),
+          ", ",
+          insight::format_ci(
+            table$CI_low,
+            table$CI_high,
+            ci = attr(table, "ci")
+          )
+        )
+      }
+      f_statistic
+    } else if (model_info$family == "shapiro") {
       paste0("W = ", insight::format_value(table$W, missing = "NA"))
     } else {
       paste0(
@@ -278,10 +335,11 @@ report_statistics.htest <- function(x, table = NULL, ...) {
     txt <- paste0(
       txt,
       ", ",
-      insight::format_ci(
+      .format_htest_ci(
         table$CI_low,
         table$CI_high,
-        ci = attributes(x$conf.int)$conf.level
+        ci = attributes(x$conf.int)$conf.level,
+        alternative = x$alternative
       )
     )
   }
@@ -332,6 +390,21 @@ report_statistics.htest <- function(x, table = NULL, ...) {
 }
 
 
+.format_htest_ci <- function(low, high, ci, alternative) {
+  ci_text <- insight::format_ci(low, high, ci)
+  if (
+    any(grepl(
+      "^(less|greater)$|\\b(less|greater) than\\b",
+      alternative,
+      ignore.case = TRUE
+    ))
+  ) {
+    ci_text <- paste0("one-sided ", ci_text)
+  }
+  ci_text
+}
+
+
 # report_parameters ------------------------------------------------------------
 
 #' @rdname report.htest
@@ -351,7 +424,7 @@ report_parameters.htest <- function(x, table = NULL, ...) {
   table <- attributes(stats)$table
   effsize <- attributes(stats)$effsize
 
-  if (.is_assumption_htest(model_info)) {
+  if (.use_htest_statistics_only(model_info)) {
     return(as.report_parameters(
       as.character(stats),
       table = table,
@@ -413,7 +486,7 @@ report_model.htest <- function(x, table = NULL, ...) {
     model_info <- suppressWarnings(insight::model_info(x, verbose = FALSE))
   }
 
-  if (.is_assumption_htest(model_info)) {
+  if (.use_htest_statistics_only(model_info)) {
     txt <- paste0(x$method, " for ", x$data.name)
     return(as.report_model(txt, summary = txt))
   }
@@ -504,7 +577,7 @@ report_text.htest <- function(x, table = NULL, ...) {
   call_args <- c(list(x, table = table, model_info = model_info), dot_args)
   model <- do.call(report_model, call_args)
 
-  if (.is_assumption_htest(model_info)) {
+  if (.use_htest_statistics_only(model_info)) {
     txt <- paste0("The ", model, " returned ", params, ".")
     return(as.report_text(txt, summary = txt))
   }
