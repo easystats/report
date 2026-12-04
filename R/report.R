@@ -7,6 +7,7 @@
 #'  - [Dataframes and vectors][report.data.frame]
 #'  - [Correlations and t-tests][report.htest] (`htest`)
 #'  - [ANOVAs][report.aov] (`aov, anova, aovlist, ...`)
+#'  - [Tukey post-hoc comparisons][report.TukeyHSD] (`TukeyHSD`)
 #'  - [Regression models][report.lm] (`glm, lm, ...`)
 #'  - [Mixed models][report.lm] (`glmer, lmer, glmmTMB, ...`)
 #'  - [Bayesian models][report.stanreg] (`stanreg, brms...`)
