@@ -4,6 +4,8 @@ Bug fixes
 
 * Linear model reports handle models without an intercept and omit reference-level wording when contrasts have no unique reference level (#156).
 
+* `report()` now reports intercept-only linear models with composite responses without refitting them to obtain standardized coefficients (#296).
+
 * `report()` displays the grouping label without the `as.factor()` wrapper in Kruskal-Wallis test summaries (#401).
 
 * `report()` now preserves the test statistic and p-value from `shapiro.test()` and `bartlett.test()`, and includes degrees of freedom for `bartlett.test()` (#256).
