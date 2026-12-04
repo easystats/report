@@ -32,6 +32,7 @@ Bug fixes
 
 * Structural equation model reports preserve the sign and integer part of fit indices, and Bayesian diagnostics filter `only_when_insufficient` per parameter and support bulk effective sample size columns.
 
+* Fixed duplicated report text for data frames grouped by multiple variables.
 New features
 
 * `report()` supports `TukeyHSD()` results, including mean differences, simultaneous confidence intervals, and Tukey-adjusted p-values (#259).
