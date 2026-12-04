@@ -158,7 +158,7 @@ report_table.lm <- function(x, include_effectsize = TRUE, ...) {
 
   # Combine -----
   # Add effectsize
-  if (include_effectsize) {
+  if (include_effectsize && !.skip_intercept_only_refit(x, ...)) {
     effsize <- report_effectsize(x, ...)
     params <- .combine_tables_effectsize(params, effsize)
   } else {
@@ -683,7 +683,7 @@ report_info.lm <- function(
   parameters = NULL,
   ...
 ) {
-  if (is.null(effectsize)) {
+  if (is.null(effectsize) && !.skip_intercept_only_refit(x, ...)) {
     effectsize <- report_effectsize(x, ...)
   }
 
@@ -723,6 +723,14 @@ report_info.lm <- function(
   # }
 
   as.report_info(info_text)
+}
+
+.skip_intercept_only_refit <- function(x, effectsize_method = "refit", ...) {
+  # Refitting a composite response can standardize its inputs separately.
+  identical(effectsize_method, "refit") &&
+    identical(class(x), "lm") &&
+    length(all.vars(stats::formula(x)[[2L]])) > 1L &&
+    suppressWarnings(insight::is_nullmodel(x))
 }
 
 
