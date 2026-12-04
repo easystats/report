@@ -40,7 +40,7 @@ test_that("report.lm - glm", {
 test_that("report.lm - lm intercept-only", {
   data(sleep)
   d <- datawizard::data_modify(sleep, group = as.integer(group) - 1L)
-  d_wide <<- datawizard::data_to_wide(
+  d_wide <- datawizard::data_to_wide(
     d,
     names_from = "group",
     values_from = "extra",
@@ -48,6 +48,53 @@ test_that("report.lm - lm intercept-only", {
   )
 
   model_io <- lm(d_wide$group0 - d_wide$group1 ~ 1)
-  out <- suppressWarnings(report(model_io, verbose = FALSE))
+  out <- suppressWarnings(report(model_io))
   expect_snapshot(variant = "windows", out)
+
+  models <- list(
+    lm(group0 - group1 ~ 1, data = d_wide),
+    with(d_wide, lm(group0 - group1 ~ 1))
+  )
+  for (model in models) {
+    result <- report(model)
+    expect_match(
+      as.character(result),
+      "The model's intercept is at",
+      fixed = TRUE
+    )
+    expect_no_match(
+      as.character(result),
+      "Standardized parameters|Within this model:"
+    )
+    expect_null(attr(as.report_table(result), "effsize", exact = TRUE))
+    expect_match(
+      as.character(report_info(model)),
+      "Wald t-distribution approximation",
+      fixed = TRUE
+    )
+  }
+
+  subclass <- structure(models[[1L]], class = c("derived_lm", "lm"))
+  result <- report(subclass)
+  table <- as.report_table(result)
+  expect_identical(
+    table$Coefficient[which(table$Parameter == "(Intercept)")],
+    unname(coef(subclass))
+  )
+  expect_no_match(
+    as.character(result),
+    "Standardized parameters|Within this model:"
+  )
+  expect_null(attr(table, "effsize", exact = TRUE))
+
+  expect_match(
+    as.character(report(lm(extra ~ 1, data = sleep))),
+    "Standardized parameters were obtained",
+    fixed = TRUE
+  )
+  expect_match(
+    as.character(report(models[[1L]], effectsize_method = "basic")),
+    "Parameters were scaled",
+    fixed = TRUE
+  )
 })
