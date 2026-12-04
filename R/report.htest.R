@@ -329,7 +329,13 @@ report_statistics.htest <- function(x, table = NULL, ...) {
 
 .format_htest_ci <- function(low, high, ci, alternative) {
   ci_text <- insight::format_ci(low, high, ci)
-  if (isTRUE(alternative %in% c("less", "greater"))) {
+  if (
+    any(grepl(
+      "^(less|greater)$|\\b(less|greater) than\\b",
+      alternative,
+      ignore.case = TRUE
+    ))
+  ) {
     ci_text <- paste0("one-sided ", ci_text)
   }
   ci_text

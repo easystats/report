@@ -6,7 +6,7 @@ Bug fixes
 
 * `report()` now reports intercept-only linear models with composite responses without refitting them to obtain standardized coefficients (#296).
 
-* Hypothesis-test reports now identify one-sided confidence intervals in the text (#205, #199).
+* Hypothesis-test reports now label one-sided confidence intervals (#205, #199).
 
 * `report()` displays the grouping label without the `as.factor()` wrapper in Kruskal-Wallis test summaries (#401).
 
