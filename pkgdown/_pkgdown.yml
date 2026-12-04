@@ -96,6 +96,7 @@ reference:
           - report.lm
           - report.stanreg
           - report.test_performance
+          - report.TukeyHSD
           - report.estimate_contrasts
           - report.compare.loo
           - report.BFBayesFactor
