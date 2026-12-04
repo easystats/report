@@ -93,3 +93,16 @@ test_that("reports name a reference level only for a unique zero contrast row", 
   expect_length(text, 1L)
   expect_match(text, "corresponding to cyl = 6", fixed = TRUE)
 })
+
+test_that("an ambiguous fitted factor does not hide other intercept references", {
+  data <- transform(mtcars, gear = factor(gear), cyl = factor(cyl))
+  model <- lm(
+    mpg ~ gear + cyl + wt,
+    data = data,
+    contrasts = list(cyl = contr.sum)
+  )
+  text <- as.character(report_intercept(model))
+
+  expect_match(text, "corresponding to gear = 3 and wt = 0", fixed = TRUE)
+  expect_no_match(text, "cyl =", fixed = TRUE)
+})

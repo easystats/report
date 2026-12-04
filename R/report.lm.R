@@ -743,9 +743,6 @@ report_text.lm <- function(x, table = NULL, ...) {
   model <- report_model(x, table = report_table_data, ...)
   perf <- report_performance(x, table = report_table_data, ...)
   intercept <- report_intercept(x, table = report_table_data, ...)
-  if (is.null(intercept)) {
-    intercept <- as.report_intercept("", summary = "")
-  }
 
   if (suppressWarnings(insight::is_nullmodel(x))) {
     params_text_full <- params_text <- ""
@@ -770,7 +767,11 @@ report_text.lm <- function(x, table = NULL, ...) {
   params_text_full <- sub("^\\s+", "", params_text_full)
   params_text <- sub("^\\s+", "", params_text)
   perf <- trimws(perf)
-  intercept <- trimws(intercept)
+  intercept_text <- intercept_summary <- ""
+  if (!is.null(intercept)) {
+    intercept_text <- trimws(intercept)
+    intercept_summary <- summary(intercept_text)
+  }
 
   # 1) text_full
   text_full <- paste0(
@@ -779,8 +780,8 @@ report_text.lm <- function(x, table = NULL, ...) {
     ". ",
     perf,
     sep_after(perf),
-    intercept,
-    sep_after(intercept),
+    intercept_text,
+    sep_after(intercept_text),
     params_text_full,
     "\n\n",
     info
@@ -793,8 +794,8 @@ report_text.lm <- function(x, table = NULL, ...) {
     ". ",
     summary(perf),
     sep_after(summary(perf)),
-    summary(intercept),
-    sep_after(summary(intercept)),
+    intercept_summary,
+    sep_after(intercept_summary),
     params_text
   )
 
