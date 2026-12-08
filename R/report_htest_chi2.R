@@ -129,6 +129,15 @@
   )
 }
 
+chi2_type <- function(x) {
+  if (grepl("probabilities", x$method, fixed = TRUE)) {
+    out <- "probabilities"
+  } else if (grepl("Pearson", x$method, fixed = TRUE)) {
+    out <- "pearson"
+  }
+  out
+}
+
 # report_parameters ----------------------------
 
 .report_parameters_chi2 <- function(table, stats, effsize, ...) {
