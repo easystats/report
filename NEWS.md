@@ -2,6 +2,8 @@
 
 Bug fixes
 
+* `report_table()` for `bayesfactor_models` objects no longer fails when printed, because the table no longer contains an unnamed `log_BF` column (#323).
+
 * Linear model reports handle models without an intercept and omit reference-level wording when contrasts have no unique reference level (#156).
 
 * `report()` now reports intercept-only linear models with composite responses without refitting them to obtain standardized coefficients (#296).
