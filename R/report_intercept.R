@@ -138,12 +138,14 @@ print.report_intercept <- function(x, ...) {
   if (is.null(fitted_contrasts) || col %in% names(fitted_contrasts)) {
     return(fitted_contrasts[[col]])
   }
-  match <- vapply(
+  matched <- vapply(
     names(fitted_contrasts),
-    function(nm) col %in% all.vars(str2lang(nm)),
+    function(nm) {
+      col %in% all.vars(tryCatch(str2lang(nm), error = function(e) NULL))
+    },
     logical(1)
   )
-  if (any(match)) fitted_contrasts[[which(match)[1L]]]
+  if (any(matched)) fitted_contrasts[[which(matched)[1L]]]
 }
 
 
