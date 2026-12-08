@@ -27,7 +27,7 @@ test_that("models, table printing", {
   tab <- report_table(BFmodels)
   expect_false(anyNA(names(tab)))
   expect_false(anyNA(names(summary(tab))))
-  expect_identical(ncol(summary(tab)), 2L)
+  expect_named(summary(tab), c("Model", "Bayes factor"))
   expect_output(print(tab), "BF against model")
   expect_output(print(summary(tab)), "Bayes factor")
 })
