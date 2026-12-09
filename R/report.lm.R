@@ -489,7 +489,7 @@ report_parameters.lm <- function(
       rules = effectsize::rules(0.05, c("significant", "non-significant"))
     ),
     " and ",
-    effectsize::interpret_direction(params$Coefficient)
+    effectsize::interpret_direction(.coefficient_direction(params))
   )
 
   # Effect size
@@ -514,6 +514,17 @@ report_parameters.lm <- function(
     effectsize = effsize,
     ...
   )
+}
+
+
+# Direction of an estimate. Exponentiated coefficients (odds ratios, risk
+# ratios, ...) are ratios, so the null value is 1 instead of 0.
+.coefficient_direction <- function(params) {
+  coefs <- params$Coefficient
+  if (isTRUE(attributes(params)$exponentiate)) {
+    coefs <- coefs - 1
+  }
+  coefs
 }
 
 

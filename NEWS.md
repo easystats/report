@@ -2,6 +2,8 @@
 
 Bug fixes
 
+* `report()` for models fitted with `exponentiate = TRUE` now judges the direction of ratio estimates (odds ratios, risk ratios) against 1 instead of 0, so a ratio below 1 is described as negative.
+
 * Linear model reports handle models without an intercept and omit reference-level wording when contrasts have no unique reference level (#156).
 
 * `report()` now reports intercept-only linear models with composite responses without refitting them to obtain standardized coefficients (#296).

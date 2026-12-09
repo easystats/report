@@ -98,3 +98,13 @@ test_that("report.lm - lm intercept-only", {
     fixed = TRUE
   )
 })
+
+test_that("report.lm - exponentiated estimates use 1 as null value", {
+  m <- glm(am ~ wt + hp, data = mtcars, family = binomial)
+  out <- as.character(report_parameters(m, exponentiate = TRUE))
+  expect_match(out[grepl("effect of wt", out, fixed = TRUE)], "significant and negative", fixed = TRUE)
+  expect_match(out[grepl("effect of hp", out, fixed = TRUE)], "significant and positive", fixed = TRUE)
+  # same direction as on the log-odds scale
+  out_log <- as.character(report_parameters(m))
+  expect_match(out_log[grepl("effect of wt", out_log, fixed = TRUE)], "significant and negative", fixed = TRUE)
+})
