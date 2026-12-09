@@ -26,6 +26,8 @@ get_model_type_prefix <- function(info) {
         "probit "
       }
     )
+  } else if (info$is_beta) {
+    "beta "
   } else if (info$is_logit) {
     "logistic "
   } else if (info$is_probit) {

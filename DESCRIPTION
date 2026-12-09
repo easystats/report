@@ -1,7 +1,7 @@
 Package: report
 Type: Package
 Title: Automated Reporting of Results and Statistical Models
-Version: 0.6.4.20
+Version: 0.6.4.21
 Authors@R:
     c(person(given = "Dominique",
              family = "Makowski",
@@ -80,6 +80,7 @@ Suggests:
     Formula,
     rmarkdown,
     rstanarm,
+    betareg,
     survey,
     survival,
     modelbased (>= 0.9.0),
@@ -115,6 +116,7 @@ Collate:
     'report.htest.R'
     'report.aov.R'
     'report.bayesfactor_models.R'
+    'report.betareg.R'
     'report.lme4.R'
     'report.stanreg.R'
     'report.brmsfit.R'
