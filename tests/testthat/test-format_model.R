@@ -101,3 +101,14 @@ test_that("format_model", {
     "Bayesian logistic model"
   )
 })
+
+test_that("format_model describes Cox models as survival models (#150)", {
+  skip_if_not_installed("survival")
+  model <- survival::coxph(
+    survival::Surv(time, status) ~ age + sex,
+    data = survival::lung
+  )
+  expect_identical(format_model(model), "Cox proportional hazards model")
+  report_text <- as.character(suppressWarnings(report_model(model)))
+  expect_false(grepl("logistic", report_text, fixed = TRUE))
+})
