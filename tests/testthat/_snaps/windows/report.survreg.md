@@ -9,7 +9,7 @@
         values.
     Output
       `performance_pcp()` only works for models with binary response values.
-      We fitted a logistic model to predict survival::Surv(futime, fustat) with
+      We fitted a survival model to predict survival::Surv(futime, fustat) with
       ecog.ps and rx (formula: survival::Surv(futime, fustat) ~ ecog.ps + rx). The
       model's explanatory power is weak (Nagelkerke's R2 = 0.07). The model's
       intercept, corresponding to ecog.ps = 0 and rx = 0, is at 667.43 (95% CI
