@@ -2,7 +2,7 @@
 
 Bug fixes
 
-* `report()` now supports `geepack::geeglm()` models. The text names the clustering variable and the working correlation structure, and no longer calls the model a mixed model (#233).
+* `report()` now supports `geepack::geeglm()` models. The text names generalized estimating equations as the estimation method, the clustering variable and the working correlation structure, and no longer calls the model a mixed model (#233).
 
 * Linear model reports handle models without an intercept and omit reference-level wording when contrasts have no unique reference level (#156).
 

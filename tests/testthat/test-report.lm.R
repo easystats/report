@@ -112,6 +112,12 @@ test_that("report.lm - geeglm", {
   r <- report(model)
   expect_s3_class(r, "report")
   txt <- paste(as.character(r), collapse = " ")
+  expect_match(
+    txt,
+    "estimated using generalized estimating equations",
+    fixed = TRUE
+  )
+  expect_false(grepl("estimated using ML", txt, fixed = TRUE))
   expect_match(txt, "clustering within Pig", fixed = TRUE)
   expect_match(txt, "working correlation structure: ar1", fixed = TRUE)
   expect_false(grepl("mixed", txt, fixed = TRUE))
