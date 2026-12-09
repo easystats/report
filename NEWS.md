@@ -43,7 +43,7 @@ Bug fixes
 * Fixed duplicated report text for data frames grouped by multiple variables.
 New features
 
-* `report()` supports `betareg` models from the betareg package and describes beta regression models as beta models instead of logistic models (#386).
+* `report()` supports `betareg` models from the betareg package and labels their pseudo R2 as Ferrari's R2. `report()` and `format_model()` describe beta regression models, including `glmmTMB` models with a beta family, as beta models instead of logistic models (#386).
 
 * `report()` supports `TukeyHSD()` results, including mean differences, simultaneous confidence intervals, and Tukey-adjusted p-values (#259).
 
