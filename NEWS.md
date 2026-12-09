@@ -2,7 +2,7 @@
 
 Bug fixes
 
-* `report()` now supports `ARTool::art()` models by reporting their ANOVA, and ANOVA reports of aligned rank transformed data include the residual degrees of freedom (#337).
+* `report()` now supports `ARTool::art()` models and reports the ANOVA of the aligned rank transformed data. Reports of ARTool `anova()` tables name the aligned rank transform, include the residual degrees of freedom, and use the term names for models with `Error()` terms (#337).
 
 * Linear model reports handle models without an intercept and omit reference-level wording when contrasts have no unique reference level (#156).
 

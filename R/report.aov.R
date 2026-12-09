@@ -145,11 +145,17 @@ report_effectsize.aovlist <- report_effectsize.aov
 #' @rdname report.aov
 #' @export
 report_table.aov <- function(x, include_intercept = FALSE, ...) {
+  # ARTool::anova.art() stores the term names in `Term` (row names are
+  # numbers for models with Error() terms) and the residual degrees of
+  # freedom in `Df.res`
+  if (inherits(x, "anova.art")) {
+    rownames(x) <- x[["Term"]]
+  }
+
   effsize <- report_effectsize(x, include_intercept = include_intercept, ...)
   effsize_table <- attributes(effsize)$table
   params <- parameters::model_parameters(x, ...)
 
-  # ARTool::anova.art() stores the residual degrees of freedom in `Df.res`
   if (inherits(x, "anova.art") && !"df_error" %in% names(params)) {
     params$df_error <- x[["Df.res"]][match(params$Parameter, x[["Term"]])]
   }
@@ -339,6 +345,10 @@ report_model.aov <- function(x, table = NULL, ...) {
     model_text <- "repeated-measures ANOVA"
   } else {
     model_text <- "ANOVA"
+  }
+
+  if (inherits(x, "anova.art")) {
+    model_text <- paste(model_text, "of aligned rank transformed data")
   }
 
   if (inherits(x, "anova")) {

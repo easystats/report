@@ -114,6 +114,18 @@ test_that("report.art", {
   r <- report(model)
   expect_s3_class(r, "report")
   txt <- paste(as.character(r), collapse = " ")
+  expect_match(txt, "ANOVA of aligned rank transformed data", fixed = TRUE)
   expect_match(txt, "main effect of Species is statistically significant", fixed = TRUE)
   expect_match(txt, "F(2, 147) = 136.85", fixed = TRUE)
+
+  # models with Error() terms have numeric row names in anova.art()
+  data(Higgins1990Table5, package = "ARTool")
+  model <- ARTool::art(
+    DryMatter ~ Moisture * Fertilizer + Error(Tray),
+    data = Higgins1990Table5
+  )
+  txt <- as.character(report(model))
+  expect_match(txt, "main effect of Moisture", fixed = TRUE)
+  expect_match(txt, "F(3, 8) = 23.83", fixed = TRUE)
+  expect_match(txt, "F(9, 24) = 5.12", fixed = TRUE)
 })
