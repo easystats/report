@@ -336,6 +336,14 @@ report_model.aov <- function(x, table = NULL, ...) {
     model_text <- "ANOVA"
   }
 
+  # anova() tables from afex store the sphericity correction
+  correction <- attr(x, "correction", exact = TRUE)
+  if (identical(correction, "GG")) {
+    model_text <- paste0(model_text, " with Greenhouse-Geisser correction")
+  } else if (identical(correction, "HF")) {
+    model_text <- paste0(model_text, " with Huynh-Feldt correction")
+  }
+
   if (inherits(x, "anova")) {
     text_full <- model_text # Because anova() does not save the formula.
   } else {

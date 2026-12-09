@@ -110,28 +110,46 @@ test_that("report.aov", {
 test_that("report.afex_aov", {
   skip_if_not_installed("afex")
   skip_on_cran()
-  set.seed(2)
-  dat <- data.frame(
-    id = factor(rep(1:20, each = 3)),
-    cond = factor(rep(c("a", "b", "c"), 20)),
-    score = rnorm(60) + rep(0:2, 20) * 0.5
-  )
-  model <- suppressMessages(afex::aov_ez("id", "score", data = dat, within = "cond"))
-  r <- suppressMessages(report(model))
-  expect_s3_class(r, "report")
-  an <- as.data.frame(stats::anova(model))
-  txt <- paste(as.character(r), collapse = " ")
-  expect_match(txt, "main effect of cond is statistically significant", fixed = TRUE)
-  expect_match(
-    txt,
-    paste0(
-      "F(",
-      insight::format_value(an[["num Df"]]),
-      ", ",
-      insight::format_value(an[["den Df"]]),
-      ") = ",
-      insight::format_value(an$F)
-    ),
-    fixed = TRUE
-  )
+  data(obk.long, package = "afex")
+  # F and sphericity-corrected df match the ANOVA table that afex prints
+  expect_afex_table <- function(model, correction) {
+    r <- suppressMessages(report(model))
+    expect_s3_class(r, "report")
+    an <- as.data.frame(model$anova_table)
+    txt <- paste(as.character(r), collapse = " ")
+    expect_match(txt, paste0("ANOVA with ", correction), fixed = TRUE)
+    expect_match(txt, "main effect of phase is statistically significant", fixed = TRUE)
+    for (i in seq_len(nrow(an))) {
+      expect_match(
+        txt,
+        paste0(
+          "F(",
+          insight::format_value(an[["num Df"]][i]),
+          ", ",
+          insight::format_value(an[["den Df"]][i]),
+          ") = ",
+          insight::format_value(an$F[i])
+        ),
+        fixed = TRUE
+      )
+    }
+  }
+  model <- suppressWarnings(suppressMessages(afex::aov_ez(
+    "id",
+    "value",
+    obk.long,
+    between = "treatment",
+    within = "phase"
+  )))
+  expect_afex_table(model, "Greenhouse-Geisser correction")
+
+  model <- suppressWarnings(suppressMessages(afex::aov_ez(
+    "id",
+    "value",
+    obk.long,
+    between = "treatment",
+    within = "phase",
+    anova_table = list(correction = "HF")
+  )))
+  expect_afex_table(model, "Huynh-Feldt correction")
 })

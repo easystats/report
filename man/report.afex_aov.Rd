@@ -16,8 +16,10 @@ An object of class \code{\link[=report]{report()}}.
 }
 \description{
 Create a report for models fitted with \code{\link[afex:aov_ez]{afex::aov_ez()}}, \code{\link[afex:aov_car]{afex::aov_car()}}
-or \code{\link[afex:aov_4]{afex::aov_4()}}. The report describes the ANOVA table from the
-\code{anova()} method for these objects, see \code{\link[=report.aov]{report.aov()}}.
+or \code{\link[afex:aov_4]{afex::aov_4()}}. The report describes the ANOVA table stored in the
+object, which is the table that \code{print()} shows. It therefore uses the
+sphericity correction set with the \code{anova_table} argument of the model. See
+\code{\link[=report.aov]{report.aov()}}.
 }
 \examples{
 \dontshow{if (requireNamespace("afex", quietly = TRUE)) withAutoprint(\{ # examplesIf}

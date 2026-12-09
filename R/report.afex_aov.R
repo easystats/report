@@ -1,8 +1,10 @@
 #' Report afex ANOVA models
 #'
 #' Create a report for models fitted with [afex::aov_ez()], [afex::aov_car()]
-#' or [afex::aov_4()]. The report describes the ANOVA table from the
-#' `anova()` method for these objects, see [report.aov()].
+#' or [afex::aov_4()]. The report describes the ANOVA table stored in the
+#' object, which is the table that `print()` shows. It therefore uses the
+#' sphericity correction set with the `anova_table` argument of the model. See
+#' [report.aov()].
 #'
 #' @param x An object of class `afex_aov`.
 #' @param ... Arguments passed to [report.aov()].
@@ -17,5 +19,9 @@
 #' }
 #' @export
 report.afex_aov <- function(x, ...) {
-  report(stats::anova(x), ...)
+  anova_table <- x$anova_table
+  if (is.null(anova_table)) {
+    anova_table <- stats::anova(x)
+  }
+  report(anova_table, ...)
 }
