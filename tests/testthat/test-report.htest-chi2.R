@@ -109,3 +109,10 @@ test_that("report.htest-chi2 for given probabilities", {
     report(x)
   )
 })
+
+test_that("report.htest chi2 - table without dimension names", {
+  x <- suppressWarnings(chisq.test(table(mtcars$am, mtcars$cyl)))
+  out <- as.character(report_model(x))
+  expect_match(out, "independence in table(mtcars$am, mtcars$cyl)", fixed = TRUE)
+  expect_false(grepl("between and", out, fixed = TRUE))
+})

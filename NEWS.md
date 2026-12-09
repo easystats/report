@@ -2,6 +2,8 @@
 
 Bug fixes
 
+* `report()` for chi-squared tests on tables without named dimensions no longer prints an empty variable list, and uses the data name instead.
+
 * Linear model reports handle models without an intercept and omit reference-level wording when contrasts have no unique reference level (#156).
 
 * `report()` now reports intercept-only linear models with composite responses without refitting them to obtain standardized coefficients (#296).

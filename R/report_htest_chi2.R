@@ -100,10 +100,13 @@
 .report_model_chi2 <- function(x, table) {
   if (chi2_type(x) == "pearson") {
     type <- " of independence between"
-    vars_full <- paste(
-      names(attributes(x$observed)$dimnames),
-      collapse = " and "
-    )
+    dim_names <- names(attributes(x$observed)$dimnames)
+    vars_full <- paste(dim_names, collapse = " and ")
+    # tables without named dimensions have no variable names
+    if (!any(nzchar(dim_names))) {
+      type <- " of independence in"
+      vars_full <- x$data.name
+    }
   } else if (chi2_type(x) == "probabilities") {
     type <- " / goodness of fit of "
     distr <- ifelse(
