@@ -2,7 +2,7 @@
 
 Bug fixes
 
-* `report()` describes `coxph` models as Cox proportional hazards models instead of logistic models (#150).
+* `report()` and `format_model()` describe `coxph` models as Cox proportional hazards models and `clogit` models as conditional logistic models, instead of logistic models. All `survreg` models are described as survival models, instead of logistic or linear models for some distributions (#150).
 
 * Linear model reports handle models without an intercept and omit reference-level wording when contrasts have no unique reference level (#156).
 

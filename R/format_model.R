@@ -57,6 +57,11 @@ format_model.default <- function(x) {
     return("Gaussian finite mixture fitted by EM algorithm")
   }
 
+  # clogit() fits conditional logistic models with coxph()
+  if (inherits(x, "clogit")) {
+    return("conditional logistic model")
+  }
+
   if (inherits(x, "coxph")) {
     return("Cox proportional hazards model")
   }
