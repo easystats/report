@@ -3,10 +3,14 @@
 #' Create reports for causal mediation analyses from [mediation::mediate()].
 #' The text names the treatment and the mediator and reports the average
 #' causal mediation effect (ACME), the average direct effect (ADE), the total
-#' effect, and the proportion mediated.
+#' effect, and the proportion mediated. When the effects differ between the
+#' control and treated conditions (nonlinear outcome models or
+#' treatment-mediator interactions), the text reports their averages.
 #'
 #' @param x An object of class `mediate`.
 #' @param table A table from [report_table()] for the same object.
+#' @param ci Confidence level of the intervals. Defaults to the `conf.level`
+#'   used in [mediation::mediate()].
 #' @inheritParams report
 #' @return `report()` returns a [report()] object. `report_table()` returns a
 #'   [report_table()] object. `report_text()` returns a [report_text()] object.
@@ -29,9 +33,9 @@ report.mediate <- function(x, ...) {
 
 #' @rdname report.mediate
 #' @export
-report_table.mediate <- function(x, ...) {
-  results <- parameters::model_parameters(x, ...)
-  attr(results, "ci") <- x$conf.level
+report_table.mediate <- function(x, ci = x$conf.level, ...) {
+  results <- parameters::model_parameters(x, ci = ci, ...)
+  attr(results, "ci") <- ci
   as.report_table(results)
 }
 
@@ -46,29 +50,42 @@ report_text.mediate <- function(x, table = NULL, ...) {
     ci <- x$conf.level
   }
 
-  stat <- function(parameter, label = "estimate") {
-    par_row <- table[table$Parameter == parameter, ]
+  # Nonlinear outcome models and treatment-mediator interactions yield
+  # separate effects for the control and treated conditions. Report their
+  # averages in that case.
+  averaged <- !"ACME" %in% table$Parameter
+  get_row <- function(parameter) {
+    if (averaged && parameter != "Total Effect") {
+      parameter <- paste0(parameter, " (average)")
+    }
+    table[table$Parameter == parameter, ]
+  }
+
+  ci_p <- function(par_row) {
     paste0(
-      label,
-      " = ",
-      insight::format_value(par_row$Estimate),
-      ", ",
       insight::format_ci(par_row$CI_low, par_row$CI_high, ci = ci),
       ", ",
       insight::format_p(par_row$p, stars = FALSE, digits = "apa")
     )
   }
-  significance <- function(parameter) {
+  effect <- function(parameter) {
+    par_row <- get_row(parameter)
     paste0(
       "statistically ",
       sub(
         "not significant",
         "non-significant",
-        effectsize::interpret_p(table$p[table$Parameter == parameter]),
+        effectsize::interpret_p(par_row$p),
         fixed = TRUE
-      )
+      ),
+      " (estimate = ",
+      insight::format_value(par_row$Estimate),
+      ", ",
+      ci_p(par_row),
+      ")"
     )
   }
+  prop_mediated <- get_row("Prop. Mediated")
 
   method <- if (isTRUE(x$boot)) {
     paste0("nonparametric bootstrap, ", x$sims, " simulations")
@@ -85,32 +102,23 @@ report_text.mediate <- function(x, table = NULL, ...) {
     x$mediator,
     " (",
     method,
-    "). The average causal mediation effect (ACME) is ",
-    significance("ACME"),
+    "). ",
+    if (averaged) {
+      paste0(
+        "The ACME, the ADE and the proportion mediated are averaged over ",
+        "the control and treated conditions. "
+      )
+    },
+    "The average causal mediation effect (ACME) is ",
+    effect("ACME"),
+    ". The average direct effect (ADE) is ",
+    effect("ADE"),
+    ". The total effect is ",
+    effect("Total Effect"),
+    ". The proportion mediated is ",
+    insight::format_value(prop_mediated$Estimate),
     " (",
-    stat("ACME"),
-    "). The average direct effect (ADE) is ",
-    significance("ADE"),
-    " (",
-    stat("ADE"),
-    "). The total effect is ",
-    significance("Total Effect"),
-    " (",
-    stat("Total Effect"),
-    "). The proportion mediated is ",
-    insight::format_value(table$Estimate[table$Parameter == "Prop. Mediated"]),
-    " (",
-    insight::format_ci(
-      table$CI_low[table$Parameter == "Prop. Mediated"],
-      table$CI_high[table$Parameter == "Prop. Mediated"],
-      ci = ci
-    ),
-    ", ",
-    insight::format_p(
-      table$p[table$Parameter == "Prop. Mediated"],
-      stars = FALSE,
-      digits = "apa"
-    ),
+    ci_p(prop_mediated),
     ")."
   )
   as.report_text(results_text)

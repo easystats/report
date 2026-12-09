@@ -2,7 +2,7 @@
 
 Bug fixes
 
-* `report()` now supports `mediation::mediate()` objects. The text reports the ACME, the ADE, the total effect and the proportion mediated (#485).
+* `report()` now supports `mediation::mediate()` objects. The text reports the ACME, the ADE, the total effect and the proportion mediated with intervals at the confidence level of the model. For nonlinear outcome models and treatment-mediator interactions, it reports the averages over the control and treated conditions (#485).
 
 * Linear model reports handle models without an intercept and omit reference-level wording when contrasts have no unique reference level (#156).
 

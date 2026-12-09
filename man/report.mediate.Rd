@@ -8,7 +8,7 @@
 \usage{
 \method{report}{mediate}(x, ...)
 
-\method{report_table}{mediate}(x, ...)
+\method{report_table}{mediate}(x, ci = x$conf.level, ...)
 
 \method{report_text}{mediate}(x, table = NULL, ...)
 }
@@ -16,6 +16,9 @@
 \item{x}{An object of class \code{mediate}.}
 
 \item{...}{Arguments passed to or from other methods.}
+
+\item{ci}{Confidence level of the intervals. Defaults to the \code{conf.level}
+used in \code{\link[mediation:mediate]{mediation::mediate()}}.}
 
 \item{table}{A table from \code{\link[=report_table]{report_table()}} for the same object.}
 }
@@ -27,7 +30,9 @@
 Create reports for causal mediation analyses from \code{\link[mediation:mediate]{mediation::mediate()}}.
 The text names the treatment and the mediator and reports the average
 causal mediation effect (ACME), the average direct effect (ADE), the total
-effect, and the proportion mediated.
+effect, and the proportion mediated. When the effects differ between the
+control and treated conditions (nonlinear outcome models or
+treatment-mediator interactions), the text reports their averages.
 }
 \examples{
 \dontshow{if (requireNamespace("mediation", quietly = TRUE)) withAutoprint(\{ # examplesIf}
