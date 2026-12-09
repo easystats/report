@@ -98,3 +98,21 @@ test_that("report.lm - lm intercept-only", {
     fixed = TRUE
   )
 })
+
+test_that("report.lm - geeglm", {
+  skip_if_not_installed("geepack")
+  data(dietox, package = "geepack")
+  model <- suppressWarnings(geepack::geeglm(
+    Weight ~ Time,
+    data = dietox,
+    id = Pig,
+    family = gaussian,
+    corstr = "ar1"
+  ))
+  r <- report(model)
+  expect_s3_class(r, "report")
+  txt <- paste(as.character(r), collapse = " ")
+  expect_match(txt, "clustering within Pig", fixed = TRUE)
+  expect_match(txt, "working correlation structure: ar1", fixed = TRUE)
+  expect_false(grepl("mixed", txt, fixed = TRUE))
+})

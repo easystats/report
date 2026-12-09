@@ -2,6 +2,8 @@
 
 Bug fixes
 
+* `report()` now supports `geepack::geeglm()` models. The text names the clustering variable and the working correlation structure, and no longer calls the model a mixed model (#233).
+
 * Linear model reports handle models without an intercept and omit reference-level wording when contrasts have no unique reference level (#156).
 
 * `report()` now reports intercept-only linear models with composite responses without refitting them to obtain standardized coefficients (#296).
