@@ -67,6 +67,7 @@ Imports:
 Suggests:
     BayesFactor,
     brms,
+    car,
     collapse,
     GLMMadaptive,
     glmmTMB,

@@ -118,7 +118,7 @@ test_that("report.aov names the sums of squares type", {
     "^Type II ANOVA"
   )
   expect_match(
-    as.character(report_model(car::Anova(model, type = 3))),
+    as.character(suppressMessages(report_model(car::Anova(model, type = 3)))),
     "^Type III ANOVA"
   )
 })
