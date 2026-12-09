@@ -2,6 +2,8 @@
 
 Bug fixes
 
+* ANOVA reports name the type of sums of squares, e.g. "The Type III ANOVA" (#159).
+
 * Linear model reports handle models without an intercept and omit reference-level wording when contrasts have no unique reference level (#156).
 
 * `report()` now reports intercept-only linear models with composite responses without refitting them to obtain standardized coefficients (#296).

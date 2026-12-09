@@ -106,3 +106,19 @@ test_that("report.aov", {
     suppressWarnings(report(aov(wt ~ cyl + Error(gear), data = mtcars)))
   )
 })
+
+test_that("report.aov names the sums of squares type", {
+  model <- lm(Sepal.Length ~ Species, data = iris)
+  expect_match(as.character(report_model(aov(model))), "^Type I ANOVA")
+  expect_match(as.character(report_model(anova(model))), "^Type I ANOVA")
+
+  skip_if_not_installed("car")
+  expect_match(
+    as.character(report_model(car::Anova(model, type = 2))),
+    "^Type II ANOVA"
+  )
+  expect_match(
+    as.character(report_model(car::Anova(model, type = 3))),
+    "^Type III ANOVA"
+  )
+})
