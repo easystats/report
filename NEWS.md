@@ -2,6 +2,8 @@
 
 Bug fixes
 
+* `report()` now supports `ARTool::art()` models by reporting their ANOVA, and ANOVA reports of aligned rank transformed data include the residual degrees of freedom (#337).
+
 * Linear model reports handle models without an intercept and omit reference-level wording when contrasts have no unique reference level (#156).
 
 * `report()` now reports intercept-only linear models with composite responses without refitting them to obtain standardized coefficients (#296).

@@ -149,6 +149,11 @@ report_table.aov <- function(x, include_intercept = FALSE, ...) {
   effsize_table <- attributes(effsize)$table
   params <- parameters::model_parameters(x, ...)
 
+  # ARTool::anova.art() stores the residual degrees of freedom in `Df.res`
+  if (inherits(x, "anova.art") && !"df_error" %in% names(params)) {
+    params$df_error <- x[["Df.res"]][match(params$Parameter, x[["Term"]])]
+  }
+
   if (!include_intercept) {
     params <- params[params$Parameter != "(Intercept)", ]
   }
@@ -230,6 +235,12 @@ report_statistics.aov <- function(x, table = NULL, ...) {
       result_text,
       ", ",
       insight::format_value(DoF_residual, protect_integers = TRUE)
+    )
+  } else if ("df_error" %in% names(parameters)) {
+    result_text <- paste0(
+      result_text,
+      ", ",
+      insight::format_value(parameters$df_error, protect_integers = TRUE)
     )
   } else if ("DoF_Residuals" %in% names(parameters)) {
     result_text <- paste0(

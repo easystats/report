@@ -106,3 +106,14 @@ test_that("report.aov", {
     suppressWarnings(report(aov(wt ~ cyl + Error(gear), data = mtcars)))
   )
 })
+
+test_that("report.art", {
+  skip_if_not_installed("ARTool")
+  skip_on_cran()
+  model <- ARTool::art(Sepal.Length ~ Species, data = iris)
+  r <- report(model)
+  expect_s3_class(r, "report")
+  txt <- paste(as.character(r), collapse = " ")
+  expect_match(txt, "main effect of Species is statistically significant", fixed = TRUE)
+  expect_match(txt, "F(2, 147) = 136.85", fixed = TRUE)
+})

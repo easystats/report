@@ -1,7 +1,7 @@
 Package: report
 Type: Package
 Title: Automated Reporting of Results and Statistical Models
-Version: 0.6.4.20
+Version: 0.6.4.21
 Authors@R:
     c(person(given = "Dominique",
              family = "Makowski",
@@ -66,6 +66,7 @@ Imports:
     utils
 Suggests:
     BayesFactor,
+    ARTool,
     brms,
     collapse,
     GLMMadaptive,
@@ -114,6 +115,7 @@ Collate:
     'report.TukeyHSD.R'
     'report.htest.R'
     'report.aov.R'
+    'report.art.R'
     'report.bayesfactor_models.R'
     'report.lme4.R'
     'report.stanreg.R'
