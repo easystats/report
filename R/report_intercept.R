@@ -159,7 +159,7 @@ print.report_intercept <- function(x, ...) {
       unname(which(rowSums(con != 0) == 0))
     },
     error = function(e) {
-      1
+      integer(0)
     }
   )
 }

@@ -123,3 +123,11 @@ test_that("variables converted to factors in the formula name a reference level"
   text <- as.character(report_intercept(model))
   expect_no_match(text, "cyl =", fixed = TRUE)
 })
+
+test_that("a contrast matrix that does not match the factor names no reference level", {
+  # Dimensions of the contrast do not match the three levels of `cyl`.
+  expect_identical(
+    report:::.find_reference_level(factor(mtcars$cyl), matrix(0, 2, 2)),
+    integer(0)
+  )
+})
