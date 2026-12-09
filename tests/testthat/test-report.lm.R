@@ -98,3 +98,13 @@ test_that("report.lm - lm intercept-only", {
     fixed = TRUE
   )
 })
+
+test_that("report_statistics labels exponentiated coefficients (#182)", {
+  skip_if_not_installed("effectsize")
+  m <- glm(vs ~ mpg, data = mtcars, family = "binomial")
+  out <- as.character(report_statistics(m, exponentiate = TRUE))
+  expect_true(all(startsWith(out, "OR = ")))
+  expect_true(all(grepl("Std. OR = ", out, fixed = TRUE)))
+  expect_false(any(grepl("beta", out, fixed = TRUE)))
+  expect_true(all(startsWith(as.character(report_statistics(m)), "beta = ")))
+})

@@ -99,7 +99,8 @@ report_effectsize.lm <- function(x, effectsize_method = "refit", ...) {
 
   interpretation <- interpret
   main <- paste0(
-    "Std. beta = ",
+    .std_estimate_label(estimate),
+    " = ",
     insight::format_value(effect_table[[estimate]])
   )
 
@@ -263,7 +264,8 @@ report_statistics.lm <- function(
     estimate_text <- ""
   } else if (estimate == "Coefficient") {
     estimate_text <- paste0(
-      "beta = ",
+      .estimate_label(attributes(params_table)$coefficient_name),
+      " = ",
       insight::format_value(params_table[[estimate]])
     )
   } else {
@@ -828,6 +830,30 @@ report_text.lm <- function(x, table = NULL, ...) {
 
 
 # Utils -------------------------------------------------------------------
+
+# Label of the regression coefficient, depending on the coefficient name
+# stored by `parameters::model_parameters()` (e.g. when `exponentiate = TRUE`).
+#' @keywords internal
+.estimate_label <- function(coefficient_name = NULL) {
+  lbls <- c("Odds Ratio" = "OR", "Risk Ratio" = "RR", IRR = "IRR")
+  if (length(coefficient_name) == 1L && coefficient_name %in% names(lbls)) {
+    return(lbls[[coefficient_name]])
+  }
+  "beta"
+}
+
+#' @keywords internal
+.std_estimate_label <- function(estimate) {
+  lbls <- c(
+    Std_Odds_Ratio = "Std. OR",
+    Std_Risk_Ratio = "Std. RR",
+    Std_IRR = "Std. IRR"
+  )
+  if (estimate %in% names(lbls)) {
+    return(lbls[[estimate]])
+  }
+  "Std. beta"
+}
 
 #' @keywords internal
 .find_regression_estimate <- function(table, ...) {

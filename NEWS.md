@@ -2,6 +2,8 @@
 
 Bug fixes
 
+* `report()` labels exponentiated coefficients as OR, RR or IRR (and Std. OR, Std. RR, Std. IRR) instead of beta when `exponentiate = TRUE` (#182).
+
 * Linear model reports handle models without an intercept and omit reference-level wording when contrasts have no unique reference level (#156).
 
 * `report()` now reports intercept-only linear models with composite responses without refitting them to obtain standardized coefficients (#296).
