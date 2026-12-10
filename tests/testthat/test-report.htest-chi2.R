@@ -144,6 +144,14 @@ test_that("report.htest chi2 - tables and vectors without names", {
     fixed = TRUE
   )
 
+  # partially named vectors keep the existing names
+  x <- chisq.test(c(a = 10, 20, c = 30), p = c(0.2, 0.3, 0.5))
+  expect_match(
+    model_text(x),
+    "to a distribution of [a: n=12, n=18, c: n=30]",
+    fixed = TRUE
+  )
+
   # simulated p-values add a line break to the method
   set.seed(1)
   x <- chisq.test(

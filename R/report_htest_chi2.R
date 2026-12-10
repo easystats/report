@@ -111,10 +111,11 @@
     }
   } else if (chi2_type(x) == "probabilities") {
     type <- " / goodness of fit of"
-    expected <- paste0("n=", x$expected)
-    if (!is.null(names(x$expected)) && all(nzchar(names(x$expected)))) {
-      expected <- paste0(names(x$expected), ": ", expected)
-    }
+    # named categories keep their name, unnamed ones only get the count
+    cat_names <- names(x$expected)
+    prefix <- if (is.null(cat_names)) character(length(x$expected)) else cat_names
+    prefix[nzchar(prefix)] <- paste0(prefix[nzchar(prefix)], ": ")
+    expected <- paste0(prefix, "n=", x$expected)
     distr <- ifelse(
       grepl("non", attr(table, "table_footer"), fixed = TRUE),
       "a uniform distribution",
