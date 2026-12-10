@@ -3,8 +3,6 @@
 name: check-random-test-order
 
 on:
-  push:
-    branches: [main, master]
   pull_request:
     branches: [main, master]
 
