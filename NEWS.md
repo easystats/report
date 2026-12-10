@@ -1,5 +1,9 @@
 # report (devel)
 
+New features
+
+* `report()` supports quantile regression models fitted with `quantreg::rq()` for one quantile (#412, #157). The text names tau and the algorithm, uses the "nid" standard errors of `parameters::model_parameters()`, and gives the pseudo R2 of Koenker and Machado (1999). RMSE and sigma are not reported. Models with several quantiles (`rqs`) are not supported.
+
 Bug fixes
 
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.

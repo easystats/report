@@ -76,6 +76,7 @@ Suggests:
     lme4,
     loo,
     nlme,
+    quantreg,
     dplyr,
     Formula,
     rmarkdown,
@@ -115,6 +116,7 @@ Collate:
     'report.htest.R'
     'report.aov.R'
     'report.bayesfactor_models.R'
+    'report.rq.R'
     'report.lme4.R'
     'report.stanreg.R'
     'report.brmsfit.R'
