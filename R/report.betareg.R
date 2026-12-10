@@ -24,7 +24,18 @@ report_model.betareg <- report_model.lm
 report_performance.betareg <- report_performance.lm
 
 #' @export
-report_info.betareg <- report_info.lm
+report_info.betareg <- function(x, ...) {
+  info <- report_info.lm(x, ...)
+  # the precision submodel (phi) is not part of the report
+  if (!is.null(insight::find_formula(x, verbose = FALSE)$precision)) {
+    info_text <- as.character(info)
+    info <- as.report_info(paste(
+      info_text,
+      "The precision submodel (phi) is not reported."
+    ))
+  }
+  info
+}
 
 #' @export
 report_text.betareg <- report_text.lm

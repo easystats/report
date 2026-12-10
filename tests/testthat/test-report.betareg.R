@@ -30,3 +30,20 @@ test_that("report.betareg (#386)", {
   expect_s3_class(suppressWarnings(report_table(model)), "report_table")
   expect_identical(format_model(model), "beta model")
 })
+
+test_that("report.betareg notes that the precision submodel is not reported", {
+  skip_if_not_installed("betareg")
+  data("GasolineYield", package = "betareg", envir = environment())
+  model <- betareg::betareg(yield ~ batch + temp | temp, data = GasolineYield)
+  out <- suppressWarnings(as.character(report(model)))
+  expect_match(out, "The precision submodel (phi) is not reported.", fixed = TRUE)
+  expect_s3_class(suppressWarnings(report_table(model)), "report_table")
+
+  # models without a precision formula have no note
+  model2 <- betareg::betareg(yield ~ batch + temp, data = GasolineYield)
+  expect_false(grepl(
+    "precision submodel",
+    suppressWarnings(as.character(report(model2))),
+    fixed = TRUE
+  ))
+})
