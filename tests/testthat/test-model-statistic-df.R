@@ -122,7 +122,11 @@ test_that("svyglm reports use design-based statistics only", {
   # indices that are wrong for survey designs are omitted, with a note
   expect_false(grepl("adj. R2", txt, fixed = TRUE))
   expect_match(txt, "AIC is the design-based AIC", fixed = TRUE)
-  expect_match(txt, "AICc, BIC, sigma and adjusted R2 are not reported", fixed = TRUE)
+  expect_match(
+    txt,
+    "Lumley and Scott (2015). AICc, BIC, sigma and adjusted R2 are not reported",
+    fixed = TRUE
+  )
   tab <- suppressWarnings(report_table(model))
   expect_false(any(c("AICc", "BIC", "Sigma", "R2 (adj.)") %in% tab$Parameter))
   expect_true(all(c("AIC", "R2") %in% tab$Parameter))

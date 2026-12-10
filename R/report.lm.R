@@ -789,7 +789,7 @@ report_info.lm <- function(
     info_text <- paste0(
       info_text,
       ifelse(nzchar(info_text), " ", ""),
-      "AIC is the design-based AIC of Lumley and Scott (2015).",
+      "AIC is the design-based AIC of Lumley and Scott (2015). ",
       "AICc, BIC, sigma and adjusted R2 are not reported for survey models."
     )
   }
