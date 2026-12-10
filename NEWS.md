@@ -1,5 +1,9 @@
 # report (devel)
 
+New features
+
+* `report()` supports `nnet::multinom()` models (#298). The text describes the log odds of each response level versus the first level, and gives McFadden's R2. Standardized parameters, adjusted R2, RMSE and sigma are not reported.
+
 Bug fixes
 
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
