@@ -342,6 +342,6 @@ test_that("report_sample, logical columns", {
   expect_identical(out$Summary, "0.0")
   # grouping
   out <- report_sample(d, by = "g", select = c("l", "g"))
-  expect_identical(out[1, 2], "50.0")
-  expect_identical(out[1, 3], "100.0")
+  expect_identical(out[[2]][1], "50.0")
+  expect_identical(out[[3]][1], "100.0")
 })

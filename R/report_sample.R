@@ -159,15 +159,18 @@ report_sample <- function(
 
   # character to factor, logical to factor with both levels, so that the
   # proportion of `TRUE` is reported
-  data[] <- lapply(names(data), function(cn) {
-    i <- data[[cn]]
-    if (is.character(i)) {
-      i <- as.factor(i)
-    } else if (is.logical(i) && !cn %in% c(by, weights)) {
-      i <- factor(i, levels = c(FALSE, TRUE))
-    }
-    i
-  })
+  data[] <- stats::setNames(
+    lapply(names(data), function(cn) {
+      i <- data[[cn]]
+      if (is.character(i)) {
+        i <- as.factor(i)
+      } else if (is.logical(i) && !cn %in% c(by, weights)) {
+        i <- factor(i, levels = c(FALSE, TRUE))
+      }
+      i
+    }),
+    names(data)
+  )
 
   # coerce by columns to factor
   groups <- as.data.frame(lapply(data[by], factor))
