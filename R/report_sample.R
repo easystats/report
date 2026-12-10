@@ -43,6 +43,24 @@
 #' @param digits Number of decimals.
 #' @param n Logical, actual sample size used in the calculation of the
 #' reported descriptive statistics (i.e., without the missing values).
+#' @param test Logical, if `TRUE` and `by` is set, adds a column `p` with the
+#'   p-value of a test of the groups for each variable. The tests are
+#'   chosen by variable type and `centrality`:
+#'   - numeric variables, `centrality = "mean"`: Welch t-test
+#'     ([`t.test()`][stats::t.test]) for two groups, Welch one-way ANOVA
+#'     ([`oneway.test()`][stats::oneway.test]) for more than two groups.
+#'   - numeric variables, `centrality = "median"`: Wilcoxon rank-sum test
+#'     ([`wilcox.test()`][stats::wilcox.test]) for two groups, Kruskal-Wallis
+#'     test ([`kruskal.test()`][stats::kruskal.test]) for more than two groups.
+#'   - categorical variables: chi-squared test of independence
+#'     ([`chisq.test()`][stats::chisq.test], with Yates' continuity correction
+#'     for 2x2 tables), or Fisher's exact test
+#'     ([`fisher.test()`][stats::fisher.test]) if any expected count is below 5.
+#'
+#'   Tests use the complete cases of each variable and the groups. For a
+#'   categorical variable with more than two levels, the p-value is shown in
+#'   the row of the first level. P-values are formatted with
+#'   [insight::format_p()]. Tests are not available with `weights`.
 #' @param group_by Deprecated. Use `by` instead.
 #' @inheritParams report.data.frame
 #'
@@ -85,6 +103,7 @@ report_sample <- function(
   total = TRUE,
   digits = 2,
   n = FALSE,
+  test = FALSE,
   group_by = NULL,
   ...
 ) {
@@ -152,6 +171,18 @@ report_sample <- function(
     insight::format_error(
       "Cannot apply `weights` when grouping is done by more than one variable."
     )
+  }
+
+  # sanity check - tests
+  if (isTRUE(test)) {
+    if (!is.null(weights)) {
+      insight::format_error(
+        "Tests (`test = TRUE`) are not available for weighted data."
+      )
+    }
+    if (!isTRUE(do_grouping)) {
+      insight::format_error("`test = TRUE` requires the argument `by`.")
+    }
   }
 
   # make clean data frame
@@ -251,6 +282,15 @@ report_sample <- function(
       colnames(final)[ncol(final)],
       total_n
     )
+    # p-values of group differences, one per row of the table
+    if (isTRUE(test)) {
+      final$p <- .report_sample_pvalues(
+        data,
+        setdiff(variables, by),
+        groups,
+        centrality
+      )
+    }
     final
   } else {
     .generate_descriptive_table(
@@ -306,6 +346,57 @@ report_sample <- function(
         ci_correct = ci_correct
       )
     })
+  )
+}
+
+
+# p-values of group differences -----------------------------------------
+
+# Returns one string per row of the descriptive table. Variables with several
+# rows (factors with more than two levels) have the p-value in the first row.
+.report_sample_pvalues <- function(data, variables, groups, centrality) {
+  g <- interaction(groups, drop = TRUE)
+  unlist(
+    lapply(variables, function(v) {
+      x <- data[[v]]
+      p <- .report_sample_test(x, g, centrality)
+      n_rows <- if (is.numeric(x) || nlevels(x) == 2L) 1L else nlevels(x)
+      p_text <- if (is.na(p)) "" else insight::format_p(p, name = NULL)
+      c(p_text, rep("", n_rows - 1L))
+    }),
+    use.names = FALSE
+  )
+}
+
+.report_sample_test <- function(x, g, centrality) {
+  keep <- stats::complete.cases(x, g)
+  x <- x[keep]
+  g <- droplevels(g[keep])
+  if (nlevels(g) < 2L) {
+    return(NA_real_)
+  }
+  tryCatch(
+    suppressWarnings({
+      if (is.numeric(x)) {
+        two <- nlevels(g) == 2L
+        if (centrality == "mean") {
+          res <- if (two) stats::t.test(x ~ g) else stats::oneway.test(x ~ g)
+        } else if (two) {
+          res <- stats::wilcox.test(x ~ g)
+        } else {
+          res <- stats::kruskal.test(x ~ g)
+        }
+      } else {
+        tab <- table(droplevels(x), g)
+        if (any(stats::chisq.test(tab)$expected < 5)) {
+          res <- stats::fisher.test(tab)
+        } else {
+          res <- stats::chisq.test(tab)
+        }
+      }
+      res$p.value
+    }),
+    error = function(e) NA_real_
   )
 }
 

@@ -17,6 +17,7 @@ report_sample(
   total = TRUE,
   digits = 2,
   n = FALSE,
+  test = FALSE,
   group_by = NULL,
   ...
 )
@@ -75,6 +76,27 @@ weight-variable. Reported descriptive statistics will be weighted by
 
 \item{n}{Logical, actual sample size used in the calculation of the
 reported descriptive statistics (i.e., without the missing values).}
+
+\item{test}{Logical, if \code{TRUE} and \code{by} is set, adds a column \code{p} with the
+p-value of a test of the groups for each variable. The tests are
+chosen by variable type and \code{centrality}:
+\itemize{
+\item numeric variables, \code{centrality = "mean"}: Welch t-test
+(\code{\link[stats:t.test]{t.test()}}) for two groups, Welch one-way ANOVA
+(\code{\link[stats:oneway.test]{oneway.test()}}) for more than two groups.
+\item numeric variables, \code{centrality = "median"}: Wilcoxon rank-sum test
+(\code{\link[stats:wilcox.test]{wilcox.test()}}) for two groups, Kruskal-Wallis
+test (\code{\link[stats:kruskal.test]{kruskal.test()}}) for more than two groups.
+\item categorical variables: chi-squared test of independence
+(\code{\link[stats:chisq.test]{chisq.test()}}, with Yates' continuity correction
+for 2x2 tables), or Fisher's exact test
+(\code{\link[stats:fisher.test]{fisher.test()}}) if any expected count is below 5.
+}
+
+Tests use the complete cases of each variable and the groups. For a
+categorical variable with more than two levels, the p-value is shown in
+the row of the first level. P-values are formatted with
+\code{\link[insight:format_p]{insight::format_p()}}. Tests are not available with \code{weights}.}
 
 \item{group_by}{Deprecated. Use \code{by} instead.}
 
