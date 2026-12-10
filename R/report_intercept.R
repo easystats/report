@@ -84,16 +84,24 @@ print.report_intercept <- function(x, ...) {
   model_data <- insight::get_data(model)
   intercept_data <- model_data[model_terms[model_terms %in% names(model_data)]]
   fitted_contrasts <- if (inherits(model, "lm")) model$contrasts
+  # variables converted to factors in the formula, e.g. `as.factor(cyl)`
+  factor_vars <- .find_formula_factors(model)
   intercept_text <- NULL
   for (col in names(intercept_data)) {
     values <- intercept_data[[col]]
-    if (is.numeric(values)) {
+    if (is.numeric(values) && !col %in% factor_vars) {
       intercept_text <- c(intercept_text, paste0(col, " = 0"))
     } else if (
-      is.factor(values) || is.logical(values) || is.character(values)
+      is.factor(values) ||
+        is.logical(values) ||
+        is.character(values) ||
+        col %in% factor_vars
     ) {
       factor_values <- as.factor(values)
-      ref_level <- .find_reference_level(factor_values, fitted_contrasts[[col]])
+      ref_level <- .find_reference_level(
+        factor_values,
+        .find_fitted_contrast(fitted_contrasts, col)
+      )
       if (length(ref_level) != 1L) {
         next
       }
@@ -116,6 +124,31 @@ print.report_intercept <- function(x, ...) {
 }
 
 
+.find_formula_factors <- function(model) {
+  mf <- tryCatch(
+    insight::get_data(model, source = "mf", verbose = FALSE),
+    error = function(e) NULL
+  )
+  as.character(attr(mf, "factors"))
+}
+
+
+# contrasts are stored under the term label, e.g. `as.factor(cyl)`
+.find_fitted_contrast <- function(fitted_contrasts, col) {
+  if (is.null(fitted_contrasts) || col %in% names(fitted_contrasts)) {
+    return(fitted_contrasts[[col]])
+  }
+  matched <- vapply(
+    names(fitted_contrasts),
+    function(nm) {
+      col %in% all.vars(tryCatch(str2lang(nm), error = function(e) NULL))
+    },
+    logical(1)
+  )
+  if (any(matched)) fitted_contrasts[[which(matched)[1L]]]
+}
+
+
 .find_reference_level <- function(f, fitted_contrast = NULL) {
   tryCatch(
     {
@@ -126,7 +159,7 @@ print.report_intercept <- function(x, ...) {
       unname(which(rowSums(con != 0) == 0))
     },
     error = function(e) {
-      1
+      integer(0)
     }
   )
 }
