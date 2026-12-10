@@ -147,17 +147,27 @@ report_effectsize.aovlist <- report_effectsize.aov
 report_table.aov <- function(x, include_intercept = FALSE, ...) {
   # ARTool::anova.art() stores the term names in `Term` (row names are
   # numbers for models with Error() terms) and the residual degrees of
-  # freedom in `Df.res`. A term can be tested in more than one error
-  # stratum, so duplicated terms get the name of their stratum.
+  # freedom in `Df.res`. A term is listed more than once when it is tested
+  # in several error strata or, with `all.rows = TRUE`, on the responses
+  # aligned for each term. Duplicated terms get the stratum and the
+  # aligned term in their name.
   if (inherits(x, "anova.art")) {
     term_names <- as.character(x[["Term"]])
     is_duplicated <- term_names %in% term_names[duplicated(term_names)]
-    if (any(is_duplicated) && "Error" %in% names(x)) {
+    context <- Filter(Negate(is.null), list(
+      if ("Aligned By" %in% names(x)) paste("aligned for", x[["Aligned By"]]),
+      if ("Error" %in% names(x)) paste(x[["Error"]], "stratum")
+    ))
+    if (any(is_duplicated) && length(context) > 0) {
+      # strata and aligned terms can be interactions such as "S:X", and a
+      # ":" would make the report text describe the label as an interaction
+      context <- do.call(paste, c(context, sep = ", "))
+      context <- gsub(":", " by ", context, fixed = TRUE)
       term_names[is_duplicated] <- paste0(
         term_names[is_duplicated],
         " (",
-        x[["Error"]][is_duplicated],
-        " stratum)"
+        context[is_duplicated],
+        ")"
       )
     }
     rownames(x) <- make.unique(term_names)

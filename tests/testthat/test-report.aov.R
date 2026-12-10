@@ -156,4 +156,20 @@ test_that("report.art", {
       insight::format_value(an[["F value"]][2])
     )
   )
+
+  # anova(all.rows = TRUE) lists each term once per aligned response
+  data(Higgins1990Table1, package = "ARTool")
+  model <- ARTool::art(Response ~ Row * Column, data = Higgins1990Table1)
+  an <- stats::anova(model, all.rows = TRUE)
+  txt <- as.character(report(an))
+  is_column <- an$Term == "Column" & an[["Aligned By"]] == "Column"
+  expect_match(
+    txt,
+    paste0(
+      "main effect of Column \\(aligned for Column\\) [^(]+\\(F\\(2, 27\\) = ",
+      insight::format_value(an[["F value"]][is_column])
+    )
+  )
+  expect_match(txt, "main effect of Row (aligned for Row by Column)", fixed = TRUE)
+  expect_false(grepl("Column.1", txt, fixed = TRUE))
 })
