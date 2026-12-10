@@ -11,6 +11,10 @@
 .report_effectsize_wilcox <- function(x, dot_args) {
   my_args <- c(list(x, es_type = "rank_biserial"), dot_args)
   wilcox_table <- do.call(parameters::model_parameters, my_args)
+  # parameters returns the table without effect size if effectsize fails
+  if (is.null(wilcox_table$r_rank_biserial)) {
+    .fail_rank_effectsize("the rank-biserial correlation")
+  }
   ci <- attributes(wilcox_table)$ci
   estimate <- "r_rank_biserial"
 
@@ -47,6 +51,17 @@
     rules = rules,
     ci = ci,
     main = main
+  )
+}
+
+
+.fail_rank_effectsize <- function(label) {
+  insight::format_error(
+    paste0("Could not compute ", label, "."),
+    paste0(
+      "If the data cannot be retrieved from the htest object, provide it ",
+      "via the `data` argument, e.g., `report(x, data = data)`."
+    )
   )
 }
 
