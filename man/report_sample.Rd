@@ -17,6 +17,7 @@ report_sample(
   total = TRUE,
   digits = 2,
   n = FALSE,
+  test = FALSE,
   group_by = NULL,
   ...
 )
@@ -76,6 +77,34 @@ weight-variable. Reported descriptive statistics will be weighted by
 \item{n}{Logical, actual sample size used in the calculation of the
 reported descriptive statistics (i.e., without the missing values).}
 
+\item{test}{Logical, if \code{TRUE} and \code{by} is set, adds a column \code{p} with the
+p-value of a test of the groups for each variable. The tests are
+chosen by variable type and \code{centrality}:
+\itemize{
+\item numeric variables, \code{centrality = "mean"}: Welch t-test
+(\code{\link[stats:t.test]{t.test()}}) for two groups, Welch one-way ANOVA
+(\code{\link[stats:oneway.test]{oneway.test()}}) for more than two groups.
+\item numeric variables, \code{centrality = "median"}: Wilcoxon rank-sum test
+(\code{\link[stats:wilcox.test]{wilcox.test()}}) for two groups, Kruskal-Wallis
+test (\code{\link[stats:kruskal.test]{kruskal.test()}}) for more than two groups.
+\item categorical variables: chi-squared test of independence
+(\code{\link[stats:chisq.test]{chisq.test()}}, with Yates' continuity correction
+for 2x2 tables). For 2x2 tables with any expected count below 5,
+Fisher's exact test (\code{\link[stats:fisher.test]{fisher.test()}}) is used.
+Larger tables always use the chi-squared test.
+}
+
+Tests use the complete cases of each variable and the groups. Date and
+date-time variables are tested as numeric, other non-numeric variables
+as factors. If a test fails, the p-value is empty and a warning names
+the variable. For a
+categorical variable with more than two levels, the p-value is shown in
+the row of the first level. P-values are formatted with
+\code{\link[insight:format_p]{insight::format_p()}}. Tests are not available with \code{weights}. The
+p-values are not adjusted for multiple testing. In randomized trials,
+the CONSORT statement advises against tests of baseline differences
+between the groups (Moher et al., 2010, item 15).}
+
 \item{group_by}{Deprecated. Use \code{by} instead.}
 
 \item{...}{Arguments passed to or from other methods.}
@@ -104,6 +133,11 @@ report_sample(d, ci = 0.95, ci_correct = TRUE) # continuity correction
 }
 \references{
 \itemize{
+\item Moher, D., Hopewell, S., Schulz, K. F., Montori, V., Gøtzsche, P. C.,
+Devereaux, P. J., Elbourne, D., Egger, M., & Altman, D. G. (2010).
+CONSORT 2010 explanation and elaboration: updated guidelines for
+reporting parallel group randomised trials. BMJ, 340, c869.
+\doi{10.1136/bmj.c869}
 \item Newcombe, R. G. (1998). Two-sided confidence intervals for the single
 proportion: comparison of seven methods. Statistics in Medicine. 17 (8):
 857–872

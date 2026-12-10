@@ -1,5 +1,9 @@
 # report (devel)
 
+New features
+
+* `report_sample()` gains the argument `test` (default `FALSE`). With `by`, `test = TRUE` adds a column `p` with the p-value of a group test per variable: Welch t-test or Welch one-way ANOVA for numeric variables with `centrality = "mean"`, Wilcoxon rank-sum or Kruskal-Wallis test with `centrality = "median"`, and the chi-squared test for categorical variables, or Fisher's exact test for 2x2 tables with any expected count below 5. Tests are not available with `weights` (#72).
+
 Bug fixes
 
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
