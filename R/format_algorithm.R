@@ -21,6 +21,16 @@ format_algorithm <- function(x) {
 
   # Name
   result <- algorithm$algorithm
+  if (inherits(x, "rq")) {
+    # algorithms of quantreg::rq()
+    return(switch(
+      result,
+      br = "the Barrodale-Roberts simplex algorithm",
+      fn = "the Frisch-Newton interior point algorithm",
+      pfn = "the Frisch-Newton algorithm with preprocessing",
+      result
+    ))
+  }
   if (result == "sampling") {
     result <- "MCMC sampling"
   }

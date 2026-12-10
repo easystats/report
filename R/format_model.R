@@ -92,6 +92,12 @@ format_model.default <- function(x) {
 
 
 #' @export
+format_model.rq <- function(x) {
+  paste0("quantile regression model for tau = ", format(x$tau))
+}
+
+
+#' @export
 format_model.character <- function(x) {
   switch(
     x,
