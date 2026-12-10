@@ -29,3 +29,9 @@ test_that("print_md() and print_html() work for report text", {
   )
   expect_output(print(md), "We fitted a linear model", fixed = TRUE)
 })
+
+test_that("empty report text gives an empty string, not NA", {
+  expect_identical(report:::.report_text_markdown(character(0)), "")
+  expect_identical(report:::.report_text_markdown(c("", "  ")), "")
+  expect_identical(report:::.report_text_html(report:::.report_text_markdown("")), "")
+})

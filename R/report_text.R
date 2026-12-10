@@ -158,6 +158,9 @@ print_html.report_effectsize <- print_html.report_text
 .report_text_markdown <- function(x) {
   x <- trimws(as.character(x), which = "right")
   x <- x[nzchar(x)]
+  if (length(x) == 0L) {
+    return("")
+  }
   is_item <- grepl("^\\s*- ", x)
   out <- x[1L]
   for (i in seq_along(x)[-1L]) {
@@ -201,7 +204,6 @@ print_html.report_effectsize <- print_html.report_text
 
 #' @export
 print.report_asis <- function(x, ...) {
-  cat(x, "
-", sep = "")
+  cat(x, "\n", sep = "")
   invisible(x)
 }
