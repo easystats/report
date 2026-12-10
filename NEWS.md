@@ -2,7 +2,7 @@
 
 Bug fixes
 
-* `report()` and `report_table()` for one-sample t-tests with `mu != 0` report the confidence interval of the difference from `mu`. Before, the interval of the mean was printed next to the difference, so the interval did not contain the estimate.
+* `report()` and `report_table()` for one-sample t-tests with `mu != 0` report the confidence interval of the difference from `mu`. Before, the interval of the mean was printed next to the difference from `mu`.
 
 * `report()` with `exponentiate = TRUE` or `exponentiate = "nongaussian"` uses 1 as the null value for the direction of exponentiated estimates, such as odds ratios, so an estimate below 1 is described as negative. `report_effectsize()` interprets exponentiated standardized estimates on the log scale, so its effect size labels no longer change with `exponentiate`.
 

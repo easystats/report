@@ -213,8 +213,8 @@ report_table.htest <- function(x, ...) {
   # the reported estimate is the difference from mu. Shift the CI by mu.
   if (
     isTRUE(model_info$is_ttest) &&
-    identical(names(x$null.value), "mean") &&
-    all(c("CI_low", "CI_high") %in% names(table_full))
+      identical(names(x$null.value), "mean") &&
+      all(c("CI_low", "CI_high") %in% names(table_full))
   ) {
     table_full$CI_low <- table_full$CI_low - unname(x$null.value)
     table_full$CI_high <- table_full$CI_high - unname(x$null.value)
