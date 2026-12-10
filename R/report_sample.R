@@ -60,7 +60,10 @@
 #'   Tests use the complete cases of each variable and the groups. For a
 #'   categorical variable with more than two levels, the p-value is shown in
 #'   the row of the first level. P-values are formatted with
-#'   [insight::format_p()]. Tests are not available with `weights`.
+#'   [insight::format_p()]. Tests are not available with `weights`. The
+#'   p-values are not adjusted for multiple testing. In randomized trials,
+#'   the CONSORT statement advises against tests of baseline differences
+#'   between the groups (Moher et al., 2010, item 15).
 #' @param group_by Deprecated. Use `by` instead.
 #' @inheritParams report.data.frame
 #'
@@ -68,6 +71,12 @@
 #'   their related summary statistics.
 #'
 #' @references
+#' - Moher, D., Hopewell, S., Schulz, K. F., Montori, V., Gøtzsche, P. C.,
+#'   Devereaux, P. J., Elbourne, D., Egger, M., & Altman, D. G. (2010).
+#'   CONSORT 2010 explanation and elaboration: updated guidelines for
+#'   reporting parallel group randomised trials. BMJ, 340, c869.
+#'   \doi{10.1136/bmj.c869}
+#'
 #' - Newcombe, R. G. (1998). Two-sided confidence intervals for the single
 #'   proportion: comparison of seven methods. Statistics in Medicine. 17 (8):
 #'   857–872
