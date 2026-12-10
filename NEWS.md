@@ -2,6 +2,8 @@
 
 Bug fixes
 
+* `report()` for `wilcox.test()` objects created with `conf.int = TRUE` no longer fails with "no applicable method for 'format_ci'". The confidence interval of the rank-biserial effect size is reported as before.
+
 * `report()` with `exponentiate = TRUE` or `exponentiate = "nongaussian"` uses 1 as the null value for the direction of exponentiated estimates, such as odds ratios, so an estimate below 1 is described as negative. `report_effectsize()` interprets exponentiated standardized estimates on the log scale, so its effect size labels no longer change with `exponentiate`.
 
 * Linear model reports handle models without an intercept and omit reference-level wording when contrasts have no unique reference level (#156).
