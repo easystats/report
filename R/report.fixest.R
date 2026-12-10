@@ -8,7 +8,7 @@
 
 #' @include report.lm.R
 #' @export
-report.fixest <- function(x, ...) {
+report.fixest <- function(x, include_effectsize = FALSE, ...) {
   .check_fixest_linear(x)
   report.lm(x, include_effectsize = FALSE, ...)
 }
