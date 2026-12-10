@@ -2,6 +2,8 @@
 
 Bug fixes
 
+* `report()` and `format_model()` describe `coxph` models as Cox proportional hazards models and `clogit` models as conditional logistic models, instead of logistic models. All `survreg` models are described as survival models, instead of logistic or linear models for some distributions (#150).
+
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
 
 * `report()` labels exponentiated coefficients as `OR` (logit link), `RR` or `IRR` (log link), and their standardized versions as `Std. OR`, `Std. RR` or `Std. IRR`, instead of `beta` when `exponentiate = TRUE` (#182).
