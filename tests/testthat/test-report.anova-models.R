@@ -58,3 +58,29 @@ test_that("report.anova works for anova() of lmer models (#53)", {
     fixed = TRUE
   )
 })
+
+test_that("report.anova works for car::leveneTest() (#53, #257)", {
+  skip_if_not_installed("car")
+  lt <- car::leveneTest(mpg ~ factor(cyl), mtcars)
+  txt <- as.character(report(lt))
+  expect_match(
+    txt,
+    "Levene's test for homogeneity of variance (center = median) is statistically significant",
+    fixed = TRUE
+  )
+  # values of the table: F(2, 29) = 5.51, p = 0.009
+  expect_match(
+    txt,
+    sprintf(
+      "F(%s, %s) = %s, p = %s",
+      lt$Df[1],
+      lt$Df[2],
+      insight::format_value(lt[["F value"]][1]),
+      insight::format_value(lt[["Pr(>F)"]][1], digits = 3)
+    ),
+    fixed = TRUE
+  )
+  tab <- as.data.frame(report_table(lt))
+  expect_equal(tab$Value, lt[["F value"]][1])
+  expect_equal(tab$df_error, 29)
+})

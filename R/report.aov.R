@@ -431,6 +431,10 @@ report_text.aovlist <- report_text.aov
 .anova_kind <- function(x) {
   nms <- names(x)
   heading <- paste(attr(x, "heading"), collapse = " ")
+  # car::leveneTest()
+  if (grepl("Levene's Test", heading, fixed = TRUE)) {
+    return("levene")
+  }
   if (any(c("Res.Df", "Resid. Df") %in% nms)) {
     if (grepl("Model 1:", heading, fixed = TRUE)) {
       return("comparison")
@@ -451,6 +455,19 @@ report_text.aovlist <- report_text.aov
   resid_df_col <- intersect(c("Res.Df", "Resid. Df"), nms)
   p_col <- grep("^Pr[(]>", nms, value = TRUE)
   p <- if (length(p_col)) x[[p_col[1L]]] else rep(NA_real_, nrow(x))
+
+  if (kind == "levene") {
+    # first row is the test, second row the residual df
+    return(data.frame(
+      Parameter = trimws(row.names(x)[1L]),
+      df = x$Df[1L],
+      df_error = x$Df[2L],
+      Statistic = "F",
+      Value = x[["F value"]][1L],
+      p = p[1L],
+      stringsAsFactors = FALSE
+    ))
+  }
 
   if (kind == "mixed") {
     out <- data.frame(
@@ -546,6 +563,23 @@ report_text.aovlist <- report_text.aov
     "",
     paste0(" is statistically ", effectsize::interpret_p(tab$p))
   )
+
+  if (kind == "levene") {
+    center <- regmatches(
+      attr(x, "heading"),
+      regexpr("center = [^)]+", attr(x, "heading"))
+    )
+    center <- if (length(center)) paste0(" (", center[1L], ")") else ""
+    text_full <- paste0(
+      "Levene's test for homogeneity of variance",
+      center,
+      signif_text,
+      " (",
+      stat_text,
+      ")."
+    )
+    return(as.report_text(text_full, summary = text_full))
+  }
 
   if (kind == "comparison") {
     # row 1 of the table is the reference model and has no test
