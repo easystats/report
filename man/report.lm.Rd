@@ -47,6 +47,7 @@
   effectsize = NULL,
   include_effectsize = FALSE,
   parameters = NULL,
+  compute_effectsize = TRUE,
   ...
 )
 
@@ -77,6 +78,9 @@ its re-computation.}
 
 \item{parameters}{Provide the output of \code{report_parameters()} to avoid
 its re-computation.}
+
+\item{compute_effectsize}{If \code{FALSE}, \code{report_info()} does not compute
+standardized parameters when \code{effectsize} is \code{NULL}.}
 }
 \value{
 An object of class \code{\link[=report]{report()}}.
