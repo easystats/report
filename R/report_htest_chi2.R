@@ -110,7 +110,7 @@
       vars_full <- data_name
     }
   } else if (chi2_type(x) == "probabilities") {
-    type <- " / goodness of fit of "
+    type <- " / goodness of fit of"
     expected <- paste0("n=", x$expected)
     if (!is.null(names(x$expected)) && all(nzchar(names(x$expected)))) {
       expected <- paste0(names(x$expected), ": ", expected)
