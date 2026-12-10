@@ -147,9 +147,20 @@ report_effectsize.aovlist <- report_effectsize.aov
 report_table.aov <- function(x, include_intercept = FALSE, ...) {
   # ARTool::anova.art() stores the term names in `Term` (row names are
   # numbers for models with Error() terms) and the residual degrees of
-  # freedom in `Df.res`
+  # freedom in `Df.res`. A term can be tested in more than one error
+  # stratum, so duplicated terms get the name of their stratum.
   if (inherits(x, "anova.art")) {
-    rownames(x) <- x[["Term"]]
+    term_names <- as.character(x[["Term"]])
+    is_duplicated <- term_names %in% term_names[duplicated(term_names)]
+    if (any(is_duplicated) && "Error" %in% names(x)) {
+      term_names[is_duplicated] <- paste0(
+        term_names[is_duplicated],
+        " (",
+        x[["Error"]][is_duplicated],
+        " stratum)"
+      )
+    }
+    rownames(x) <- make.unique(term_names)
   }
 
   effsize <- report_effectsize(x, include_intercept = include_intercept, ...)
@@ -157,7 +168,7 @@ report_table.aov <- function(x, include_intercept = FALSE, ...) {
   params <- parameters::model_parameters(x, ...)
 
   if (inherits(x, "anova.art") && !"df_error" %in% names(params)) {
-    params$df_error <- x[["Df.res"]][match(params$Parameter, x[["Term"]])]
+    params$df_error <- x[["Df.res"]][match(params$Parameter, rownames(x))]
   }
 
   if (!include_intercept) {

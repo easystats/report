@@ -128,4 +128,32 @@ test_that("report.art", {
   expect_match(txt, "main effect of Moisture", fixed = TRUE)
   expect_match(txt, "F(3, 8) = 23.83", fixed = TRUE)
   expect_match(txt, "F(9, 24) = 5.12", fixed = TRUE)
+
+  # a term that varies between and within subjects is tested in two strata
+  set.seed(1)
+  dat <- data.frame(S = factor(rep(1:12, each = 2)))
+  dat$X <- factor(ifelse(
+    as.integer(dat$S) <= 6,
+    rep(c("a", "b"), 12),
+    rep(c("a", "a", "b", "b", "a", "a"), 2)
+  ))
+  dat$Y <- rnorm(24) + (dat$X == "b")
+  model <- ARTool::art(Y ~ X + Error(S), data = dat)
+  an <- stats::anova(model)
+  txt <- as.character(report(model))
+  # each stratum keeps its own residual df and F value
+  expect_match(
+    txt,
+    paste0(
+      "main effect of X \\(S stratum\\) [^(]+\\(F\\(1, 10\\) = ",
+      insight::format_value(an[["F value"]][1])
+    )
+  )
+  expect_match(
+    txt,
+    paste0(
+      "main effect of X \\(Within stratum\\) [^(]+\\(F\\(1, 11\\) = ",
+      insight::format_value(an[["F value"]][2])
+    )
+  )
 })
