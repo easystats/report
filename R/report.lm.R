@@ -173,6 +173,10 @@ report_table.lm <- function(x, include_effectsize = TRUE, ...) {
 
   # Add performance
   performance <- performance::model_performance(x, ...)
+  if (inherits(x, "multinom")) {
+    # adjusted R2, RMSE and sigma are not defined for multinomial models
+    performance[c("R2_adjusted", "RMSE", "Sigma")] <- NULL
+  }
   params <- .combine_tables_performance(params, performance)
   params <- params[
     !tolower(params$Parameter) %in%
