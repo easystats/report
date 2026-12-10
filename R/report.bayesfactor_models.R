@@ -200,6 +200,7 @@ report_text.bayesfactor_models <- function(
   #### table ####
   model$Model <- paste0(" [", seq_len(nrow(model)), "] ", model$Model)
   bf_table <- as.data.frame(model)
+  bf_table$log_BF <- NULL
   bf_table$BF <- insight::format_bf(
     exp(model$log_BF),
     name = NULL,
