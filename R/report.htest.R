@@ -233,7 +233,48 @@ report_table.htest <- function(x, ...) {
     out <- list(table_full = table_full, table = NULL)
   }
 
+  n_obs <- .htest_n_obs(x)
+  if (!is.na(n_obs)) {
+    out$table_full$n_Obs <- n_obs
+    if (!is.null(out$table)) {
+      out$table$n_Obs <- n_obs
+    }
+  }
+
   as.report_table(out$table_full, summary = out$table, effsize = effsize)
+}
+
+# Number of observations, derived from the htest object only. Returns NA when
+# the number cannot be determined without guessing the data, e.g., for
+# two-sample t-tests with unequal variances, rank tests, or Spearman and
+# Kendall correlations.
+.htest_n_obs <- function(x) {
+  method <- trimws(x$method)
+  dof <- if ("df" %in% names(x$parameter)) {
+    unname(x$parameter[["df"]])
+  } else {
+    NA_real_
+  }
+  if (!is.null(x$observed)) {
+    # chi-squared tests: total count of the observed table or vector
+    n_obs <- sum(x$observed)
+  } else if (
+    !is.na(dof) &&
+      method %in%
+        c("Pearson's product-moment correlation", "Two Sample t-test")
+  ) {
+    # Pearson correlation and t-test with equal variances: total sample size
+    n_obs <- dof + 2
+  } else if (!is.na(dof) && identical(names(x$null.value), "mean")) {
+    # one-sample t-test
+    n_obs <- dof + 1
+  } else if (!is.na(dof) && identical(names(x$null.value), "mean difference")) {
+    # paired t-test: number of pairs
+    n_obs <- dof + 1
+  } else {
+    n_obs <- NA_real_
+  }
+  as.numeric(n_obs)
 }
 
 
