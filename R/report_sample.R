@@ -157,10 +157,14 @@ report_sample <- function(
   # make clean data frame
   class(data) <- "data.frame"
 
-  # character to factor
-  data[] <- lapply(data, function(i) {
+  # character to factor, logical to factor with both levels, so that the
+  # proportion of `TRUE` is reported
+  data[] <- lapply(names(data), function(cn) {
+    i <- data[[cn]]
     if (is.character(i)) {
       i <- as.factor(i)
+    } else if (is.logical(i) && !cn %in% c(by, weights)) {
+      i <- factor(i, levels = c(FALSE, TRUE))
     }
     i
   })

@@ -327,3 +327,21 @@ test_that("report_sample, print vertical", {
   out <- report_sample(iris_grp, select = 1:3)
   expect_snapshot(variant = "windows", print(out, layout = "vertical"))
 })
+
+test_that("report_sample, logical columns", {
+  d <- data.frame(
+    l = c(TRUE, FALSE, NA, TRUE),
+    g = c("a", "a", "b", "b"),
+    x = c(1, 2, 3, 4)
+  )
+  out <- report_sample(d, select = c("l", "x"))
+  expect_identical(out$Variable[1], "l [TRUE], %")
+  expect_identical(out$Summary[1], "66.7")
+  # only one observed value still reports the share of TRUE
+  out <- report_sample(data.frame(l = c(FALSE, FALSE)))
+  expect_identical(out$Summary, "0.0")
+  # grouping
+  out <- report_sample(d, by = "g", select = c("l", "g"))
+  expect_identical(out[1, 2], "50.0")
+  expect_identical(out[1, 3], "100.0")
+})
