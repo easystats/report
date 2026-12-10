@@ -173,3 +173,27 @@ test_that("report.lm - exponentiated estimates use 1 as null value", {
   expect_identical(directions(m, exponentiate = TRUE), directions(m))
   expect_identical(interpretation(m, exponentiate = TRUE), interpretation(m))
 })
+
+test_that("ci = NULL omits confidence intervals (easystats/easystats#328)", {
+  model <- lm(mpg ~ wt, data = mtcars)
+  tab <- report_table(model, ci = NULL)
+  expect_false(any(grepl("CI", names(tab), fixed = TRUE)))
+  expect_true("Std_Coefficient" %in% names(tab))
+
+  txt <- as.character(report(model, ci = NULL))
+  expect_false(grepl("CI", sub("Std. beta.*", "", txt), fixed = TRUE))
+  expect_match(txt, "beta = -5.34, t(30) = -9.56", fixed = TRUE)
+  expect_match(txt, "P-values were computed using a Wald t-distribution", fixed = TRUE)
+
+  model <- glm(vs ~ disp, data = mtcars, family = "binomial")
+  txt <- as.character(report(model, ci = NULL))
+  expect_false(grepl("95% CI", txt, fixed = TRUE))
+  expect_match(txt, "P-values were computed", fixed = TRUE)
+
+  # default is unchanged
+  expect_match(
+    as.character(report(lm(mpg ~ wt, data = mtcars))),
+    "95% CI [-6.49, -4.20]",
+    fixed = TRUE
+  )
+})

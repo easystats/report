@@ -86,10 +86,15 @@ print.report_info <- function(x, ...) {
     return("")
   }
 
-  text_output <- paste0(
-    insight::format_value(ci * 100, protect_integers = TRUE),
-    "% Confidence Intervals (CIs) and p-values were computed using "
-  )
+  if (is.numeric(ci)) {
+    text_output <- paste0(
+      insight::format_value(ci * 100, protect_integers = TRUE),
+      "% Confidence Intervals (CIs) and p-values were computed using "
+    )
+  } else {
+    # `ci = NULL`: no confidence intervals
+    text_output <- "P-values were computed using "
+  }
 
   ci_method <- tolower(ci_method)
   string_method <- switch(
