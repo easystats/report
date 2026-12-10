@@ -76,7 +76,7 @@ report_effectsize(model, effectsize_method = "basic")
 #> Effect sizes were labelled following Cohen's (1988) recommendations. 
 #> 
 #> very small (Std. beta = 0.00, 95% CI [0.00, 0.00])
-#> medium (Std. beta = 0.53, 95% CI [0.42, 0.65])
-#> large (Std. beta = 0.90, 95% CI [0.78, 1.03])
+#> medium (Std. beta = 0.53, 95% CI [0.41, 0.65])
+#> large (Std. beta = 0.91, 95% CI [0.79, 1.02])
 # }
 ```

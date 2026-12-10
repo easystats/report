@@ -46,9 +46,9 @@ r
 #> 2026), rstanarm (version 2.32.2; Goodrich B et al., 2025), performance (version
 #> 0.20.0; Lüdecke D et al., 2021), bayestestR (version 0.20.0; Makowski D et al.,
 #> 2019), modelbased (version 0.19.0; Makowski D et al., 2025), report (version
-#> 0.6.4.7; Makowski D et al., 2023), BayesFactor (version 0.9.12.4.8; Morey R,
+#> 0.6.4.20; Makowski D et al., 2023), BayesFactor (version 0.9.12.4.8; Morey R,
 #> Rouder J, 2026), coda (version 0.19.4.1; Plummer M et al., 2006), lavaan
-#> (version 0.7.3; Rosseel Y et al., 2026) and dplyr (version 1.2.1; Wickham H et
+#> (version 0.7.4; Rosseel Y et al., 2026) and dplyr (version 1.2.1; Wickham H et
 #> al., 2026).
 #> 
 #> References
@@ -120,7 +120,7 @@ r
 #> <https://www.R-project.org/>.
 #>   - Rosseel Y, Jorgensen T, De Wilde L (2026). _lavaan: Latent Variable
 #> Analysis_. doi:10.32614/CRAN.package.lavaan
-#> <https://doi.org/10.32614/CRAN.package.lavaan>. R package version 0.7-2,
+#> <https://doi.org/10.32614/CRAN.package.lavaan>. R package version 0.7-3,
 #> <https://CRAN.R-project.org/package=lavaan>. Rosseel Y (2012). “lavaan: An R
 #> Package for Structural Equation Modeling.” _Journal of Statistical Software_,
 #> *48*(2), 1-36. doi:10.18637/jss.v048.i02
@@ -131,8 +131,8 @@ summary(r)
 #> The analysis was done using the R Statistical language (v4.6.2; R Core Team,
 #> 2026) on Ubuntu 26.04.1 LTS, using the packages Matrix (v1.7.6), lme4 (v2.1.0),
 #> brms (v2.24.0), Rcpp (v1.1.2), rstanarm (v2.32.2), performance (v0.20.0),
-#> bayestestR (v0.20.0), modelbased (v0.19.0), report (v0.6.4.7), BayesFactor
-#> (v0.9.12.4.8), coda (v0.19.4.1), lavaan (v0.7.3) and dplyr (v1.2.1).
+#> bayestestR (v0.20.0), modelbased (v0.19.0), report (v0.6.4.20), BayesFactor
+#> (v0.9.12.4.8), coda (v0.19.4.1), lavaan (v0.7.4) and dplyr (v1.2.1).
 
 # Data
 report_text(iris$Sepal.Length)

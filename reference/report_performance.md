@@ -58,7 +58,7 @@ report_performance(model)
 library(rstanarm)
 model <- suppressWarnings(stan_glm(Sepal.Length ~ Species, data = iris, refresh = 0, iter = 600))
 report_performance(model)
-#> The model's explanatory power is substantial (R2 = 0.61, 95% CI [0.53, 0.69],
+#> The model's explanatory power is substantial (R2 = 0.62, 95% CI [0.53, 0.70],
 #> adj. R2 = 0.61)
 # }
 # \donttest{

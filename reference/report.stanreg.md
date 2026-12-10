@@ -94,18 +94,18 @@ r
 #> of 500 iterations and a warmup of 250) to predict mpg with qsec and wt
 #> (formula: mpg ~ qsec + wt). Priors over parameters were all set as normal (mean
 #> = 0.00, SD = 8.43; mean = 0.00, SD = 15.40) distributions. The model's
-#> explanatory power is substantial (R2 = 0.81, 95% CI [0.71, 0.89], adj. R2 =
-#> 0.79). The model's intercept, corresponding to qsec = 0 and wt = 0, is at 19.74
-#> (95% CI [8.59, 29.70]). Within this model:
+#> explanatory power is substantial (R2 = 0.81, 95% CI [0.70, 0.89], adj. R2 =
+#> 0.79). The model's intercept, corresponding to qsec = 0 and wt = 0, is at 19.45
+#> (95% CI [8.84, 29.98]). Within this model:
 #> 
-#>   - The effect of qsec (Median = 0.93, 95% CI [0.42, 1.48]) has a 100.00%
-#> probability of being positive (> 0), 99.50% of being significant (> 0.30), and
-#> 0.40% of being large (> 1.81). The estimation successfully converged (Rhat =
-#> 1.001) but the indices are unreliable (ESS = 513)
-#>   - The effect of wt (Median = -5.04, 95% CI [-5.96, -4.10]) has a 100.00%
+#>   - The effect of qsec (Median = 0.94, 95% CI [0.42, 1.46]) has a 99.90%
+#> probability of being positive (> 0), 99.40% of being significant (> 0.30), and
+#> 0.10% of being large (> 1.81). The estimation successfully converged (Rhat =
+#> 0.998) but the indices are unreliable (ESS = 766)
+#>   - The effect of wt (Median = -5.01, 95% CI [-6.09, -3.94]) has a 100.00%
 #> probability of being negative (< 0), 100.00% of being significant (< -0.30),
 #> and 100.00% of being large (< -1.81). The estimation successfully converged
-#> (Rhat = 1.000) but the indices are unreliable (ESS = 732)
+#> (Rhat = 0.999) but the indices are unreliable (ESS = 653)
 #> 
 #> Following the Sequential Effect eXistence and sIgnificance Testing (SEXIT)
 #> framework, we report the median of the posterior distribution and its 95% CI
@@ -120,23 +120,23 @@ summary(r)
 #> We fitted a Bayesian linear model to predict mpg with qsec and wt. Priors over
 #> parameters were all set as normal (mean = 0.00, SD = 8.43; mean = 0.00, SD =
 #> 15.40) distributions. The model's explanatory power is substantial (R2 = 0.81,
-#> adj. R2 = 0.79). The model's intercept is at 19.74 (95% CI [8.59, 29.70]).
+#> adj. R2 = 0.79). The model's intercept is at 19.45 (95% CI [8.84, 29.98]).
 #> Within this model:
 #> 
-#>   - The effect of qsec (Median = 0.93, 95% CI [0.42, 1.48]) has 100.00%, 99.50%
-#> and 0.40% probability of being positive (> 0), significant (> 0.30) and large
-#> (> 1.81). The estimation successfully converged (Rhat = 1.001) but the indices
-#> are unreliable (ESS = 513)
-#>   - The effect of wt (Median = -5.04, 95% CI [-5.96, -4.10]) has 100.00%, 100.00%
+#>   - The effect of qsec (Median = 0.94, 95% CI [0.42, 1.46]) has 99.90%, 99.40%
+#> and 0.10% probability of being positive (> 0), significant (> 0.30) and large
+#> (> 1.81). The estimation successfully converged (Rhat = 0.998) but the indices
+#> are unreliable (ESS = 766)
+#>   - The effect of wt (Median = -5.01, 95% CI [-6.09, -3.94]) has 100.00%, 100.00%
 #> and 100.00% probability of being negative (< 0), significant (< -0.30) and
-#> large (< -1.81). The estimation successfully converged (Rhat = 1.000) but the
-#> indices are unreliable (ESS = 732)
+#> large (< -1.81). The estimation successfully converged (Rhat = 0.999) but the
+#> indices are unreliable (ESS = 653)
 as.data.frame(r)
 #> Parameter   | Median |         95% CI |     pd |  Rhat | ESS (tail)
 #> -------------------------------------------------------------------
-#> (Intercept) |  19.74 | [ 8.59, 29.70] | 99.70% | 1.002 |        592
-#> qsec        |   0.93 | [ 0.42,  1.48] |   100% | 1.001 |        513
-#> wt          |  -5.04 | [-5.96, -4.10] |   100% | 1.000 |        732
+#> (Intercept) |  19.45 | [ 8.84, 29.98] |   100% | 0.998 |        609
+#> qsec        |   0.94 | [ 0.42,  1.46] | 99.90% | 0.998 |        766
+#> wt          |  -5.01 | [-6.09, -3.94] |   100% | 0.999 |        653
 #>             |        |                |        |       |           
 #> ELPD        |        |                |        |       |           
 #> LOOIC       |        |                |        |       |           
@@ -151,11 +151,11 @@ as.data.frame(r)
 #> qsec        |   Normal (0.00 +- 8.43) |       
 #> wt          |  Normal (0.00 +- 15.40) |       
 #>             |                         |       
-#> ELPD        |                         | -78.90
-#> LOOIC       |                         | 157.80
-#> WAIC        |                         | 157.55
+#> ELPD        |                         | -79.36
+#> LOOIC       |                         | 158.72
+#> WAIC        |                         | 158.30
 #> R2          |                         |   0.81
 #> R2 (adj.)   |                         |   0.79
-#> Sigma       |                         |   2.64
+#> Sigma       |                         |   2.65
 # }
 ```

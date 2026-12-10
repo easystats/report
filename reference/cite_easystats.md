@@ -117,10 +117,9 @@ cite_easystats(packages = "all")
 #> 
 #> Analyses were conducted using the _easystats_ collection of packages
 #> (Lüdecke et al., 2019, 2019/2022a, Makowski et al., 2021/2022a, Makowski et
-#> al., 2019, 2019/2022b, Lüdecke et al., 2021a, 2019/2022b, Lüdecke et al.,
+#> al., 2019, 2019/2022b, Lüdecke et al., 2021, 2019/2022b, Lüdecke et al.,
 #> 2020, 2019/2022c, Ben-Shachar et al., 2020, 2019/2022, Makowski et al.,
-#> 2020, 2020/2022c, Makowski et al., 2020/2022d, Lüdecke et al., 2021b,
-#> 2019/2022d, Makowski et al., 2021/2023e).
+#> 2020/2022c, Makowski et al., 2021/2023d).
 #> 
 #> 
 #> References
@@ -152,19 +151,11 @@ cite_easystats(packages = "all")
 #>     performance (0.20.0) [R package].
 #>     https://CRAN.R-project.org/package=performance (Original work published
 #>     2019)
-#> - Lüdecke, D., Makowski, D., Patil, I., Ben-Shachar, M. S., Wiernik, B. M.,
-#>     & Waggoner, P. (2022). see: Visualisation toolbox for 'easystats'
-#>     (0.15.0) [R package]. https://CRAN.R-project.org/package=see (Original
-#>     work published 2019)
 #> - Lüdecke, D., Makowski, D., Patil, I., Waggoner, P., Ben-Shachar, M. S.,
 #>     Wiernik, B. M., & Arel-Bundock, V. (2022). insight: Easy access to
 #>     model information for various model objects (1.7.0) [R package].
 #>     https://CRAN.R-project.org/package=insight (Original work published
 #>     2019)
-#> - Lüdecke, D., Patil, I., Ben-Shachar, M. S., Wiernik, B. M., Waggoner, P.,
-#>     & Makowski, D. (2021). see: An R package for visualizing statistical
-#>     models. Journal of Open Source Software, 6(64), 3393.
-#>     https://doi.org/10.21105/joss.03393
 #> - Lüdecke, D., Waggoner, P., & Makowski, D. (2019). insight: A unified
 #>     interface to access information from model objects in R. Journal of
 #>     Open Source Software, 4(38), 1412. https://doi.org/10.21105/joss.01412
@@ -172,9 +163,6 @@ cite_easystats(packages = "all")
 #>     Describing effects and their uncertainty, existence and significance
 #>     within the Bayesian framework. Journal of Open Source Software, 4(40),
 #>     1541. https://doi.org/10.21105/joss.01541
-#> - Makowski, D., Ben-Shachar, M., Patil, I., & Lüdecke, D. (2020). Methods
-#>     and algorithms for correlation analysis in R. Journal of Open Source
-#>     Software, 5(51), 2306. https://doi.org/10.21105/joss.02306
 #> - Makowski, D., Lüdecke, D., Ben-Shachar, M. S., & Patil, I. (2022).
 #>     modelbased: Estimation of model-based predictions, contrasts and means
 #>     (0.19.0) [R package]. https://CRAN.R-project.org/package=modelbased
@@ -190,12 +178,8 @@ cite_easystats(packages = "all")
 #>     2021)
 #> - Makowski, D., Lüdecke, D., Patil, I., Thériault, R., Ben-Shachar, M. S.,
 #>     & Wiernik, B. M. (2023). report: Automated reporting of results and
-#>     statistical models (0.6.4.7) [R package].
+#>     statistical models (0.6.4.20) [R package].
 #>     https://easystats.github.io/easystats/ (Original work published 2021)
-#> - Makowski, D., Wiernik, B. M., Patil, I., Lüdecke, D., & Ben-Shachar, M.
-#>     S. (2022). correlation: Methods for correlation analysis (0.8.8) [R
-#>     package]. https://CRAN.R-project.org/package=correlation (Original work
-#>     published 2020)
 #> 
 summary(cite_easystats(packages = "all"), what = "all")
 #> 
@@ -204,10 +188,9 @@ summary(cite_easystats(packages = "all"), what = "all")
 #> 
 #> Analyses were conducted using the _easystats_ collection of packages
 #> (Lüdecke et al., 2019, 2019/2022a, Makowski et al., 2021/2022a, Makowski et
-#> al., 2019, 2019/2022b, Lüdecke et al., 2021a, 2019/2022b, Lüdecke et al.,
+#> al., 2019, 2019/2022b, Lüdecke et al., 2021, 2019/2022b, Lüdecke et al.,
 #> 2020, 2019/2022c, Ben-Shachar et al., 2020, 2019/2022, Makowski et al.,
-#> 2020, 2020/2022c, Makowski et al., 2020/2022d, Lüdecke et al., 2021b,
-#> 2019/2022d, Makowski et al., 2021/2023e).
+#> 2020/2022c, Makowski et al., 2021/2023d).
 #> 
 #> 
 #> References
@@ -239,19 +222,11 @@ summary(cite_easystats(packages = "all"), what = "all")
 #>     performance (0.20.0) [R package].
 #>     https://CRAN.R-project.org/package=performance (Original work published
 #>     2019)
-#> - Lüdecke, D., Makowski, D., Patil, I., Ben-Shachar, M. S., Wiernik, B. M.,
-#>     & Waggoner, P. (2022). see: Visualisation toolbox for 'easystats'
-#>     (0.15.0) [R package]. https://CRAN.R-project.org/package=see (Original
-#>     work published 2019)
 #> - Lüdecke, D., Makowski, D., Patil, I., Waggoner, P., Ben-Shachar, M. S.,
 #>     Wiernik, B. M., & Arel-Bundock, V. (2022). insight: Easy access to
 #>     model information for various model objects (1.7.0) [R package].
 #>     https://CRAN.R-project.org/package=insight (Original work published
 #>     2019)
-#> - Lüdecke, D., Patil, I., Ben-Shachar, M. S., Wiernik, B. M., Waggoner, P.,
-#>     & Makowski, D. (2021). see: An R package for visualizing statistical
-#>     models. Journal of Open Source Software, 6(64), 3393.
-#>     https://doi.org/10.21105/joss.03393
 #> - Lüdecke, D., Waggoner, P., & Makowski, D. (2019). insight: A unified
 #>     interface to access information from model objects in R. Journal of
 #>     Open Source Software, 4(38), 1412. https://doi.org/10.21105/joss.01412
@@ -259,9 +234,6 @@ summary(cite_easystats(packages = "all"), what = "all")
 #>     Describing effects and their uncertainty, existence and significance
 #>     within the Bayesian framework. Journal of Open Source Software, 4(40),
 #>     1541. https://doi.org/10.21105/joss.01541
-#> - Makowski, D., Ben-Shachar, M., Patil, I., & Lüdecke, D. (2020). Methods
-#>     and algorithms for correlation analysis in R. Journal of Open Source
-#>     Software, 5(51), 2306. https://doi.org/10.21105/joss.02306
 #> - Makowski, D., Lüdecke, D., Ben-Shachar, M. S., & Patil, I. (2022).
 #>     modelbased: Estimation of model-based predictions, contrasts and means
 #>     (0.19.0) [R package]. https://CRAN.R-project.org/package=modelbased
@@ -277,61 +249,47 @@ summary(cite_easystats(packages = "all"), what = "all")
 #>     2021)
 #> - Makowski, D., Lüdecke, D., Patil, I., Thériault, R., Ben-Shachar, M. S.,
 #>     & Wiernik, B. M. (2023). report: Automated reporting of results and
-#>     statistical models (0.6.4.7) [R package].
+#>     statistical models (0.6.4.20) [R package].
 #>     https://easystats.github.io/easystats/ (Original work published 2021)
-#> - Makowski, D., Wiernik, B. M., Patil, I., Lüdecke, D., & Ben-Shachar, M.
-#>     S. (2022). correlation: Methods for correlation analysis (0.8.8) [R
-#>     package]. https://CRAN.R-project.org/package=correlation (Original work
-#>     published 2020)
 #> 
 
 # Cite specific packages:
 cite_easystats(packages = c("modelbased", "see"))
+#> Requested package(s) not installed:
+#>   see
+#>   Citations to these packages omitted.
 #> Thanks for crediting us! 😀 You can cite the easystats ecosystem as follows:
 #> 
 #> Citations
 #> ----------
 #> 
 #> Analyses were conducted using the _easystats_ collection of packages
-#> (Makowski et al., 2020/2022, Lüdecke et al., 2021, 2019/2022).
+#> (Makowski et al., 2020/2022).
 #> 
 #> 
 #> References
 #> ----------
 #> 
-#> - Lüdecke, D., Makowski, D., Patil, I., Ben-Shachar, M. S., Wiernik, B. M.,
-#>     & Waggoner, P. (2022). see: Visualisation toolbox for 'easystats'
-#>     (0.15.0) [R package]. https://CRAN.R-project.org/package=see (Original
-#>     work published 2019)
-#> - Lüdecke, D., Patil, I., Ben-Shachar, M. S., Wiernik, B. M., Waggoner, P.,
-#>     & Makowski, D. (2021). see: An R package for visualizing statistical
-#>     models. Journal of Open Source Software, 6(64), 3393.
-#>     https://doi.org/10.21105/joss.03393
 #> - Makowski, D., Lüdecke, D., Ben-Shachar, M. S., & Patil, I. (2022).
 #>     modelbased: Estimation of model-based predictions, contrasts and means
 #>     (0.19.0) [R package]. https://CRAN.R-project.org/package=modelbased
 #>     (Original work published 2020)
 #> 
 summary(cite_easystats(packages = c("modelbased", "see")), what = "all")
+#> Requested package(s) not installed:
+#>   see
+#>   Citations to these packages omitted.
 #> 
 #> Citations
 #> ----------
 #> 
 #> Analyses were conducted using the _easystats_ collection of packages
-#> (Makowski et al., 2020/2022, Lüdecke et al., 2021, 2019/2022).
+#> (Makowski et al., 2020/2022).
 #> 
 #> 
 #> References
 #> ----------
 #> 
-#> - Lüdecke, D., Makowski, D., Patil, I., Ben-Shachar, M. S., Wiernik, B. M.,
-#>     & Waggoner, P. (2022). see: Visualisation toolbox for 'easystats'
-#>     (0.15.0) [R package]. https://CRAN.R-project.org/package=see (Original
-#>     work published 2019)
-#> - Lüdecke, D., Patil, I., Ben-Shachar, M. S., Wiernik, B. M., Waggoner, P.,
-#>     & Makowski, D. (2021). see: An R package for visualizing statistical
-#>     models. Journal of Open Source Software, 6(64), 3393.
-#>     https://doi.org/10.21105/joss.03393
 #> - Makowski, D., Lüdecke, D., Ben-Shachar, M. S., & Patil, I. (2022).
 #>     modelbased: Estimation of model-based predictions, contrasts and means
 #>     (0.19.0) [R package]. https://CRAN.R-project.org/package=modelbased

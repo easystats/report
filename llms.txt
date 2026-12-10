@@ -1,6 +1,6 @@
 # report
 
-[![R-CMD-check](https://github.com/easystats/report/actions/workflows/R-CMD-check.yml/badge.svg)](https://github.com/easystats/report/actions)
+[![R-CMD-check](https://github.com/easystats/report/actions/workflows/R-CMD-check-main.yml/badge.svg)](https://github.com/easystats/report/actions)
 [![CRAN](http://www.r-pkg.org/badges/version/report)](https://cran.r-project.org/package=report)
 [![r-universe](https://easystats.r-universe.dev/badges/report)](https://easystats.r-universe.dev/report)
 [![downloads](http://cranlogs.r-pkg.org/badges/report)](https://cran.r-project.org/package=report)
@@ -601,6 +601,11 @@ Helper functions for reporting of statistical objects
   [`report_parameters(`*`<test_performance>`*`)`](https://easystats.github.io/report/reference/report.test_performance.md)
   [`report_text(`*`<test_performance>`*`)`](https://easystats.github.io/report/reference/report.test_performance.md)
   : Reporting models comparison
+
+- [`report(`*`<TukeyHSD>`*`)`](https://easystats.github.io/report/reference/report.TukeyHSD.md)
+  [`report_table(`*`<TukeyHSD>`*`)`](https://easystats.github.io/report/reference/report.TukeyHSD.md)
+  [`report_text(`*`<TukeyHSD>`*`)`](https://easystats.github.io/report/reference/report.TukeyHSD.md)
+  : Report Tukey's honestly significant difference test
 
 - [`report(`*`<estimate_contrasts>`*`)`](https://easystats.github.io/report/reference/report.estimate_contrasts.md)
   [`report_table(`*`<estimate_contrasts>`*`)`](https://easystats.github.io/report/reference/report.estimate_contrasts.md)

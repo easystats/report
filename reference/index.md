@@ -154,6 +154,11 @@ Helper functions for reporting of statistical objects
   [`report_text(`*`<test_performance>`*`)`](https://easystats.github.io/report/reference/report.test_performance.md)
   : Reporting models comparison
 
+- [`report(`*`<TukeyHSD>`*`)`](https://easystats.github.io/report/reference/report.TukeyHSD.md)
+  [`report_table(`*`<TukeyHSD>`*`)`](https://easystats.github.io/report/reference/report.TukeyHSD.md)
+  [`report_text(`*`<TukeyHSD>`*`)`](https://easystats.github.io/report/reference/report.TukeyHSD.md)
+  : Report Tukey's honestly significant difference test
+
 - [`report(`*`<estimate_contrasts>`*`)`](https://easystats.github.io/report/reference/report.estimate_contrasts.md)
   [`report_table(`*`<estimate_contrasts>`*`)`](https://easystats.github.io/report/reference/report.estimate_contrasts.md)
   [`report_text(`*`<estimate_contrasts>`*`)`](https://easystats.github.io/report/reference/report.estimate_contrasts.md)

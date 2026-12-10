@@ -57,6 +57,10 @@ short and long table of parameters and fit indices.
 - [ANOVAs](https://easystats.github.io/report/reference/report.aov.md)
   (`aov, anova, aovlist, ...`)
 
+- [Tukey post-hoc
+  comparisons](https://easystats.github.io/report/reference/report.TukeyHSD.md)
+  (`TukeyHSD`)
+
 - [Regression
   models](https://easystats.github.io/report/reference/report.lm.md)
   (`glm, lm, ...`)

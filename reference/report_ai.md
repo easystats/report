@@ -116,7 +116,7 @@ report_ai(m)
 #> ## Variables
 #> 
 #> - count: Mean = 1.32, SD = 2.64, range: [0, 36]
-#> - mined: 2 levels, namely yes (n = 308) and no (n = 336)
+#> - mined: 2 levels, namely yes (47.83%) and no (52.17%)
 #> 
 #> ## Parameters
 #> |Parameter   | Coefficient|  SE |        95% CI |    z | df |     p | Effects| Group|  Component |

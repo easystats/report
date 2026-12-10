@@ -136,8 +136,8 @@ summary(r)
 #> -1.40
 #>   - Petal.Width: Median = 1.30, range: [0.10, 2.50], Skewness = -0.10, Kurtosis =
 #> -1.34
-#>   - Species: 3 levels, namely setosa (n = 50), versicolor (n = 50) and virginica
-#> (n = 50)
+#>   - Species: 3 levels, namely setosa (33.33%), versicolor (33.33%) and virginica
+#> (33.33%)
 as.data.frame(r)
 #> Variable     |      Level | n_Obs | percentage_Obs | Mean |   SD | Median
 #> -------------------------------------------------------------------------
