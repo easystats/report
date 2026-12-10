@@ -123,6 +123,40 @@ test_that("report.lm - geeglm", {
   expect_false(grepl("mixed", txt, fixed = TRUE))
 })
 
+test_that("report_statistics labels exponentiated coefficients (#182)", {
+  m <- glm(vs ~ mpg, data = mtcars, family = "binomial")
+  out <- as.character(report_statistics(m, exponentiate = TRUE))
+  expect_true(all(startsWith(out, "OR = ")))
+  expect_true(all(grepl("Std. OR = ", out, fixed = TRUE)))
+  expect_false(any(grepl("beta", out, fixed = TRUE)))
+  expect_true(all(startsWith(as.character(report_statistics(m)), "beta = ")))
+
+  m <- glm(carb ~ mpg, data = mtcars, family = "poisson")
+  out <- as.character(report_statistics(m, exponentiate = TRUE))
+  expect_true(all(startsWith(out, "IRR = ")))
+  expect_true(all(grepl("Std. IRR = ", out, fixed = TRUE)))
+
+  # exponentiated coefficients are no risk ratios with a cloglog link
+  m <- glm(vs ~ mpg, data = mtcars, family = binomial(link = "cloglog"))
+  out <- as.character(report_statistics(m, exponentiate = TRUE))
+  expect_true(all(startsWith(out, "beta = ")))
+})
+
+test_that("report_statistics labels only conditional components (#182)", {
+  skip_if_not_installed("glmmTMB")
+  m <- glmmTMB::glmmTMB(
+    count ~ mined,
+    ziformula = ~mined,
+    family = poisson(),
+    data = glmmTMB::Salamanders
+  )
+  out <- report_statistics(m, exponentiate = TRUE)
+  component <- attributes(out)$table$Component
+  out <- as.character(out)
+  expect_true(all(startsWith(out[component == "conditional"], "IRR = ")))
+  expect_true(all(startsWith(out[component == "zero_inflated"], "beta = ")))
+})
+
 test_that("report.lm - exponentiated estimates use 1 as null value", {
   directions <- function(model, ...) {
     out <- as.character(report_parameters(model, ...))
