@@ -132,6 +132,16 @@ print.report_performance <- print.report_text
       )
     }
 
+    # fixest models report the R2 within the absorbed fixed effects
+    if ("R2_within" %in% names(performance)) {
+      within_text <- paste0(
+        ", within R2 = ",
+        insight::format_value(performance$R2_within)
+      )
+      r2_text <- paste0(r2_text, within_text)
+      text_full <- paste0(text_full, within_text)
+    }
+
     if ("R2_adjusted" %in% names(performance)) {
       r2_text <- paste0(
         r2_text,

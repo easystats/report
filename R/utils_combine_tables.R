@@ -36,6 +36,8 @@
   perf_names[perf_names == "R2_adjusted"] <- "R2 (adj.)"
   perf_names[perf_names == "R2_Tjur"] <- "Tjur's R2"
   perf_names[perf_names == "BIC_adjusted"] <- "BIC (adj.)"
+  perf_names[perf_names == "R2_within"] <- "R2 (within)"
+  perf_names[perf_names == "R2_within_adjusted"] <- "R2 (within, adj.)"
   perf_names[perf_names == "R2_conditional"] <- "R2 (conditional)"
   perf_names[perf_names == "R2_marginal"] <- "R2 (marginal)"
 

@@ -1,5 +1,9 @@
 # report (devel)
 
+New features
+
+* `report()` supports linear `fixest` models fitted with `fixest::feols()` (#477). The text lists the absorbed fixed effects, reports the R2 within the fixed effects, and states the type of the standard errors (IID or clustered). Standardized parameters are not reported. Other `fixest` estimators, e.g. `fepois()`, give an error.
+
 Bug fixes
 
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.

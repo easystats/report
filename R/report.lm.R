@@ -669,12 +669,16 @@ report_model.lm <- function(x, table = NULL, ...) {
     to_predict_text <- paste0(
       to_predict_text,
       " with ",
-      datawizard::text_concatenate(insight::find_predictors(
-        x,
-        effects = "fixed",
-        flatten = TRUE
-      ))
+      datawizard::text_concatenate(.find_predictors(x))
     )
+    # absorbed fixed effects of fixest models
+    if (inherits(x, "fixest") && length(x$fixef_vars) > 0L) {
+      to_predict_text <- paste0(
+        to_predict_text,
+        " and absorbed fixed effects for ",
+        datawizard::text_concatenate(x$fixef_vars)
+      )
+    }
   }
 
   # Formula
@@ -900,4 +904,14 @@ report_text.lm <- function(x, table = NULL, ...) {
     estimate <- grep(candidates, names(table), value = TRUE)[1]
   }
   estimate
+}
+
+
+# Predictors of the model. For fixest models, the variables of the absorbed
+# fixed effects are not predictors.
+.find_predictors <- function(x) {
+  if (inherits(x, "fixest")) {
+    return(insight::find_predictors(x, effects = "fixed")$conditional)
+  }
+  insight::find_predictors(x, effects = "fixed", flatten = TRUE)
 }
