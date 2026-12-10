@@ -626,7 +626,7 @@ report_participants <- function(
   # nolint start
   paste0(
     size,
-    " participants (",
+    ifelse(nrow(data) == 1, " participant (", " participants ("),
     ifelse(text_age == "", "", text_age),
     ifelse(
       text_sex == "",
