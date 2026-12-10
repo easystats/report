@@ -106,3 +106,28 @@ test_that("an ambiguous fitted factor does not hide other intercept references",
   expect_match(text, "corresponding to gear = 3 and wt = 0", fixed = TRUE)
   expect_no_match(text, "cyl =", fixed = TRUE)
 })
+
+test_that("variables converted to factors in the formula name a reference level", {
+  text <- as.character(report_intercept(lm(mpg ~ as.factor(cyl), data = mtcars)))
+  expect_match(text, "corresponding to cyl = 4", fixed = TRUE)
+
+  text <- as.character(report_intercept(lm(mpg ~ factor(cyl) + wt, data = mtcars)))
+  expect_match(text, "corresponding to cyl = 4 and wt = 0", fixed = TRUE)
+
+  # Sum coding has no reference level.
+  model <- lm(
+    mpg ~ factor(cyl),
+    data = mtcars,
+    contrasts = list(`factor(cyl)` = contr.sum)
+  )
+  text <- as.character(report_intercept(model))
+  expect_no_match(text, "cyl =", fixed = TRUE)
+})
+
+test_that("a contrast matrix that does not match the factor names no reference level", {
+  # Dimensions of the contrast do not match the three levels of `cyl`.
+  expect_identical(
+    report:::.find_reference_level(factor(mtcars$cyl), matrix(0, 2, 2)),
+    integer(0)
+  )
+})

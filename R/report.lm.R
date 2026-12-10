@@ -87,19 +87,25 @@ report_effectsize.lm <- function(x, effectsize_method = "refit", ...) {
 
   # TODO: finally solve this.
   # interpret <- effectsize::interpret_parameters(x, ...)
+  # the interpretation rules expect estimates on the log scale
+  values <- effect_table[[estimate]]
+  rows <- .exponentiated_rows(effect_table, x)
+  values[rows] <- log(values[rows])
   if (insight::model_info(x)$is_logit) {
-    interpret <- effectsize::interpret_oddsratio(
-      effect_table[[estimate]],
-      log = TRUE,
-      ...
-    )
+    interpret <- effectsize::interpret_oddsratio(values, log = TRUE, ...)
   } else {
-    interpret <- effectsize::interpret_cohens_d(effect_table[[estimate]], ...)
+    interpret <- effectsize::interpret_cohens_d(values, ...)
   }
 
   interpretation <- interpret
   main <- paste0(
-    "Std. beta = ",
+    "Std. ",
+    .estimate_label(
+      gsub("_", " ", sub("^Std_", "", estimate), fixed = TRUE),
+      insight::model_info(x)$link_function,
+      effect_table$Component
+    ),
+    " = ",
     insight::format_value(effect_table[[estimate]])
   )
 
@@ -263,7 +269,12 @@ report_statistics.lm <- function(
     estimate_text <- ""
   } else if (estimate == "Coefficient") {
     estimate_text <- paste0(
-      "beta = ",
+      .estimate_label(
+        attributes(params_table)$coefficient_name,
+        insight::model_info(x)$link_function,
+        params_table$Component
+      ),
+      " = ",
       insight::format_value(params_table[[estimate]])
     )
   } else {
@@ -489,7 +500,7 @@ report_parameters.lm <- function(
       rules = effectsize::rules(0.05, c("significant", "non-significant"))
     ),
     " and ",
-    effectsize::interpret_direction(params$Coefficient)
+    effectsize::interpret_direction(.coefficient_direction(params, x))
   )
 
   # Effect size
@@ -514,6 +525,34 @@ report_parameters.lm <- function(
     effectsize = effsize,
     ...
   )
+}
+
+
+# Direction of an estimate. Exponentiated coefficients (odds ratios, risk
+# ratios, ...) are ratios, so the null value is 1 instead of 0.
+.coefficient_direction <- function(params, x) {
+  coefs <- params$Coefficient
+  rows <- .exponentiated_rows(params, x)
+  coefs[rows] <- coefs[rows] - 1
+  coefs
+}
+
+# Rows of a parameters or effect size table with exponentiated estimates. As
+# in `parameters::model_parameters()`, `exponentiate = "nongaussian"` leaves
+# linear models unchanged, and dispersion and residual components are never
+# exponentiated.
+.exponentiated_rows <- function(params, x) {
+  exponentiate <- attributes(params)$exponentiate
+  exponentiated <- isTRUE(exponentiate) ||
+    (identical(exponentiate, "nongaussian") &&
+      !insight::model_info(x)$is_linear)
+  if (!exponentiated) {
+    return(rep(FALSE, nrow(params)))
+  }
+  if (is.null(params$Component)) {
+    return(rep(TRUE, nrow(params)))
+  }
+  !tolower(params$Component) %in% c("dispersion", "residual")
 }
 
 
@@ -828,6 +867,28 @@ report_text.lm <- function(x, table = NULL, ...) {
 
 
 # Utils -------------------------------------------------------------------
+
+# Label of the regression coefficient, depending on the coefficient name
+# stored by `parameters::model_parameters()` (e.g. "Odds Ratio" when
+# `exponentiate = TRUE`). OR requires a logit link, RR and IRR a log link.
+# Rows of other model components (e.g. zero-inflation) keep "beta".
+#' @keywords internal
+.estimate_label <- function(coefficient_name, link_function, component = NULL) {
+  lbls <- c("Odds Ratio" = "OR", "Risk Ratio" = "RR", IRR = "IRR")
+  links <- c("Odds Ratio" = "logit", "Risk Ratio" = "log", IRR = "log")
+  label <- "beta"
+  if (
+    length(coefficient_name) == 1L &&
+      coefficient_name %in% names(lbls) &&
+      identical(link_function, links[[coefficient_name]])
+  ) {
+    label <- lbls[[coefficient_name]]
+  }
+  if (is.null(component)) {
+    return(label)
+  }
+  ifelse(is.na(component) | component != "conditional", "beta", label)
+}
 
 #' @keywords internal
 .find_regression_estimate <- function(table, ...) {
