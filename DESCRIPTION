@@ -78,6 +78,7 @@ Suggests:
     nlme,
     dplyr,
     Formula,
+    fixest,
     rmarkdown,
     rstanarm,
     survey,
