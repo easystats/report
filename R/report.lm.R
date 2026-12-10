@@ -489,7 +489,7 @@ report_parameters.lm <- function(
       rules = effectsize::rules(0.05, c("significant", "non-significant"))
     ),
     " and ",
-    effectsize::interpret_direction(.coefficient_direction(params))
+    effectsize::interpret_direction(.coefficient_direction(params, x))
   )
 
   # Effect size
@@ -518,11 +518,23 @@ report_parameters.lm <- function(
 
 
 # Direction of an estimate. Exponentiated coefficients (odds ratios, risk
-# ratios, ...) are ratios, so the null value is 1 instead of 0.
-.coefficient_direction <- function(params) {
+# ratios, ...) are ratios, so the null value is 1 instead of 0. As in
+# `parameters::model_parameters()`, `exponentiate = "nongaussian"` leaves
+# linear models unchanged, and dispersion and residual components are never
+# exponentiated.
+.coefficient_direction <- function(params, x) {
   coefs <- params$Coefficient
-  if (isTRUE(attributes(params)$exponentiate)) {
-    coefs <- coefs - 1
+  exponentiate <- attributes(params)$exponentiate
+  if (
+    isTRUE(exponentiate) ||
+      (identical(exponentiate, "nongaussian") &&
+        !insight::model_info(x)$is_linear)
+  ) {
+    rows <- rep(TRUE, length(coefs))
+    if (!is.null(params$Component)) {
+      rows <- !tolower(params$Component) %in% c("dispersion", "residual")
+    }
+    coefs[rows] <- coefs[rows] - 1
   }
   coefs
 }

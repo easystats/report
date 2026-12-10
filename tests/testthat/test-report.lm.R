@@ -100,11 +100,27 @@ test_that("report.lm - lm intercept-only", {
 })
 
 test_that("report.lm - exponentiated estimates use 1 as null value", {
+  directions <- function(model, ...) {
+    out <- as.character(report_parameters(model, ...))
+    out <- strsplit(out, "\n", fixed = TRUE)[[1]]
+    regmatches(out, regexpr("(positive|negative)", out))
+  }
   m <- glm(am ~ wt + hp, data = mtcars, family = binomial)
-  out <- as.character(report_parameters(m, exponentiate = TRUE))
-  expect_match(out[grepl("effect of wt", out, fixed = TRUE)], "significant and negative", fixed = TRUE)
-  expect_match(out[grepl("effect of hp", out, fixed = TRUE)], "significant and positive", fixed = TRUE)
-  # same direction as on the log-odds scale
-  out_log <- as.character(report_parameters(m))
-  expect_match(out_log[grepl("effect of wt", out_log, fixed = TRUE)], "significant and negative", fixed = TRUE)
+  # (Intercept), wt and hp, as on the log-odds scale
+  expect_identical(directions(m), c("positive", "negative", "positive"))
+  expect_identical(directions(m, exponentiate = TRUE), directions(m))
+  expect_identical(directions(m, exponentiate = "nongaussian"), directions(m))
+
+  # dispersion parameters are not exponentiated
+  skip_if_not_installed("glmmTMB")
+  set.seed(1)
+  d <- data.frame(x = rnorm(200))
+  d$y <- rnbinom(200, mu = exp(1 - 0.3 * d$x), size = exp(0.5 + 0.5 * d$x))
+  m <- glmmTMB::glmmTMB(
+    y ~ x,
+    dispformula = ~x,
+    data = d,
+    family = glmmTMB::nbinom2()
+  )
+  expect_identical(directions(m, exponentiate = TRUE), directions(m))
 })
