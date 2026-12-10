@@ -2,7 +2,7 @@
 
 Bug fixes
 
-* `report()` with `exponentiate = TRUE` or `exponentiate = "nongaussian"` judges the direction of exponentiated estimates, such as odds ratios, against 1 instead of 0, so an estimate below 1 is described as negative.
+* `report()` with `exponentiate = TRUE` or `exponentiate = "nongaussian"` judges the direction of exponentiated estimates, such as odds ratios, against 1 instead of 0, so an estimate below 1 is described as negative. `report_effectsize()` interprets exponentiated standardized estimates on the log scale, so its effect size labels no longer change with `exponentiate`.
 
 * Linear model reports handle models without an intercept and omit reference-level wording when contrasts have no unique reference level (#156).
 

@@ -111,6 +111,20 @@ test_that("report.lm - exponentiated estimates use 1 as null value", {
   expect_identical(directions(m, exponentiate = TRUE), directions(m))
   expect_identical(directions(m, exponentiate = "nongaussian"), directions(m))
 
+  # effect sizes are interpreted on the log scale
+  interpretation <- function(model, ...) {
+    attributes(report_effectsize(model, ...))$interpretation
+  }
+  expect_identical(
+    interpretation(m, exponentiate = TRUE),
+    interpretation(m)
+  )
+  m_count <- glm(carb ~ wt, data = mtcars, family = poisson)
+  expect_identical(
+    interpretation(m_count, exponentiate = "nongaussian"),
+    interpretation(m_count)
+  )
+
   # dispersion parameters are not exponentiated
   skip_if_not_installed("glmmTMB")
   set.seed(1)
@@ -123,4 +137,5 @@ test_that("report.lm - exponentiated estimates use 1 as null value", {
     family = glmmTMB::nbinom2()
   )
   expect_identical(directions(m, exponentiate = TRUE), directions(m))
+  expect_identical(interpretation(m, exponentiate = TRUE), interpretation(m))
 })
