@@ -656,3 +656,16 @@ report_text.htest <- function(x, table = NULL, ...) {
 
   as.report_text(text_full, summary = txt)
 }
+
+# Effect size result for tests where the effect size cannot be computed, e.g.
+# because the data are not available.
+.empty_effectsize <- function() {
+  list(
+    table = NULL,
+    statistics = "",
+    interpretation = NULL,
+    rules = "",
+    ci = NULL,
+    main = ""
+  )
+}

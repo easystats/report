@@ -18,7 +18,7 @@ test_that("report.htest works for mcnemar.test() (#257)", {
   # Cohen's g = |b / (b + c) - 0.5| with b = 86 and c = 150. The table must
   # be found by the data name.
   assign("tab", tab, envir = globalenv())
-  on.exit(rm(tab, envir = globalenv()), add = TRUE)
+  withr::defer(rm("tab", envir = globalenv()))
   txt <- as.character(report(test))
   g <- abs(86 / (86 + 150) - 0.5)
   expect_match(txt, sprintf("Cohen's g = %s", insight::format_value(g)), fixed = TRUE)
@@ -76,4 +76,14 @@ test_that("report.htest for prop.test() on a table omits the effect size", {
   txt <- as.character(suppressWarnings(report(test)))
   expect_match(txt, "chi2(1) = 3.38", fixed = TRUE)
   expect_false(grepl("Cohen's h", txt, fixed = TRUE))
+})
+
+test_that(".parse_counts() parses numbers without evaluating the string", {
+  expect_identical(report:::.parse_counts("c(15, 25)"), c(15, 25))
+  expect_identical(report:::.parse_counts("15, 25"), c(15, 25))
+  expect_identical(report:::.parse_counts("30"), 30)
+  expect_null(report:::.parse_counts("x"))
+  expect_null(report:::.parse_counts("c(15, )"))
+  expect_null(report:::.parse_counts("1.2.3"))
+  expect_null(report:::.prop_counts(list(data.name = "c(15, 25) out of 50")))
 })

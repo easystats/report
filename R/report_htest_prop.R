@@ -8,16 +8,31 @@
   if (length(parts) != 2L) {
     return(NULL)
   }
-  values <- lapply(parts, function(part) {
-    if (!grepl("^(c\\()?[0-9., ]+\\)?$", part)) {
-      return(NULL)
-    }
-    tryCatch(eval(parse(text = part)), error = function(e) NULL)
-  })
-  if (any(vapply(values, is.null, logical(1L)))) {
+  values <- lapply(parts, .parse_counts)
+  if (
+    any(vapply(values, is.null, logical(1L))) ||
+      length(values[[1L]]) != length(values[[2L]])
+  ) {
     return(NULL)
   }
   list(successes = values[[1L]], trials = values[[2L]])
+}
+
+# Numbers of a string like "c(15, 25)", "15, 25" or "30". Returns `NULL` if
+# the string contains anything else.
+.parse_counts <- function(part) {
+  part <- trimws(part)
+  if (!grepl("^(c\\()?[0-9., ]+\\)?$", part)) {
+    return(NULL)
+  }
+  part <- sub("^c\\(", "", sub("\\)$", "", part))
+  values <- suppressWarnings(
+    as.numeric(trimws(strsplit(part, ",", fixed = TRUE)[[1L]]))
+  )
+  if (length(values) == 0L || anyNA(values)) {
+    return(NULL)
+  }
+  values
 }
 
 .prop_groups <- function(x) {
@@ -46,10 +61,10 @@
     rbind(counts$successes, counts$trials - counts$successes),
     ci = ci
   )
-  interpretation <- effectsize::interpret_cohens_d(
-    es_table$Cohens_h,
+  interpretation <- effectsize::interpret(
+    es_table,
     rules = "cohen1988"
-  )
+  )$Interpretation
   rules <- .text_effectsize(attr(attr(interpretation, "rules"), "rule_name"))
   main <- paste0("Cohen's h = ", insight::format_value(es_table$Cohens_h))
   statistics <- paste0(
@@ -83,6 +98,9 @@
 # `parameters::model_parameters()` has the opposite sign of the difference.
 .report_statistics_prop <- function(x, table, effsize) {
   ci_level <- attr(x$conf.int, "conf.level")
+  if (is.null(ci_level)) {
+    ci_level <- 0.95
+  }
   if (.prop_groups(x) == 2L) {
     estimate <- paste0(
       "proportions = ",
@@ -129,18 +147,5 @@
     summary = text_short,
     table = table,
     effsize = effsize
-  )
-}
-
-# Effect size result for tests where the effect size cannot be computed, e.g.
-# because the data are not available.
-.empty_effectsize <- function() {
-  list(
-    table = NULL,
-    statistics = "",
-    interpretation = NULL,
-    rules = "",
-    ci = NULL,
-    main = ""
   )
 }

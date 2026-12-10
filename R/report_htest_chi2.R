@@ -2,7 +2,7 @@
 
 .report_table_chi2 <- function(table_full, effsize) {
   effsize_table <- attributes(effsize)$table
-  if (!is.null(effsize_table) && nrow(effsize_table) > 0L) {
+  if (is.data.frame(effsize_table) && nrow(effsize_table) > 0L) {
     table_full <- cbind(table_full, effsize_table)
   }
   list(table = NULL, table_full = table_full)
