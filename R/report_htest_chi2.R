@@ -1,7 +1,10 @@
 # report_table -----------------
 
 .report_table_chi2 <- function(table_full, effsize) {
-  table_full <- cbind(table_full, attributes(effsize)$table)
+  effsize_table <- attributes(effsize)$table
+  if (!is.null(effsize_table) && nrow(effsize_table) > 0L) {
+    table_full <- cbind(table_full, effsize_table)
+  }
   list(table = NULL, table_full = table_full)
 }
 
@@ -9,7 +12,7 @@
 # report_effectsize ---------------------
 
 .report_effectsize_chi2 <- function(x, dot_args, rules = "funder2019") {
-  if (!chi2_type(x) %in% c("pearson", "probabilities")) {
+  if (!chi2_type(x) %in% c("pearson", "probabilities", "mcnemar")) {
     insight::format_error(
       "This test is not yet supported. Please open an issue at {.url https://github.com/easystats/report/issues}."
     )
@@ -29,6 +32,10 @@
     estimate,
     Cramers_v_adjusted = paste0(
       "Adjusted Cramer's v = ",
+      insight::format_value(es_table[[estimate]])
+    ),
+    Cohens_g = paste0(
+      "Cohen's g = ",
       insight::format_value(es_table[[estimate]])
     ),
     Fei = paste0("Fei = ", insight::format_value(es_table[[estimate]])),
@@ -98,6 +105,15 @@
 # report_model ----------------------------
 
 .report_model_chi2 <- function(x, table) {
+  if (chi2_type(x) == "mcnemar") {
+    # paired binary data, e.g. a 2x2 table of before and after
+    return(paste0(
+      trimws(x$method),
+      " of the marginal homogeneity of the paired data in ",
+      x$data.name
+    ))
+  }
+
   if (chi2_type(x) == "pearson") {
     type <- " of independence between"
     vars_full <- paste(
@@ -129,15 +145,6 @@
     type,
     paste0(" ", vars_full)
   )
-}
-
-chi2_type <- function(x) {
-  if (grepl("probabilities", x$method, fixed = TRUE)) {
-    out <- "probabilities"
-  } else if (grepl("Pearson", x$method, fixed = TRUE)) {
-    out <- "pearson"
-  }
-  out
 }
 
 # report_parameters ----------------------------

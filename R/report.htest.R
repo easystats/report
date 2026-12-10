@@ -116,16 +116,28 @@ report_effectsize.htest <- function(x, table = NULL, ...) {
   if (model_info$is_chi2test) {
     if (chi2_type(x) == "fisher") {
       out <- .report_effectsize_fisher(x, dot_args)
+    } else if (chi2_type(x) == "mcnemar") {
+      # Cohen's g has rules of Cohen (1988) only. It needs the table, which is
+      # not stored in the test object. Report without it if it is not found.
+      out <- tryCatch(
+        .report_effectsize_chi2(x, dot_args, rules = "cohen1988"),
+        error = function(e) .empty_effectsize()
+      )
     } else {
       out <- .report_effectsize_chi2(x, dot_args)
     }
   }
 
+  ## For tests of proportions ---------------
+
+  if (model_info$is_proptest) {
+    out <- .report_effectsize_prop(x, dot_args)
+  }
+
   # TODO: Chi-squared test -------------
 
   if (
-    model_info$is_proptest ||
-      (model_info$is_xtab && !model_info$is_chi2test) ||
+    (model_info$is_xtab && !model_info$is_chi2test) ||
       model_info$is_onewaytest
   ) {
     stop(
@@ -226,6 +238,12 @@ report_table.htest <- function(x, ...) {
       attr(effsize, "table"),
       "table_footer"
     )
+  } else if (model_info$is_proptest) {
+    # test of proportions
+    if (.prop_groups(x) == 2L) {
+      table_full$Difference <- unname(x$estimate[1L] - x$estimate[2L])
+    }
+    out <- .report_table_chi2(table_full, effsize)
   } else if (model_info$is_correlation) {
     # correlation test
     out <- .report_table_correlation(table_full)
@@ -309,6 +327,9 @@ report_statistics.htest <- function(x, table = NULL, ...) {
   }
 
   effsize <- attributes(table)$effsize
+  if (isTRUE(model_info$is_proptest)) {
+    return(.report_statistics_prop(x, table, effsize))
+  }
   txt <- NULL
 
   # Estimate
@@ -374,8 +395,13 @@ report_statistics.htest <- function(x, table = NULL, ...) {
       (model_info$is_ranktest && !model_info$is_correlation) ||
       model_info$is_chi2test
   ) {
-    text_full <- paste0(txt, "; ", attributes(effsize)$statistics)
-    txt <- paste0(txt, ", ", attributes(effsize)$main)
+    if (!is.null(attributes(effsize)$statistics) &&
+      nzchar(attributes(effsize)$statistics)) {
+      text_full <- paste0(txt, "; ", attributes(effsize)$statistics)
+      txt <- paste0(txt, ", ", attributes(effsize)$main)
+    } else {
+      text_full <- txt
+    }
   } else {
     text_full <- txt
   }
@@ -390,8 +416,8 @@ report_statistics.htest <- function(x, table = NULL, ...) {
 }
 
 
-.format_htest_ci <- function(low, high, ci, alternative) {
-  ci_text <- insight::format_ci(low, high, ci)
+.format_htest_ci <- function(low, high, ci, alternative, digits = 2) {
+  ci_text <- insight::format_ci(low, high, ci, digits = digits)
   if (
     any(grepl(
       "^(less|greater)$|\\b(less|greater) than\\b",
@@ -461,6 +487,8 @@ report_parameters.htest <- function(x, table = NULL, ...) {
     } else {
       out <- .report_parameters_chi2(table, stats, effsize, ...)
     }
+  } else if (model_info$is_proptest) {
+    out <- .report_parameters_chi2(table, stats, effsize, ...)
   } else {
     # TODO: default, same as t-test?
     out <- .report_parameters_htest_default(table, stats, effsize, ...)
@@ -527,6 +555,10 @@ report_model.htest <- function(x, table = NULL, ...) {
     } else {
       txt <- .report_model_chi2(x, table)
     }
+  }
+
+  if (model_info$is_proptest) {
+    txt <- .report_model_prop(x)
   }
 
   as.report_model(txt, summary = txt)
