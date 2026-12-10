@@ -1,0 +1,60 @@
+test_that("report.anova works for model comparisons of lm (#53)", {
+  m0 <- lm(mpg ~ wt, mtcars)
+  m1 <- lm(mpg ~ wt + hp, mtcars)
+  m2 <- lm(mpg ~ wt * hp, mtcars)
+  a <- anova(m0, m1, m2)
+  txt <- as.character(report(a))
+
+  expect_match(txt, "model comparison", fixed = TRUE)
+  # F tests use the residual df of the largest model (28)
+  expect_match(txt, "Model 2 and the previous model is statistically significant (F(1, 28) = 17.97, p < .001)", fixed = TRUE)
+  expect_match(txt, "F(1, 28) = 14.09", fixed = TRUE)
+  tab <- as.data.frame(report_table(a))
+  expect_equal(tab$Value, a$F[2:3])
+  expect_equal(tab$p, a[["Pr(>F)"]][2:3])
+  expect_equal(tab$df_error, c(28, 28))
+})
+
+test_that("report.anova works for glm model comparisons and deviance (#53)", {
+  g0 <- glm(vs ~ 1, binomial, mtcars)
+  g1 <- glm(vs ~ disp, binomial, mtcars)
+  expected <- insight::format_value(g0$deviance - g1$deviance)
+
+  a <- anova(g0, g1, test = "Chisq")
+  txt <- as.character(report(a))
+  expect_match(txt, sprintf("chi2(1) = %s, p < .001", expected), fixed = TRUE)
+
+  a_seq <- anova(g1, test = "Chisq")
+  txt <- as.character(report(a_seq))
+  expect_match(txt, "analysis of deviance", fixed = TRUE)
+  expect_match(txt, "effect of disp", fixed = TRUE)
+  expect_match(txt, sprintf("chi2(1) = %s", expected), fixed = TRUE)
+
+  # F test of a model with unknown dispersion
+  suppressWarnings(a_f <- anova(g1, test = "F"))
+  txt <- as.character(report(a_f))
+  expect_match(txt, "F(1, 30) = 21.16", fixed = TRUE)
+})
+
+test_that("report.anova works for anova() of lmer models (#53)", {
+  skip_if_not_installed("lme4")
+  m <- lme4::lmer(Sepal.Length ~ Petal.Length + (1 | Species), iris)
+  a <- anova(m)
+  txt <- as.character(report(a))
+  expect_match(txt, sprintf("F = %s", insight::format_value(a[["F value"]])), fixed = TRUE)
+  expect_match(txt, "not available", fixed = TRUE)
+
+  skip_if_not_installed("lmerTest")
+  m <- lmerTest::lmer(Sepal.Length ~ Petal.Length + (1 | Species), iris)
+  a <- anova(m)
+  txt <- as.character(report(a))
+  expect_match(
+    txt,
+    sprintf(
+      "F(1, %s) = %s, p < .001",
+      insight::format_value(a$DenDF),
+      insight::format_value(a[["F value"]])
+    ),
+    fixed = TRUE
+  )
+})
