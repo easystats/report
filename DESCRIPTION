@@ -87,7 +87,8 @@ Suggests:
     marginaleffects (>= 0.25.0),
     RcppEigen,
     BH,
-    testthat (>= 3.2.1)
+    testthat (>= 3.2.1),
+    withr
 VignetteBuilder:
     knitr
 Encoding: UTF-8
@@ -141,6 +142,7 @@ Collate:
     'report_htest_chi2.R'
     'report_htest_cor.R'
     'report_htest_fisher.R'
+    'report_htest_prop.R'
     'report_htest_friedman.R'
     'report_htest_kruskal.R'
     'report_htest_ttest.R'

@@ -1,6 +1,12 @@
 # report (devel)
 
+New features
+
+* `report()` supports `prop.test()` with one or two groups (#257). The text gives the proportions, the difference with its CI, the chi-squared statistic and Cohen's h with its CI. Cohen's h needs the counts, which are read from the data name of the test, so it is omitted for tests on tables.
+
 Bug fixes
+
+* `report()` for `mcnemar.test()` no longer fails with "object 'out' not found". The text reports Cohen's g when the table can be found by the data name of the test, and omits it otherwise (#257).
 
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
 
