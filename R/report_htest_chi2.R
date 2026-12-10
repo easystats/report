@@ -98,37 +98,35 @@
 # report_model ----------------------------
 
 .report_model_chi2 <- function(x, table) {
+  # deparse() splits the data name of long calls into several strings
+  data_name <- paste(trimws(x$data.name), collapse = " ")
   if (chi2_type(x) == "pearson") {
     type <- " of independence between"
     dim_names <- names(attributes(x$observed)$dimnames)
     vars_full <- paste(dim_names, collapse = " and ")
-    # tables without named dimensions have no variable names
-    if (!any(nzchar(dim_names))) {
+    # tables without names for both dimensions have no variable names
+    if (length(dim_names) == 0L || !all(nzchar(dim_names))) {
       type <- " of independence in"
-      vars_full <- x$data.name
+      vars_full <- data_name
     }
   } else if (chi2_type(x) == "probabilities") {
     type <- " / goodness of fit of "
+    expected <- paste0("n=", x$expected)
+    if (!is.null(names(x$expected)) && all(nzchar(names(x$expected)))) {
+      expected <- paste0(names(x$expected), ": ", expected)
+    }
     distr <- ifelse(
       grepl("non", attr(table, "table_footer"), fixed = TRUE),
       "a uniform distribution",
-      paste0(
-        "a distribution of [",
-        paste0(
-          names(x$expected),
-          ": n=",
-          x$expected,
-          collapse = ", "
-        ),
-        "]"
-      )
+      paste0("a distribution of [", toString(expected), "]")
     )
 
-    vars_full <- paste(x$data.name, "to", distr)
+    vars_full <- paste(data_name, "to", distr)
   }
 
   paste0(
-    trimws(x$method),
+    # simulated p-values add a line break to the method
+    gsub("[[:space:]]+", " ", trimws(x$method)),
     type,
     paste0(" ", vars_full)
   )

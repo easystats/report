@@ -2,7 +2,7 @@
 
 Bug fixes
 
-* `report()` for chi-squared tests on tables without named dimensions no longer prints an empty variable list, and uses the data name instead.
+* `report()` for `chisq.test()` results names the data instead of an empty variable list when a table dimension has no name, lists expected counts without empty labels for goodness-of-fit tests on unnamed vectors, and removes the line break that simulated p-values add to the test name.
 
 * Linear model reports handle models without an intercept and omit reference-level wording when contrasts have no unique reference level (#156).
 
