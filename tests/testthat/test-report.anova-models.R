@@ -96,3 +96,36 @@ test_that("report.anova works for car::leveneTest() (#53, #257)", {
   expect_equal(tab$Value, lt[["F value"]][1])
   expect_equal(tab$df_error, 29)
 })
+
+test_that("report.anova derives chi2 from the p-value for estimated dispersion (#53)", {
+  # gaussian glm: anova() scales the deviance by the estimated dispersion, so
+  # the p-value does not match the deviance and the statistic is taken from p
+  g <- glm(mpg ~ wt, gaussian, mtcars)
+  a <- anova(g, test = "Chisq")
+  tab <- as.data.frame(report_table(a))
+  expect_equal(
+    tab$Value,
+    stats::qchisq(a[["Pr(>Chi)"]][2], 1, lower.tail = FALSE),
+    tolerance = 1e-10
+  )
+  expect_false(isTRUE(all.equal(tab$Value, a$Deviance[2])))
+  expect_equal(tab$p, a[["Pr(>Chi)"]][2])
+  expect_match(
+    as.character(report(a)),
+    sprintf("chi2(1) = %s", insight::format_value(tab$Value)),
+    fixed = TRUE
+  )
+})
+
+test_that("report_text.anova reuses the table of report() (#53)", {
+  a <- anova(lm(mpg ~ wt, mtcars), lm(mpg ~ wt + hp, mtcars))
+  tab <- report_table(a)
+  expect_identical(
+    as.character(report_text(a, table = tab)),
+    as.character(report_text(a))
+  )
+  # the table is used for the text
+  tab2 <- tab
+  tab2$Value <- 123.45
+  expect_match(as.character(report_text(a, table = tab2)), "123.45", fixed = TRUE)
+})

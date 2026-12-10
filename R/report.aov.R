@@ -417,7 +417,7 @@ report_text.anova <- function(x, table = NULL, ...) {
   if (kind == "aov") {
     return(report_text.aov(x, table = table, ...))
   }
-  .anova_model_text(x, kind)
+  .anova_model_text(x, kind, table = table)
 }
 
 #' @export
@@ -452,9 +452,11 @@ report_text.aovlist <- report_text.aov
 .anova_model_table <- function(x) {
   kind <- .anova_kind(x)
   nms <- names(x)
-  resid_df_col <- intersect(c("Res.Df", "Resid. Df"), nms)
+  resid_df_col <- if ("Res.Df" %in% nms) "Res.Df" else "Resid. Df"
+  # p-value column matching the test: F tests first, then chi-squared tests
   p_col <- grep("^Pr[(]>", nms, value = TRUE)
-  p <- if (length(p_col)) x[[p_col[1L]]] else rep(NA_real_, nrow(x))
+  p_col <- c(intersect(c("Pr(>F)", "Pr(>Chi)"), p_col), p_col)[1L]
+  p <- if (is.na(p_col)) rep(NA_real_, nrow(x)) else x[[p_col]]
 
   if (kind == "levene") {
     # first row is the test, second row the residual df
@@ -495,12 +497,15 @@ report_text.aovlist <- report_text.aov
   if ("F" %in% nms) {
     stat <- "F"
     value <- x$F
+    if ("Pr(>F)" %in% nms) p <- x[["Pr(>F)"]]
   } else if ("Rao" %in% nms) {
     stat <- "Rao"
     value <- x$Rao
+    if ("Pr(>Chi)" %in% nms) p <- x[["Pr(>Chi)"]]
     df_error <- NA_real_
-  } else if (length(p_col) && p_col[1L] == "Pr(>Chi)") {
+  } else if ("Pr(>Chi)" %in% nms) {
     stat <- "Chi2"
+    p <- x[["Pr(>Chi)"]]
     # Deviance if it reproduces the p-value (known dispersion), otherwise
     # the statistic implied by the p-value (e.g. glm with estimated dispersion)
     value <- stats::qchisq(p, dof, lower.tail = FALSE)
@@ -534,8 +539,14 @@ report_text.aovlist <- report_text.aov
   )
 }
 
-.anova_model_text <- function(x, kind) {
-  tab <- .anova_model_table(x)
+.anova_model_text <- function(x, kind, table = NULL) {
+  # reuse the table of `report()`, if available
+  needed <- c("Parameter", "df", "df_error", "Statistic", "Value", "p")
+  if (inherits(table, "report_table") && all(needed %in% names(table))) {
+    tab <- as.data.frame(table)
+  } else {
+    tab <- .anova_model_table(x)
+  }
   stat_text <- vapply(
     seq_len(nrow(tab)),
     function(i) {
