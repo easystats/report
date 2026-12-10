@@ -83,7 +83,7 @@ print.report_performance <- print.report_text
 # Utils -------------------------------------------------------------------
 
 #' @keywords internal
-.text_r2 <- function(x, info, performance, ...) {
+.text_r2 <- function(x, info, performance, digits = 2, ...) {
   r2_text <- ""
   text_full <- ""
 
@@ -95,7 +95,7 @@ print.report_performance <- print.report_text
       "The model's explanatory power is ",
       effectsize::interpret_r2(performance$R2, ...),
       " (R2 = ",
-      insight::format_value(performance$R2)
+      insight::format_value(performance$R2, digits = digits)
     )
 
     # Frequentist
@@ -106,13 +106,13 @@ print.report_performance <- print.report_text
         " and ",
         effectsize::interpret_r2(performance$R2, ...),
         " proportion of variance (R2 = ",
-        insight::format_value(performance$R2),
+        insight::format_value(performance$R2, digits = digits),
         ", F(",
         insight::format_value(r2$df, protect_integers = TRUE),
         ", ",
         insight::format_value(r2$df_residual, protect_integers = TRUE),
         ") = ",
-        insight::format_value(r2[["F"]]),
+        insight::format_value(r2[["F"]], digits = digits),
         ", ",
         insight::format_p(r2$p)
       )
@@ -136,13 +136,13 @@ print.report_performance <- print.report_text
       r2_text <- paste0(
         r2_text,
         ", adj. R2 = ",
-        insight::format_value(performance$R2_adjusted),
+        insight::format_value(performance$R2_adjusted, digits = digits),
         ")"
       )
       text_full <- paste0(
         text_full,
         ", adj. R2 = ",
-        insight::format_value(performance$R2_adjusted),
+        insight::format_value(performance$R2_adjusted, digits = digits),
         ")"
       )
     } else {
@@ -161,7 +161,7 @@ print.report_performance <- print.report_text
       "The model's explanatory power is ",
       effectsize::interpret_r2(performance$R2_Tjur, ...),
       " (Tjur's R2 = ",
-      insight::format_value(performance$R2_Tjur),
+      insight::format_value(performance$R2_Tjur, digits = digits),
       ")"
     )
   }
@@ -172,7 +172,7 @@ print.report_performance <- print.report_text
       "The model's explanatory power is ",
       effectsize::interpret_r2(performance$R2_Nagelkerke, ...),
       " (Nagelkerke's R2 = ",
-      insight::format_value(performance$R2_Nagelkerke),
+      insight::format_value(performance$R2_Nagelkerke, digits = digits),
       ")"
     )
   }
@@ -183,7 +183,7 @@ print.report_performance <- print.report_text
       "The model's explanatory power is ",
       effectsize::interpret_r2(performance$R2_CoxSnell, ...),
       " (R2_CoxSnell's R2 = ",
-      insight::format_value(performance$R2_CoxSnell),
+      insight::format_value(performance$R2_CoxSnell, digits = digits),
       ")"
     )
   }
@@ -194,7 +194,7 @@ print.report_performance <- print.report_text
       "The model's explanatory power is ",
       effectsize::interpret_r2(performance$R2_McFadden, ...),
       " (McFadden's R2 = ",
-      insight::format_value(performance$R2_McFadden),
+      insight::format_value(performance$R2_McFadden, digits = digits),
       ")"
     )
   }
@@ -209,7 +209,7 @@ print.report_performance <- print.report_text
       "The model's total explanatory power is ",
       effectsize::interpret_r2(performance$R2_conditional, ...),
       " (conditional R2 = ",
-      insight::format_value(performance$R2_conditional),
+      insight::format_value(performance$R2_conditional, digits = digits),
       ")"
     )
   }
@@ -227,7 +227,7 @@ print.report_performance <- print.report_text
     text_r2marginal <- paste0(
       " related to the fixed effects alone (marginal R2) is ",
       of,
-      insight::format_value(performance$R2_marginal)
+      insight::format_value(performance$R2_marginal, digits = digits)
     )
     r2_text <- paste0(r2_text, text_r2marginal)
 
