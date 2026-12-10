@@ -110,7 +110,7 @@ test_that("format_model describes survival models (#150)", {
   )
   expect_identical(format_model(model), "Cox proportional hazards model")
   report_text <- as.character(suppressWarnings(report_model(model)))
-  expect_false(grepl("logistic", report_text, fixed = TRUE))
+  expect_match(report_text, "^Cox proportional hazards model to predict")
 
   # clogit() evaluates coxph() and strata() in the calling environment
   model <- local({
