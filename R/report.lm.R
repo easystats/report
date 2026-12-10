@@ -75,6 +75,11 @@ report.lm <- function(
 #' @export
 
 report_effectsize.lm <- function(x, effectsize_method = "refit", ...) {
+  # Survey models cannot be refitted on standardized data, because the
+  # refit drops the design. Fall back to the "basic" method.
+  if (inherits(x, "svyglm") && identical(effectsize_method, "refit")) {
+    effectsize_method <- "basic"
+  }
   effect_table <- suppressWarnings(effectsize::effectsize(
     x,
     method = effectsize_method,

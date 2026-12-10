@@ -75,3 +75,25 @@ test_that("performance reports reuse a supplied model table", {
     expected
   )
 })
+
+test_that("report() works for svyglm with the default effectsize method", {
+  skip_if_not_installed("survey")
+  api <- new.env()
+  data("api", package = "survey", envir = api)
+  design <- survey::svydesign(
+    id = ~dnum,
+    weights = ~pw,
+    data = api$apiclus1,
+    fpc = ~fpc
+  )
+  model <- survey::svyglm(api00 ~ ell + meals, design = design)
+
+  out <- report(model)
+  expect_s3_class(out, "report")
+  expect_true("Std_Coefficient" %in% names(as.data.frame(out)))
+  expect_match(
+    as.character(report_effectsize(model)),
+    "Std. beta",
+    fixed = TRUE
+  )
+})
