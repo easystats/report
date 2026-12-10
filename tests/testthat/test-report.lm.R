@@ -173,3 +173,28 @@ test_that("report.lm - exponentiated estimates use 1 as null value", {
   expect_identical(directions(m, exponentiate = TRUE), directions(m))
   expect_identical(interpretation(m, exponentiate = TRUE), interpretation(m))
 })
+
+test_that("digits sets the decimals of statistics in the text", {
+  model <- lm(Sepal.Length ~ Petal.Length, data = iris)
+  txt2 <- as.character(report(model))
+  txt3 <- as.character(report(model, digits = 3))
+
+  expect_match(txt2, "R2 = 0.76", fixed = TRUE)
+  expect_match(txt3, "R2 = 0.760", fixed = TRUE)
+  expect_match(txt3, "adj. R2 = 0.758", fixed = TRUE)
+  expect_match(txt3, "beta = 0.409, 95% CI [0.372, 0.446]", fixed = TRUE)
+  expect_match(txt3, "Std. beta = 0.872", fixed = TRUE)
+  expect_match(txt3, "t(148) = 21.646", fixed = TRUE)
+  expect_match(txt3, "F(1, 148) = 468.550", fixed = TRUE)
+  # p-values keep the APA format
+  expect_match(txt3, "p < .001", fixed = TRUE)
+  expect_identical(
+    as.character(report(model, digits = 2)),
+    txt2
+  )
+  expect_match(
+    as.character(report_statistics(model, digits = 3))[2],
+    "Std. beta = 0.872",
+    fixed = TRUE
+  )
+})
