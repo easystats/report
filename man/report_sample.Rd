@@ -89,11 +89,15 @@ chosen by variable type and \code{centrality}:
 test (\code{\link[stats:kruskal.test]{kruskal.test()}}) for more than two groups.
 \item categorical variables: chi-squared test of independence
 (\code{\link[stats:chisq.test]{chisq.test()}}, with Yates' continuity correction
-for 2x2 tables), or Fisher's exact test
-(\code{\link[stats:fisher.test]{fisher.test()}}) if any expected count is below 5.
+for 2x2 tables). For 2x2 tables with any expected count below 5,
+Fisher's exact test (\code{\link[stats:fisher.test]{fisher.test()}}) is used.
+Larger tables always use the chi-squared test.
 }
 
-Tests use the complete cases of each variable and the groups. For a
+Tests use the complete cases of each variable and the groups. Date and
+date-time variables are tested as numeric, other non-numeric variables
+as factors. If a test fails, the p-value is empty and a warning names
+the variable. For a
 categorical variable with more than two levels, the p-value is shown in
 the row of the first level. P-values are formatted with
 \code{\link[insight:format_p]{insight::format_p()}}. Tests are not available with \code{weights}. The

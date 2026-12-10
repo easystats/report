@@ -54,10 +54,14 @@
 #'     test ([`kruskal.test()`][stats::kruskal.test]) for more than two groups.
 #'   - categorical variables: chi-squared test of independence
 #'     ([`chisq.test()`][stats::chisq.test], with Yates' continuity correction
-#'     for 2x2 tables), or Fisher's exact test
-#'     ([`fisher.test()`][stats::fisher.test]) if any expected count is below 5.
+#'     for 2x2 tables). For 2x2 tables with any expected count below 5,
+#'     Fisher's exact test ([`fisher.test()`][stats::fisher.test]) is used.
+#'     Larger tables always use the chi-squared test.
 #'
-#'   Tests use the complete cases of each variable and the groups. For a
+#'   Tests use the complete cases of each variable and the groups. Date and
+#'   date-time variables are tested as numeric, other non-numeric variables
+#'   as factors. If a test fails, the p-value is empty and a warning names
+#'   the variable. For a
 #'   categorical variable with more than two levels, the p-value is shown in
 #'   the row of the first level. P-values are formatted with
 #'   [insight::format_p()]. Tests are not available with `weights`. The
@@ -368,8 +372,9 @@ report_sample <- function(
   unlist(
     lapply(variables, function(v) {
       x <- data[[v]]
-      p <- .report_sample_test(x, g, centrality)
-      n_rows <- if (is.numeric(x) || nlevels(x) == 2L) 1L else nlevels(x)
+      x <- .report_sample_test_input(x)
+      p <- .report_sample_test(x, g, centrality, name = v)
+      n_rows <- if (is.numeric(x) || nlevels(x) <= 2L) 1L else nlevels(x)
       p_text <- if (is.na(p)) "" else insight::format_p(p, name = NULL)
       c(p_text, rep("", n_rows - 1L))
     }),
@@ -377,7 +382,19 @@ report_sample <- function(
   )
 }
 
-.report_sample_test <- function(x, g, centrality) {
+# Dates and date-times are tested as numeric. Other non-numeric variables
+# (logical, character) are tested as factors.
+.report_sample_test_input <- function(x) {
+  if (inherits(x, c("Date", "POSIXct", "difftime"))) {
+    as.numeric(x)
+  } else if (is.numeric(x) || is.factor(x)) {
+    x
+  } else {
+    factor(x)
+  }
+}
+
+.report_sample_test <- function(x, g, centrality, name = "") {
   keep <- stats::complete.cases(x, g)
   x <- x[keep]
   g <- droplevels(g[keep])
@@ -396,16 +413,25 @@ report_sample <- function(
           res <- stats::kruskal.test(x ~ g)
         }
       } else {
-        tab <- table(droplevels(x), g)
-        if (any(stats::chisq.test(tab)$expected < 5)) {
+        x <- droplevels(x)
+        if (nlevels(x) < 2L) {
+          return(NA_real_)
+        }
+        tab <- table(x, g)
+        res <- stats::chisq.test(tab)
+        # Fisher's exact test is only feasible for 2x2 tables
+        if (all(dim(tab) == 2L) && any(res$expected < 5)) {
           res <- stats::fisher.test(tab)
-        } else {
-          res <- stats::chisq.test(tab)
         }
       }
       res$p.value
     }),
-    error = function(e) NA_real_
+    error = function(e) {
+      insight::format_warning(
+        sprintf("Could not compute the test for `%s`: %s", name, conditionMessage(e))
+      )
+      NA_real_
+    }
   )
 }
 
