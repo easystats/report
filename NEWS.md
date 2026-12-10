@@ -1,5 +1,9 @@
 # report (devel)
 
+New features
+
+* `report_sample()` gains the argument `test` (default `FALSE`). With `by`, `test = TRUE` adds a column `p` with the p-value of a group test per variable: Welch t-test or Welch one-way ANOVA for numeric variables with `centrality = "mean"`, Wilcoxon rank-sum or Kruskal-Wallis test with `centrality = "median"`, and the chi-squared test or Fisher's exact test (any expected count below 5) for categorical variables. Tests are not available with `weights` (#72).
+
 Bug fixes
 
 * `report()` now supports `afex_aov` models from the afex package. It reports the ANOVA table stored in the model, which `print()` shows, and names its sphericity correction. ANOVA reports include the denominator degrees of freedom when the table stores them as `df_error`, e.g. for `afex` and `lmerTest` tables (#147, #425).
