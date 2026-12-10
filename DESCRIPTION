@@ -76,6 +76,7 @@ Suggests:
     lme4,
     loo,
     nlme,
+    quantreg,
     dplyr,
     Formula,
     rmarkdown,
