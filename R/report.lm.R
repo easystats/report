@@ -776,7 +776,7 @@ report_info.lm <- function(
       info_text,
       ifelse(nzchar(info_text), " ", ""),
       .info_df(
-        ci = att$ci,
+        ci = att[["ci"]],
         ci_method = att$ci_method,
         test_statistic = att$test_statistic,
         bootstrap = att$bootstrap
