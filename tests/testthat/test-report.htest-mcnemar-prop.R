@@ -31,9 +31,9 @@ test_that("report.htest works for prop.test() with two groups (#257)", {
   txt <- as.character(report(test))
 
   expect_match(txt, "2-sample test for equality of proportions", fixed = TRUE)
-  expect_match(txt, "proportions = 30.00% and 50.00%", fixed = TRUE)
+  expect_match(txt, "proportions = 0.300 and 0.500", fixed = TRUE)
   # difference of the proportions, with the CI of the test
-  expect_match(txt, "difference = -0.20, 95% CI [-0.408, 0.008]", fixed = TRUE)
+  expect_match(txt, "difference = -0.200, 95% CI [-0.408, 0.008]", fixed = TRUE)
   expect_match(
     txt,
     sprintf(
@@ -62,7 +62,7 @@ test_that("report.htest works for prop.test() with one group (#257)", {
   test <- prop.test(30, 100, p = 0.4)
   txt <- as.character(report(test))
   expect_match(txt, "1-sample proportions test", fixed = TRUE)
-  expect_match(txt, "proportion = 30.00%, 95% CI [0.215, 0.401]", fixed = TRUE)
+  expect_match(txt, "proportion = 0.300, 95% CI [0.215, 0.401]", fixed = TRUE)
   expect_match(
     txt,
     sprintf("chi2(1) = %s, p = 0.052", insight::format_value(unname(test$statistic))),

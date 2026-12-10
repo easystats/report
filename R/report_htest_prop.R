@@ -77,7 +77,9 @@
   paste0(trimws(x$method), " of ", x$data.name)
 }
 
-# Estimates, test statistic and p-value from the test object. The table of
+# Estimates, test statistic and p-value from the test object. Proportions, the
+# difference and its CI have three decimals, so that a CI near 0 or 1 is not
+# rounded to its limit. The table of
 # `parameters::model_parameters()` has the opposite sign of the difference.
 .report_statistics_prop <- function(x, table, effsize) {
   ci_level <- attr(x$conf.int, "conf.level")
@@ -85,16 +87,16 @@
     estimate <- paste0(
       "proportions = ",
       paste(
-        insight::format_value(unname(x$estimate), as_percent = TRUE),
+        insight::format_value(unname(x$estimate), digits = 3),
         collapse = " and "
       ),
       ", difference = ",
-      insight::format_value(unname(x$estimate[1L] - x$estimate[2L]))
+      insight::format_value(unname(x$estimate[1L] - x$estimate[2L]), digits = 3)
     )
   } else {
     estimate <- paste0(
       "proportion = ",
-      insight::format_value(unname(x$estimate), as_percent = TRUE)
+      insight::format_value(unname(x$estimate), digits = 3)
     )
   }
   txt <- paste0(
