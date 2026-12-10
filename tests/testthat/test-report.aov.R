@@ -156,3 +156,14 @@ test_that("report.afex_aov", {
   model$anova_table <- NULL
   expect_error(report(model), "anova_table")
 })
+
+test_that("report.aov reports denominator df for lmerTest anova", {
+  skip_if_not_installed("lmerTest")
+  skip_if_not_installed("lme4")
+  m <- lmerTest::lmer(Reaction ~ Days + (Days | Subject), data = lme4::sleepstudy)
+  expect_match(
+    as.character(report_statistics(anova(m))),
+    "F(1, 17.00) = 45.85",
+    fixed = TRUE
+  )
+})

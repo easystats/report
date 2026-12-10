@@ -2,7 +2,7 @@
 
 Bug fixes
 
-* `report()` now supports `afex_aov` models from the afex package. It reports the ANOVA table stored in the model, which `print()` shows, and names its sphericity correction. ANOVA reports include the residual degrees of freedom when the table stores them as `df_error` (#147).
+* `report()` now supports `afex_aov` models from the afex package. It reports the ANOVA table stored in the model, which `print()` shows, and names its sphericity correction. ANOVA reports include the denominator degrees of freedom when the table stores them as `df_error`, e.g. for `afex` and `lmerTest` tables (#147, #425).
 
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
 
