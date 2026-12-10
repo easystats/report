@@ -209,6 +209,16 @@ report_table.htest <- function(x, ...) {
     table_full$CI <- ci
     attr(table_full, "ci") <- ci
   }
+  # model_parameters() returns the CI of the mean for one-sample t-tests, but
+  # the reported estimate is the difference from mu. Shift the CI by mu.
+  if (
+    isTRUE(model_info$is_ttest) &&
+      identical(names(x$null.value), "mean") &&
+      all(c("CI_low", "CI_high") %in% names(table_full))
+  ) {
+    table_full$CI_low <- table_full$CI_low - unname(x$null.value)
+    table_full$CI_high <- table_full$CI_high - unname(x$null.value)
+  }
   call_args <- c(list(x, table = table_full, model_info = model_info), dot_args)
   effsize <- do.call(report_effectsize, call_args)
 

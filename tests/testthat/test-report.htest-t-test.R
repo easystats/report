@@ -161,3 +161,37 @@ test_that("report.htest-t-test", {
     report_effectsize(x, rules = "gignac2016", type = "g")
   )
 })
+
+test_that("report.htest-t-test one-sample CI is the CI of the difference from mu", {
+  for (h in list(
+    t.test(iris$Sepal.Width, mu = 1),
+    t.test(iris$Sepal.Width, mu = 5, conf.level = 0.9),
+    t.test(iris$Sepal.Width, mu = 3, alternative = "less")
+  )) {
+    tb <- as.data.frame(report_table(h))
+    expect_equal(
+      tb$CI_low,
+      h$conf.int[[1]] - h$null.value[[1]],
+      ignore_attr = TRUE
+    )
+    expect_equal(
+      tb$CI_high,
+      h$conf.int[[2]] - h$null.value[[1]],
+      ignore_attr = TRUE
+    )
+    expect_equal(
+      tb$Difference,
+      h$estimate[[1]] - h$null.value[[1]],
+      ignore_attr = TRUE
+    )
+  }
+  expect_match(
+    as.character(summary(report(t.test(iris$Sepal.Width, mu = 1)))),
+    "difference = 2.06, 95% CI [1.99, 2.13]",
+    fixed = TRUE
+  )
+  # mu = 0 is unchanged
+  h <- t.test(iris$Sepal.Width)
+  tb <- as.data.frame(report_table(h))
+  expect_equal(tb$CI_low, h$conf.int[[1]], ignore_attr = TRUE)
+})

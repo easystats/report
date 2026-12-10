@@ -2,6 +2,8 @@
 
 Bug fixes
 
+* `report()` and `report_table()` for one-sample t-tests with `mu != 0` report the confidence interval of the difference from `mu`. Before, the interval of the mean was printed next to the difference from `mu`.
+
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
 
 * `report()` labels exponentiated coefficients as `OR` (logit link), `RR` or `IRR` (log link), and their standardized versions as `Std. OR`, `Std. RR` or `Std. IRR`, instead of `beta` when `exponentiate = TRUE` (#182).
