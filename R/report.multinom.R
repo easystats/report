@@ -5,7 +5,7 @@
 
 #' @include report.lm.R
 #' @export
-report.multinom <- function(x, ...) {
+report.multinom <- function(x, include_effectsize = FALSE, ...) {
   report.lm(x, include_effectsize = FALSE, ...)
 }
 

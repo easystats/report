@@ -47,3 +47,13 @@ test_that("report.multinom (#298)", {
   expect_equal(sum(tab$Parameter == "mpg", na.rm = TRUE), 2L)
   expect_equal(tab$Fit[tab$Parameter == "AIC" & !is.na(tab$Parameter)], stats::AIC(model))
 })
+
+test_that("report.multinom accepts include_effectsize", {
+  skip_if_not_installed("nnet")
+  model <- nnet::multinom(factor(cyl) ~ factor(am) + mpg, data = mtcars, trace = FALSE)
+  expect_no_error(out <- suppressWarnings(report(model, include_effectsize = FALSE)))
+  expect_equal(
+    as.character(out),
+    as.character(suppressWarnings(report(model)))
+  )
+})
