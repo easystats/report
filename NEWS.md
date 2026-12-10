@@ -2,6 +2,8 @@
 
 Bug fixes
 
+* `report_table()` for `htest` objects has an `n_Obs` column for one-sample, paired and equal-variance two-sample t-tests, Pearson correlation tests and chi-squared tests, where the sample size follows from the test object. For other tests, such as Welch t-tests, rank tests and Spearman or Kendall correlations, the column is omitted because the sample size is not part of the test object (#365).
+
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
 
 * `report()` labels exponentiated coefficients as `OR` (logit link), `RR` or `IRR` (log link), and their standardized versions as `Std. OR`, `Std. RR` or `Std. IRR`, instead of `beta` when `exponentiate = TRUE` (#182).
