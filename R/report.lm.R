@@ -178,6 +178,12 @@ report_table.lm <- function(x, include_effectsize = TRUE, ...) {
 
   # Add performance
   performance <- performance::model_performance(x, ...)
+  if (inherits(x, "svyglm")) {
+    # These indices are wrong or not meaningful for survey designs: adjusted
+    # R2 mixes the residual degrees of freedom of the design with the sample
+    # size, and AIC, BIC and sigma ignore the survey weights.
+    performance[c("AIC", "AICc", "BIC", "Sigma", "R2_adjusted")] <- NULL
+  }
   params <- .combine_tables_performance(params, performance)
   params <- params[
     !tolower(params$Parameter) %in%
@@ -674,11 +680,7 @@ report_model.lm <- function(x, table = NULL, ...) {
     to_predict_text <- paste0(
       to_predict_text,
       " with ",
-      datawizard::text_concatenate(insight::find_predictors(
-        x,
-        effects = "fixed",
-        flatten = TRUE
-      ))
+      datawizard::text_concatenate(.find_predictors(x))
     )
   }
 
@@ -781,7 +783,27 @@ report_info.lm <- function(
   #   .text_ci(ci, ci_method = ci_method, df_method = df_method)
   # }
 
+  if (inherits(x, "svyglm")) {
+    info_text <- paste0(
+      info_text,
+      ifelse(nzchar(info_text), " ", ""),
+      "AIC, BIC, sigma and adjusted R2 are not reported for survey models."
+    )
+  }
+
   as.report_info(info_text)
+}
+
+# Predictors of the model. The design variables of survey models (cluster
+# ids, strata, finite population correction) are not predictors.
+.find_predictors <- function(x) {
+  component <- if (inherits(x, "svyglm")) "conditional" else "all"
+  insight::find_predictors(
+    x,
+    effects = "fixed",
+    component = component,
+    flatten = TRUE
+  )
 }
 
 .skip_intercept_only_refit <- function(x, effectsize_method = "refit", ...) {

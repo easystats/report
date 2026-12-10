@@ -97,3 +97,47 @@ test_that("report() works for svyglm with the default effectsize method", {
     fixed = TRUE
   )
 })
+
+test_that("svyglm reports use design-based statistics only", {
+  skip_if_not_installed("survey")
+  api <- new.env()
+  data("api", package = "survey", envir = api)
+  design <- survey::svydesign(
+    id = ~1,
+    strata = ~stype,
+    weights = ~pw,
+    data = api$apistrat,
+    fpc = ~fpc
+  )
+  model <- suppressWarnings(survey::svyglm(api00 ~ ell + meals, design = design))
+  out <- suppressWarnings(report(model))
+  txt <- as.character(out)
+
+  # design variables are not predictors
+  expect_match(txt, "to predict api00 with ell and meals (", fixed = TRUE)
+  expect_false(grepl("fpc", txt, fixed = TRUE))
+  # wording of the estimation method
+  expect_match(txt, "estimated using survey-weighted pseudo-ML", fixed = TRUE)
+  expect_false(grepl("estimated using ML", txt, fixed = TRUE))
+  # indices that are wrong for survey designs are omitted, with a note
+  expect_false(grepl("adj. R2", txt, fixed = TRUE))
+  expect_match(txt, "are not reported for survey models", fixed = TRUE)
+  tab <- suppressWarnings(report_table(model))
+  expect_false(any(c("AIC", "AICc", "BIC", "Sigma", "R2 (adj.)") %in% tab$Parameter))
+  expect_true("R2" %in% tab$Parameter)
+
+  # R2 is the weighted proportion of explained variance
+  w <- stats::weights(design)
+  y <- api$apistrat$api00
+  res <- stats::residuals(model, "working")
+  r2 <- 1 - sum(w * res^2) / sum(w * (y - sum(w * y) / sum(w))^2)
+  expect_match(txt, sprintf("R2 = %.2f", r2), fixed = TRUE)
+
+  # standardized coefficients use design-weighted SDs
+  sd_w <- function(f) sqrt(as.numeric(survey::svyvar(f, design)))
+  expected <- stats::coef(model)[-1] *
+    c(sd_w(~ell), sd_w(~meals)) / sd_w(~api00)
+  std <- report_effectsize(model)
+  est <- attributes(std)$table$Std_Coefficient[-1]
+  expect_equal(unname(est), unname(expected), tolerance = 1e-6)
+})

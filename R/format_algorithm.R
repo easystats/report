@@ -21,6 +21,10 @@ format_algorithm <- function(x) {
 
   # Name
   result <- algorithm$algorithm
+  if (inherits(x, "svyglm") && identical(result, "ML")) {
+    # survey models maximize a weighted (pseudo) likelihood
+    return("survey-weighted pseudo-ML")
+  }
   if (result == "sampling") {
     result <- "MCMC sampling"
   }
