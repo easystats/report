@@ -21,7 +21,9 @@
 report.afex_aov <- function(x, ...) {
   anova_table <- x$anova_table
   if (is.null(anova_table)) {
-    anova_table <- stats::anova(x)
+    insight::format_error(
+      "The `afex_aov` object has no `anova_table`, so its sphericity correction cannot be determined."
+    )
   }
   report(anova_table, ...)
 }

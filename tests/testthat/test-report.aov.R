@@ -152,4 +152,7 @@ test_that("report.afex_aov", {
     anova_table = list(correction = "HF")
   )))
   expect_afex_table(model, "Huynh-Feldt correction")
+
+  model$anova_table <- NULL
+  expect_error(report(model), "anova_table")
 })
