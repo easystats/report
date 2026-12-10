@@ -142,6 +142,25 @@ test_that("report_statistics labels exponentiated coefficients (#182)", {
   expect_true(all(startsWith(out, "beta = ")))
 })
 
+test_that(".estimate_label() ignores a Component column that is all NA (#182)", {
+  expect_identical(
+    report:::.estimate_label("Odds Ratio", "logit", c(NA_character_, NA_character_)),
+    c("OR", "OR")
+  )
+  expect_identical(
+    report:::.estimate_label("IRR", "log", c("conditional", "zero_inflated", NA)),
+    c("IRR", "beta", "beta")
+  )
+  expect_identical(
+    report:::.estimate_label("Odds Ratio", "probit", c(NA_character_, NA_character_)),
+    c("beta", "beta")
+  )
+  expect_identical(
+    report:::.estimate_label("Odds Ratio", "logit", character(0)),
+    character(0)
+  )
+})
+
 test_that("report_statistics labels only conditional components (#182)", {
   skip_if_not_installed("glmmTMB")
   m <- glmmTMB::glmmTMB(
