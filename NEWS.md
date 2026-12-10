@@ -2,6 +2,8 @@
 
 Bug fixes
 
+* `report()` for `chisq.test()` results names the data when a table dimension has no name, lists expected counts without empty labels for goodness-of-fit tests on unnamed vectors, and removes the line break that simulated p-values add to the test name.
+
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
 
 * `report()` labels exponentiated coefficients as `OR` (logit link), `RR` or `IRR` (log link), and their standardized versions as `Std. OR`, `Std. RR` or `Std. IRR`, instead of `beta` when `exponentiate = TRUE` (#182).

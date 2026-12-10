@@ -109,3 +109,59 @@ test_that("report.htest-chi2 for given probabilities", {
     report(x)
   )
 })
+
+test_that("report.htest chi2 - tables and vectors without names", {
+  model_text <- function(x) as.character(report_model(x))
+
+  x <- suppressWarnings(chisq.test(table(mtcars$am, mtcars$cyl)))
+  expect_identical(
+    model_text(x),
+    paste(
+      "Pearson's Chi-squared test of independence in",
+      "table(mtcars$am, mtcars$cyl)"
+    )
+  )
+
+  # one dimension without a name
+  x <- suppressWarnings(chisq.test(table(am = mtcars$am, mtcars$cyl)))
+  expect_match(
+    model_text(x),
+    "independence in table(am = mtcars$am, mtcars$cyl)",
+    fixed = TRUE
+  )
+
+  # the data name of a long call is deparsed into several strings
+  x <- suppressWarnings(chisq.test(
+    matrix(c(12, 5, 7, 9), 2, dimnames = list(c("a", "b"), c("c", "d")))
+  ))
+  expect_length(model_text(x), 1L)
+
+  # goodness of fit for a vector without names
+  x <- chisq.test(c(10, 20, 30), p = c(0.2, 0.3, 0.5))
+  expect_match(
+    model_text(x),
+    "to a distribution of [n=12, n=18, n=30]",
+    fixed = TRUE
+  )
+
+  # partially named vectors keep the existing names
+  x <- chisq.test(c(a = 10, 20, c = 30), p = c(0.2, 0.3, 0.5))
+  expect_match(
+    model_text(x),
+    "to a distribution of [a: n=12, n=18, c: n=30]",
+    fixed = TRUE
+  )
+
+  # simulated p-values add a line break to the method
+  set.seed(1)
+  x <- chisq.test(
+    table(am = mtcars$am, cyl = mtcars$cyl),
+    simulate.p.value = TRUE,
+    B = 100
+  )
+  expect_match(
+    model_text(x),
+    "simulated p-value (based on 100 replicates) of independence between am",
+    fixed = TRUE
+  )
+})
