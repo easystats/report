@@ -75,6 +75,11 @@ report.lm <- function(
 #' @export
 
 report_effectsize.lm <- function(x, effectsize_method = "refit", ...) {
+  # Survey models cannot be refitted on standardized data, because the
+  # refit drops the design. Fall back to the "basic" method.
+  if (inherits(x, "svyglm") && identical(effectsize_method, "refit")) {
+    effectsize_method <- "basic"
+  }
   effect_table <- suppressWarnings(effectsize::effectsize(
     x,
     method = effectsize_method,
@@ -173,6 +178,14 @@ report_table.lm <- function(x, include_effectsize = TRUE, ...) {
 
   # Add performance
   performance <- performance::model_performance(x, ...)
+  if (inherits(x, "svyglm")) {
+    # AIC equals the design-based AIC of `survey::AIC()` (Lumley and Scott,
+    # 2015). The other indices are wrong: adjusted R2 divides the null df of
+    # the sample size by the residual df of the design, AICc is derived from
+    # the sample size, sigma is the dispersion (a variance), and BIC differs
+    # from the design-based BIC of survey.
+    performance[c("AICc", "BIC", "Sigma", "R2_adjusted")] <- NULL
+  }
   params <- .combine_tables_performance(params, performance)
   params <- params[
     !tolower(params$Parameter) %in%
@@ -669,11 +682,7 @@ report_model.lm <- function(x, table = NULL, ...) {
     to_predict_text <- paste0(
       to_predict_text,
       " with ",
-      datawizard::text_concatenate(insight::find_predictors(
-        x,
-        effects = "fixed",
-        flatten = TRUE
-      ))
+      datawizard::text_concatenate(.find_predictors(x))
     )
   }
 
@@ -776,7 +785,28 @@ report_info.lm <- function(
   #   .text_ci(ci, ci_method = ci_method, df_method = df_method)
   # }
 
+  if (inherits(x, "svyglm")) {
+    info_text <- paste0(
+      info_text,
+      ifelse(nzchar(info_text), " ", ""),
+      "AIC is the design-based AIC of Lumley and Scott (2015). ",
+      "AICc, BIC, sigma and adjusted R2 are not reported for survey models."
+    )
+  }
+
   as.report_info(info_text)
+}
+
+# Predictors of the model. The design variables of survey models (cluster
+# ids, strata, finite population correction) are not predictors.
+.find_predictors <- function(x) {
+  component <- if (inherits(x, "svyglm")) "conditional" else "all"
+  insight::find_predictors(
+    x,
+    effects = "fixed",
+    component = component,
+    flatten = TRUE
+  )
 }
 
 .skip_intercept_only_refit <- function(x, effectsize_method = "refit", ...) {

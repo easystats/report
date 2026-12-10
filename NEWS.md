@@ -2,6 +2,8 @@
 
 Bug fixes
 
+* `report()` supports `survey::svyglm()` models (#173). Standardized parameters use the `"basic"` method with design-weighted SDs, because refitting a survey model on standardized data fails. The text lists only the predictors, not the design variables, and names the estimation as survey-weighted pseudo-ML. The table reports the design-based AIC of the survey package. AICc, BIC, sigma and adjusted R2 are omitted for survey models, because their values are wrong for survey designs.
+
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
 
 * `report()` labels exponentiated coefficients as `OR` (logit link), `RR` or `IRR` (log link), and their standardized versions as `Std. OR`, `Std. RR` or `Std. IRR`, instead of `beta` when `exponentiate = TRUE` (#182).
