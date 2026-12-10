@@ -2,6 +2,8 @@
 
 Bug fixes
 
+* `report()` works for `anova()` tables of model comparisons (`lm`, `glm`), sequential analyses of deviance (`glm`) and `anova()` of `lmer` models (#53), and for `car::leveneTest()` (#53, #257). Comparisons report the F or chi-squared test of each model against the previous one. For `lmer` models, denominator degrees of freedom and p-values are reported only if available, which requires lmerTest.
+
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
 
 * `report()` labels exponentiated coefficients as `OR` (logit link), `RR` or `IRR` (log link), and their standardized versions as `Std. OR`, `Std. RR` or `Std. IRR`, instead of `beta` when `exponentiate = TRUE` (#182).
