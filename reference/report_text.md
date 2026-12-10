@@ -46,7 +46,7 @@ r
 #> 2026), rstanarm (version 2.32.2; Goodrich B et al., 2025), performance (version
 #> 0.20.0; Lüdecke D et al., 2021), bayestestR (version 0.20.0; Makowski D et al.,
 #> 2019), modelbased (version 0.19.0; Makowski D et al., 2025), report (version
-#> 0.6.4.21; Makowski D et al., 2023), BayesFactor (version 0.9.12.4.8; Morey R,
+#> 0.6.4.22; Makowski D et al., 2023), BayesFactor (version 0.9.12.4.8; Morey R,
 #> Rouder J, 2026), coda (version 0.19.4.1; Plummer M et al., 2006), lavaan
 #> (version 0.7.4; Rosseel Y et al., 2026) and dplyr (version 1.2.1; Wickham H et
 #> al., 2026).
@@ -131,7 +131,7 @@ summary(r)
 #> The analysis was done using the R Statistical language (v4.6.2; R Core Team,
 #> 2026) on Ubuntu 26.04.1 LTS, using the packages Matrix (v1.7.6), lme4 (v2.1.0),
 #> brms (v2.24.1), Rcpp (v1.1.2), rstanarm (v2.32.2), performance (v0.20.0),
-#> bayestestR (v0.20.0), modelbased (v0.19.0), report (v0.6.4.21), BayesFactor
+#> bayestestR (v0.20.0), modelbased (v0.19.0), report (v0.6.4.22), BayesFactor
 #> (v0.9.12.4.8), coda (v0.19.4.1), lavaan (v0.7.4) and dplyr (v1.2.1).
 
 # Data
