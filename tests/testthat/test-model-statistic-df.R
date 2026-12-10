@@ -121,10 +121,14 @@ test_that("svyglm reports use design-based statistics only", {
   expect_false(grepl("estimated using ML", txt, fixed = TRUE))
   # indices that are wrong for survey designs are omitted, with a note
   expect_false(grepl("adj. R2", txt, fixed = TRUE))
-  expect_match(txt, "are not reported for survey models", fixed = TRUE)
+  expect_match(txt, "AIC is the design-based AIC", fixed = TRUE)
+  expect_match(txt, "AICc, BIC, sigma and adjusted R2 are not reported", fixed = TRUE)
   tab <- suppressWarnings(report_table(model))
-  expect_false(any(c("AIC", "AICc", "BIC", "Sigma", "R2 (adj.)") %in% tab$Parameter))
-  expect_true("R2" %in% tab$Parameter)
+  expect_false(any(c("AICc", "BIC", "Sigma", "R2 (adj.)") %in% tab$Parameter))
+  expect_true(all(c("AIC", "R2") %in% tab$Parameter))
+  # AIC is the design-based AIC of survey (Lumley and Scott, 2015)
+  aic <- tab$Fit[!is.na(tab$Parameter) & tab$Parameter == "AIC"]
+  expect_equal(aic, unname(stats::AIC(model)[["AIC"]]), tolerance = 1e-6)
 
   # R2 is the weighted proportion of explained variance
   w <- stats::weights(design)
