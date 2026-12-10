@@ -106,3 +106,102 @@ print.report_text <- function(x, width = NULL, ...) {
   x <- datawizard::text_format(as.character(x), width = width, ...)
   cat(x)
 }
+
+
+#' @export
+print_md.report_text <- function(x, ...) {
+  .report_text_asis(.report_text_markdown(x))
+}
+
+#' @export
+print_html.report_text <- function(x, ...) {
+  .report_text_asis(.report_text_html(.report_text_markdown(x)))
+}
+
+#' @export
+print_md.report_parameters <- print_md.report_text
+#' @export
+print_md.report_performance <- print_md.report_text
+#' @export
+print_md.report_model <- print_md.report_text
+#' @export
+print_md.report_intercept <- print_md.report_text
+#' @export
+print_md.report_info <- print_md.report_text
+#' @export
+print_md.report_statistics <- print_md.report_text
+#' @export
+print_md.report_effectsize <- print_md.report_text
+
+#' @export
+print_html.report_parameters <- print_html.report_text
+#' @export
+print_html.report_performance <- print_html.report_text
+#' @export
+print_html.report_model <- print_html.report_text
+#' @export
+print_html.report_intercept <- print_html.report_text
+#' @export
+print_html.report_info <- print_html.report_text
+#' @export
+print_html.report_statistics <- print_html.report_text
+#' @export
+print_html.report_effectsize <- print_html.report_text
+
+
+# Markdown and HTML output -------------------------------------------------
+
+# The text of a report uses Markdown syntax: paragraphs are separated by blank
+# lines and parameters are list items starting with "- ". The elements of a
+# character vector, e.g. one per parameter, are joined to one list if they are
+# list items and to separate paragraphs otherwise.
+.report_text_markdown <- function(x) {
+  x <- trimws(as.character(x), which = "right")
+  x <- x[nzchar(x)]
+  is_item <- grepl("^\\s*- ", x)
+  out <- x[1L]
+  for (i in seq_along(x)[-1L]) {
+    sep <- if (is_item[i] && is_item[i - 1L]) "\n" else "\n\n"
+    out <- paste0(out, sep, x[i])
+  }
+  out
+}
+
+# Minimal conversion of the Markdown above to HTML: paragraphs and unordered
+# lists.
+.report_text_html <- function(x) {
+  escape <- function(i) {
+    i <- gsub("&", "&amp;", i, fixed = TRUE)
+    i <- gsub("<", "&lt;", i, fixed = TRUE)
+    gsub(">", "&gt;", i, fixed = TRUE)
+  }
+  blocks <- strsplit(x, "\n\n", fixed = TRUE)[[1L]]
+  blocks <- vapply(
+    blocks,
+    function(b) {
+      rows <- trimws(strsplit(b, "\n", fixed = TRUE)[[1L]])
+      rows <- rows[nzchar(rows)]
+      if (all(startsWith(rows, "- "))) {
+        items <- paste0("<li>", escape(sub("^- ", "", rows)), "</li>")
+        paste0("<ul>\n", paste(items, collapse = "\n"), "\n</ul>")
+      } else {
+        paste0("<p>", escape(paste(rows, collapse = " ")), "</p>")
+      }
+    },
+    character(1L)
+  )
+  paste(blocks, collapse = "\n")
+}
+
+# Mark text as raw output of a knitr chunk, so that `results = "asis"` is not
+# needed. The class "knit_asis" is the one of `knitr::asis_output()`.
+.report_text_asis <- function(x) {
+  structure(x, class = c("report_asis", "knit_asis"), knit_cacheable = NA)
+}
+
+#' @export
+print.report_asis <- function(x, ...) {
+  cat(x, "
+", sep = "")
+  invisible(x)
+}

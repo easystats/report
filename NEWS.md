@@ -1,5 +1,9 @@
 # report (devel)
 
+New features
+
+* New `print_md()` and `print_html()` methods for the objects returned by `report()`, `report_text()`, `report_parameters()` and other text elements, and for `report_table()`. They return Markdown or HTML for use in R Markdown and Quarto documents (#91).
+
 Bug fixes
 
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
