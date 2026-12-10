@@ -99,7 +99,13 @@ report_effectsize.lm <- function(x, effectsize_method = "refit", ...) {
 
   interpretation <- interpret
   main <- paste0(
-    "Std. beta = ",
+    "Std. ",
+    .estimate_label(
+      gsub("_", " ", sub("^Std_", "", estimate), fixed = TRUE),
+      insight::model_info(x)$link_function,
+      effect_table$Component
+    ),
+    " = ",
     insight::format_value(effect_table[[estimate]])
   )
 
@@ -263,7 +269,12 @@ report_statistics.lm <- function(
     estimate_text <- ""
   } else if (estimate == "Coefficient") {
     estimate_text <- paste0(
-      "beta = ",
+      .estimate_label(
+        attributes(params_table)$coefficient_name,
+        insight::model_info(x)$link_function,
+        params_table$Component
+      ),
+      " = ",
       insight::format_value(params_table[[estimate]])
     )
   } else {
@@ -856,6 +867,28 @@ report_text.lm <- function(x, table = NULL, ...) {
 
 
 # Utils -------------------------------------------------------------------
+
+# Label of the regression coefficient, depending on the coefficient name
+# stored by `parameters::model_parameters()` (e.g. "Odds Ratio" when
+# `exponentiate = TRUE`). OR requires a logit link, RR and IRR a log link.
+# Rows of other model components (e.g. zero-inflation) keep "beta".
+#' @keywords internal
+.estimate_label <- function(coefficient_name, link_function, component = NULL) {
+  lbls <- c("Odds Ratio" = "OR", "Risk Ratio" = "RR", IRR = "IRR")
+  links <- c("Odds Ratio" = "logit", "Risk Ratio" = "log", IRR = "log")
+  label <- "beta"
+  if (
+    length(coefficient_name) == 1L &&
+      coefficient_name %in% names(lbls) &&
+      identical(link_function, links[[coefficient_name]])
+  ) {
+    label <- lbls[[coefficient_name]]
+  }
+  if (is.null(component)) {
+    return(label)
+  }
+  ifelse(is.na(component) | component != "conditional", "beta", label)
+}
 
 #' @keywords internal
 .find_regression_estimate <- function(table, ...) {
