@@ -3,11 +3,9 @@
 on:
   push:
     branches: [main, master]
-  pull_request:
-    branches: [main, master]
 
-name: test-coverage-examples
+name: R-CMD-check
 
 jobs:
-  test-coverage-examples:
-    uses: easystats/workflows/.github/workflows/test-coverage-examples.yaml@main
+  R-CMD-check:
+    uses: easystats/workflows/.github/workflows/R-CMD-check-main.yaml@main
