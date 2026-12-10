@@ -502,13 +502,19 @@ report_text.aovlist <- report_text.aov
   } else if (length(p_col) && p_col[1L] == "Pr(>Chi)") {
     stat <- "Chi2"
     # Deviance if it reproduces the p-value (known dispersion), otherwise
-    # the statistic implied by the p-value
+    # the statistic implied by the p-value (e.g. glm with estimated dispersion)
     value <- stats::qchisq(p, dof, lower.tail = FALSE)
     dev_col <- intersect("Deviance", nms)
     if (length(dev_col)) {
       p_dev <- stats::pchisq(x$Deviance, dof, lower.tail = FALSE)
       same <- !is.na(p) & !is.na(p_dev) & abs(p_dev - p) <= 1e-6 * pmax(p, 1e-300)
       value[same] <- x$Deviance[same]
+    }
+    # lm comparisons: anova() divides the sums of squares by the residual
+    # variance of the largest model, so the statistic is exact
+    if (all(c("Sum of Sq", "RSS") %in% nms)) {
+      big <- which.min(x[[resid_df_col]])
+      value <- x[["Sum of Sq"]] / (x$RSS[big] / x[[resid_df_col]][big])
     }
     df_error <- NA_real_
   } else {

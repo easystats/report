@@ -13,6 +13,18 @@ test_that("report.anova works for model comparisons of lm (#53)", {
   expect_equal(tab$Value, a$F[2:3])
   expect_equal(tab$p, a[["Pr(>F)"]][2:3])
   expect_equal(tab$df_error, c(28, 28))
+
+  # with test = "Chisq", the statistic is the sum of squares divided by the
+  # residual variance of the largest model, which reproduces the p-values
+  a_chi <- anova(m0, m1, m2, test = "Chisq")
+  tab_chi <- as.data.frame(report_table(a_chi))
+  chi2 <- a_chi[["Sum of Sq"]][2:3] / (a_chi$RSS[3] / a_chi$Res.Df[3])
+  expect_equal(tab_chi$Value, chi2, tolerance = 1e-10)
+  expect_equal(
+    stats::pchisq(tab_chi$Value, 1, lower.tail = FALSE),
+    a_chi[["Pr(>Chi)"]][2:3],
+    tolerance = 1e-10
+  )
 })
 
 test_that("report.anova works for glm model comparisons and deviance (#53)", {
