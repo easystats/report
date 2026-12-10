@@ -87,14 +87,14 @@ report_effectsize.lm <- function(x, effectsize_method = "refit", ...) {
 
   # TODO: finally solve this.
   # interpret <- effectsize::interpret_parameters(x, ...)
+  # the interpretation rules expect estimates on the log scale
+  values <- effect_table[[estimate]]
+  rows <- .exponentiated_rows(effect_table, x)
+  values[rows] <- log(values[rows])
   if (insight::model_info(x)$is_logit) {
-    interpret <- effectsize::interpret_oddsratio(
-      effect_table[[estimate]],
-      log = TRUE,
-      ...
-    )
+    interpret <- effectsize::interpret_oddsratio(values, log = TRUE, ...)
   } else {
-    interpret <- effectsize::interpret_cohens_d(effect_table[[estimate]], ...)
+    interpret <- effectsize::interpret_cohens_d(values, ...)
   }
 
   interpretation <- interpret
@@ -489,7 +489,7 @@ report_parameters.lm <- function(
       rules = effectsize::rules(0.05, c("significant", "non-significant"))
     ),
     " and ",
-    effectsize::interpret_direction(params$Coefficient)
+    effectsize::interpret_direction(.coefficient_direction(params, x))
   )
 
   # Effect size
@@ -514,6 +514,34 @@ report_parameters.lm <- function(
     effectsize = effsize,
     ...
   )
+}
+
+
+# Direction of an estimate. Exponentiated coefficients (odds ratios, risk
+# ratios, ...) are ratios, so the null value is 1 instead of 0.
+.coefficient_direction <- function(params, x) {
+  coefs <- params$Coefficient
+  rows <- .exponentiated_rows(params, x)
+  coefs[rows] <- coefs[rows] - 1
+  coefs
+}
+
+# Rows of a parameters or effect size table with exponentiated estimates. As
+# in `parameters::model_parameters()`, `exponentiate = "nongaussian"` leaves
+# linear models unchanged, and dispersion and residual components are never
+# exponentiated.
+.exponentiated_rows <- function(params, x) {
+  exponentiate <- attributes(params)$exponentiate
+  exponentiated <- isTRUE(exponentiate) ||
+    (identical(exponentiate, "nongaussian") &&
+      !insight::model_info(x)$is_linear)
+  if (!exponentiated) {
+    return(rep(FALSE, nrow(params)))
+  }
+  if (is.null(params$Component)) {
+    return(rep(TRUE, nrow(params)))
+  }
+  !tolower(params$Component) %in% c("dispersion", "residual")
 }
 
 

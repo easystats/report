@@ -4,6 +4,8 @@ Bug fixes
 
 * `report()` for `chisq.test()` results names the data when a table dimension has no name, lists expected counts without empty labels for goodness-of-fit tests on unnamed vectors, and removes the line break that simulated p-values add to the test name.
 
+* `report()` with `exponentiate = TRUE` or `exponentiate = "nongaussian"` uses 1 as the null value for the direction of exponentiated estimates, such as odds ratios, so an estimate below 1 is described as negative. `report_effectsize()` interprets exponentiated standardized estimates on the log scale, so its effect size labels no longer change with `exponentiate`.
+
 * Linear model reports handle models without an intercept and omit reference-level wording when contrasts have no unique reference level (#156).
 
 * `report()` now reports intercept-only linear models with composite responses without refitting them to obtain standardized coefficients (#296).
