@@ -147,31 +147,6 @@ print.report_table <- function(x, ...) {
 
 
 #' @export
-print_md.report_table <- function(x, ...) {
-  insight::export_table(
-    format(x, ...),
-    format = "markdown",
-    caption = .report_table_caption(x),
-    footer = .report_table_footer(x),
-    ...
-  )
-}
-
-#' @export
-print_html.report_table <- function(x, backend = "gt", ...) {
-  # as in `insight::print_html()`, `backend = "tt"` uses tinytable
-  fmt <- if (identical(backend, "tt")) "tt" else "html"
-  insight::export_table(
-    format(x, ...),
-    format = fmt,
-    caption = .report_table_caption(x),
-    footer = .report_table_footer(x),
-    ...
-  )
-}
-
-
-#' @export
 c.report_table <- function(...) {
   x <- list(...)
 

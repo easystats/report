@@ -2,7 +2,7 @@
 
 New features
 
-* New `print_md()` and `print_html()` methods for the objects returned by `report()`, `report_text()`, `report_parameters()` and other text elements, and for `report_table()`. They return Markdown or HTML for use in R Markdown and Quarto documents (#91).
+* New `print_md()` and `print_html()` methods for the objects returned by `report()`, `report_text()`, `report_parameters()` and other text elements. They return Markdown or HTML for use in R Markdown and Quarto documents (#91).
 
 Bug fixes
 
