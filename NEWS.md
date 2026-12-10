@@ -4,6 +4,8 @@ Bug fixes
 
 * `report()` now supports `ARTool::art()` models and reports the ANOVA of the aligned rank transformed data. Reports of ARTool `anova()` tables name the aligned rank transform, include the residual degrees of freedom, and use the term names for models with `Error()` terms. Terms listed more than once, in several error strata or with `anova(all.rows = TRUE)`, get the stratum or the aligned term in their name (#337).
 
+* `report()` with `exponentiate = TRUE` or `exponentiate = "nongaussian"` uses 1 as the null value for the direction of exponentiated estimates, such as odds ratios, so an estimate below 1 is described as negative. `report_effectsize()` interprets exponentiated standardized estimates on the log scale, so its effect size labels no longer change with `exponentiate`.
+
 * Linear model reports handle models without an intercept and omit reference-level wording when contrasts have no unique reference level (#156).
 
 * `report()` now reports intercept-only linear models with composite responses without refitting them to obtain standardized coefficients (#296).
