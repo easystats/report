@@ -122,3 +122,44 @@ test_that("report.lm - geeglm", {
   expect_match(txt, "working correlation structure: ar1", fixed = TRUE)
   expect_false(grepl("mixed", txt, fixed = TRUE))
 })
+
+test_that("report.lm - exponentiated estimates use 1 as null value", {
+  directions <- function(model, ...) {
+    out <- as.character(report_parameters(model, ...))
+    out <- strsplit(out, "\n", fixed = TRUE)[[1]]
+    regmatches(out, regexpr("(positive|negative)", out))
+  }
+  m <- glm(am ~ wt + hp, data = mtcars, family = binomial)
+  # (Intercept), wt and hp, as on the log-odds scale
+  expect_identical(directions(m), c("positive", "negative", "positive"))
+  expect_identical(directions(m, exponentiate = TRUE), directions(m))
+  expect_identical(directions(m, exponentiate = "nongaussian"), directions(m))
+
+  # effect sizes are interpreted on the log scale
+  interpretation <- function(model, ...) {
+    attributes(report_effectsize(model, ...))$interpretation
+  }
+  expect_identical(
+    interpretation(m, exponentiate = TRUE),
+    interpretation(m)
+  )
+  m_count <- glm(carb ~ wt, data = mtcars, family = poisson)
+  expect_identical(
+    interpretation(m_count, exponentiate = "nongaussian"),
+    interpretation(m_count)
+  )
+
+  # dispersion parameters are not exponentiated
+  skip_if_not_installed("glmmTMB")
+  set.seed(1)
+  d <- data.frame(x = rnorm(200))
+  d$y <- rnbinom(200, mu = exp(1 - 0.3 * d$x), size = exp(0.5 + 0.5 * d$x))
+  m <- glmmTMB::glmmTMB(
+    y ~ x,
+    dispformula = ~x,
+    data = d,
+    family = glmmTMB::nbinom2()
+  )
+  expect_identical(directions(m, exponentiate = TRUE), directions(m))
+  expect_identical(interpretation(m, exponentiate = TRUE), interpretation(m))
+})
