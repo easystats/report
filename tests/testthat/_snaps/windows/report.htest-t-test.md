@@ -7,7 +7,7 @@
       
       The One Sample t-test testing the difference between iris$Sepal.Width (mean =
       3.06) and mu = 1 suggests that the effect is positive, statistically
-      significant, and large (difference = 2.06, 95% CI [2.99, 3.13], t(149) = 57.81,
+      significant, and large (difference = 2.06, 95% CI [1.99, 2.13], t(149) = 57.81,
       p < .001; Cohen's d = 4.72, 95% CI [4.15, 5.27])
 
 ---
@@ -19,7 +19,7 @@
       
       The One Sample t-test testing the difference between iris$Sepal.Width (mean =
       3.06) and mu = -1 suggests that the effect is positive, statistically not
-      significant, and large (difference = 4.06, one-sided 95% CI [-Inf, 3.12],
+      significant, and large (difference = 4.06, one-sided 95% CI [-Inf, 4.12],
       t(149) = 114.01, p > .999; Cohen's d = 9.31, one-sided 95% CI [-Inf, 10.19])
 
 ---
@@ -31,7 +31,7 @@
       
       The One Sample t-test testing the difference between iris$Sepal.Width (mean =
       3.06) and mu = 5 suggests that the effect is negative, statistically not
-      significant, and large (difference = -1.94, one-sided 95% CI [3.00, Inf],
+      significant, and large (difference = -1.94, one-sided 95% CI [-2.00, Inf],
       t(149) = -54.59, p > .999; Cohen's d = -4.46, one-sided 95% CI [-4.89, Inf])
 
 ---
