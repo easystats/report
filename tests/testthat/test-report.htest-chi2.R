@@ -112,8 +112,8 @@ test_that("report.htest-chi2 for given probabilities", {
 
 test_that("report.htest - unsupported tests raise an informative error", {
   tests <- list(
-    mcnemar.test(matrix(c(794, 86, 150, 570), 2)),
-    binom.test(7, 20, 0.5),
+    oneway.test(count ~ spray, data = InsectSprays),
+    prop.trend.test(c(83, 90, 129, 70), c(86, 93, 136, 82)),
     fligner.test(count ~ spray, data = InsectSprays),
     mantelhaen.test(UCBAdmissions)
   )
