@@ -14,7 +14,10 @@
 #' \donttest{
 #' library(afex)
 #' data(obk.long, package = "afex")
-#' model <- aov_ez("id", "value", obk.long, between = "treatment", within = "phase")
+#' model <- aov_ez(
+#'   "id", "value", obk.long,
+#'   between = "treatment", within = "phase", fun_aggregate = mean
+#' )
 #' report(model)
 #' }
 #' @export
