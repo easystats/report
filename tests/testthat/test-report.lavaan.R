@@ -61,3 +61,31 @@ test_that("model-lavaan detailed performance", {
     }
   )
 })
+
+test_that("report_modification_indices", {
+  m <- lavaan::sem(
+    "ind60 =~ x1 + x2 + x3
+     dem60 =~ y1 + y2 + y3 + y4
+     dem60 ~ ind60",
+    data = lavaan::PoliticalDemocracy
+  )
+  mi <- lavaan::modindices(m, sort. = TRUE)
+
+  r <- report_modification_indices(m, threshold = 5)
+  expect_s3_class(r, "report_text")
+  expect_equal(nrow(attributes(r)$table), sum(mi$mi >= 5))
+  expect_match(as.character(r), "3 modification indices are larger than 5", fixed = TRUE)
+  expect_match(as.character(r), "y1 ~~ y3 (MI = 9.99", fixed = TRUE)
+  expect_match(as.character(summary(r)), "y1 ~~ y3 (MI = 9.99", fixed = TRUE)
+
+  # n_max limits the named parameters
+  r1 <- report_modification_indices(m, threshold = 5, n_max = 1)
+  expect_match(as.character(r1), "The largest is y1 ~~ y3", fixed = TRUE)
+  expect_false(grepl("y2 ~~ y4", as.character(r1), fixed = TRUE))
+
+  # nothing above the threshold
+  expect_identical(
+    as.character(report_modification_indices(m, threshold = 100)),
+    "No modification index is larger than 100."
+  )
+})
