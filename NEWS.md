@@ -1,5 +1,9 @@
 # report (devel)
 
+New features
+
+* `report()` and the other `report_*()` functions support cumulative link models from `ordinal::clm()` and `ordinal::clmm()` (#267).
+
 Bug fixes
 
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
