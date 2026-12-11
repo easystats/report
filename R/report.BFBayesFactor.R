@@ -21,7 +21,7 @@
 #'
 #' @export
 report.BFBayesFactor <- function(x, h0 = "H0", h1 = "H1", ...) {
-  if (inherits("BFlinearModel", class(x@numerator[[1]]))) {
+  if (identical(class(x@numerator[[1]])[1], "BFlinearModel")) {
     return(report(bayestestR::bayesfactor_models(x), ...))
   }
 
