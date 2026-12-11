@@ -2,10 +2,19 @@
 % Please edit documentation in R/report.lavaan.R
 \name{report.lavaan}
 \alias{report.lavaan}
+\alias{report_model.lavaan}
+\alias{report_parameters.lavaan}
+\alias{report_text.lavaan}
 \alias{report_performance.lavaan}
 \title{Reports of Structural Equation Models (SEM)}
 \usage{
 \method{report}{lavaan}(x, ...)
+
+\method{report_model}{lavaan}(x, table = NULL, ...)
+
+\method{report_parameters}{lavaan}(x, table = NULL, ...)
+
+\method{report_text}{lavaan}(x, table = NULL, ...)
 
 \method{report_performance}{lavaan}(x, table = NULL, ...)
 }
@@ -14,7 +23,7 @@
 
 \item{...}{Arguments passed to or from other methods.}
 
-\item{table}{Provide the output of \code{report_table()} to avoid its re-computation.}
+\item{table}{A table from \code{\link[=report_table]{report_table()}} for the same model.}
 }
 \value{
 An object of class \code{\link[=report]{report()}}.

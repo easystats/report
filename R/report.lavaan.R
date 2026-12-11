@@ -3,6 +3,8 @@
 #' Create a report for `lavaan` objects.
 #'
 #' @param x Object of class `lavaan`.
+#' @param table A table from [report_table()] for the same model.
+#' @param table A table from [report_table()] for the same model.
 #' @inheritParams report
 #' @inheritParams report.htest
 #' @inheritParams report.lm
@@ -30,7 +32,9 @@
 #' @return An object of class [report()].
 #' @export
 report.lavaan <- function(x, ...) {
-  cat("Support for lavaan not fully implemented yet :(\n")
+  results_table <- report_table(x, ...)
+  results_text <- report_text(x, table = results_table, ...)
+  as.report(results_text, table = results_table, ...)
 }
 
 
@@ -96,15 +100,211 @@ report_table.lavaan <- function(x, ...) {
 
 #' @rdname report.lavaan
 #' @export
+report_model.lavaan <- function(x, table = NULL, ...) {
+  if (is.null(table)) {
+    table <- report_table(x, ...)
+  }
+  components <- table$Component[!is.na(table$Component)]
+  latent <- lavaan::lavNames(x, "lv")
+  observed <- lavaan::lavNames(x, "ov")
+  n_obs <- sum(lavaan::lavInspect(x, "nobs"))
+  estimator <- x@Options$estimator
+
+  text_full <- paste0(
+    "We fitted a structural equation model (estimator = ",
+    estimator,
+    ") to ",
+    n_obs,
+    " observations. The model includes ",
+    length(observed),
+    " observed variables (",
+    toString(observed),
+    ")"
+  )
+  if (length(latent) > 0) {
+    text_full <- paste0(
+      text_full,
+      ", ",
+      length(latent),
+      " latent variables (",
+      toString(latent),
+      ")"
+    )
+  }
+  count <- function(component, singular, plural) {
+    n <- sum(components == component)
+    if (n == 0) {
+      return(NULL)
+    }
+    paste0(n, " ", if (n == 1) singular else plural)
+  }
+  elements <- c(
+    count("Loading", "factor loading", "factor loadings"),
+    count("Regression", "regression path", "regression paths"),
+    count("Correlation", "covariance", "covariances")
+  )
+  if (length(elements) > 0) {
+    text_full <- paste0(
+      text_full,
+      " and estimates ",
+      datawizard::text_concatenate(elements)
+    )
+  }
+  text_full <- paste0(text_full, ".")
+  text_short <- paste0(
+    "We fitted a structural equation model (",
+    estimator,
+    ", N = ",
+    n_obs,
+    ")."
+  )
+  as.report_model(text_full, summary = text_short, ...)
+}
+
+
+#' @rdname report.lavaan
+#' @export
+report_parameters.lavaan <- function(x, table = NULL, ...) {
+  if (is.null(table)) {
+    table <- report_table(x, ...)
+  }
+  params <- attributes(table)$parameters
+  params <- as.data.frame(params)
+  ci <- attributes(table)$ci
+  if (is.null(ci)) {
+    ci <- 0.95
+  }
+
+  statistics <- function(par_row) {
+    paste0(
+      "b = ",
+      insight::format_value(par_row$Coefficient),
+      ", ",
+      insight::format_ci(par_row$CI_low, par_row$CI_high, ci = ci),
+      ", z = ",
+      insight::format_value(par_row$z),
+      ", ",
+      insight::format_p(par_row$p)
+    )
+  }
+  evaluation <- function(par_row) {
+    paste0(
+      "statistically ",
+      sub(
+        "not significant",
+        "non-significant",
+        effectsize::interpret_p(par_row$p),
+        fixed = TRUE
+      ),
+      " and ",
+      if (par_row$Coefficient < 0) "negative" else "positive"
+    )
+  }
+
+  text_full <- character(0)
+  for (i in seq_len(nrow(params))) {
+    par_row <- params[i, ]
+    component <- par_row$Component
+    if (
+      is.na(component) ||
+        !component %in% c("Loading", "Regression", "Correlation")
+    ) {
+      next
+    }
+    # Parameters fixed by the model specification have no test statistic
+    fixed <- is.na(par_row$z)
+    if (component == "Loading") {
+      subject <- paste0(
+        "The loading of ",
+        par_row$From,
+        " on the latent variable ",
+        par_row$To
+      )
+    } else if (component == "Regression") {
+      subject <- paste0("The effect of ", par_row$From, " on ", par_row$To)
+    } else {
+      subject <- paste0(
+        "The covariance between ",
+        par_row$To,
+        " and ",
+        par_row$From
+      )
+    }
+    if (fixed) {
+      text_full <- c(
+        text_full,
+        paste0(
+          subject,
+          " is fixed to ",
+          insight::format_value(par_row$Coefficient)
+        )
+      )
+    } else {
+      text_full <- c(
+        text_full,
+        paste0(
+          subject,
+          " is ",
+          evaluation(par_row),
+          " (",
+          statistics(par_row),
+          ")"
+        )
+      )
+    }
+  }
+  as.report_parameters(
+    text_full,
+    summary = text_full,
+    table = table,
+    ...
+  )
+}
+
+
+#' @rdname report.lavaan
+#' @export
+report_text.lavaan <- function(x, table = NULL, ...) {
+  if (is.null(table)) {
+    table <- report_table(x, ...)
+  }
+  model <- report_model(x, table = table, ...)
+  params <- report_parameters(x, table = table, ...)
+  perf <- report_performance(x, table = table, ...)
+
+  text_full <- paste0(
+    as.character(model),
+    "\n\n",
+    as.character(perf),
+    "\n\nWithin this model:\n\n",
+    as.character(params)
+  )
+  text_short <- paste0(
+    as.character(summary(model)),
+    " ",
+    as.character(summary(perf)),
+    "\n\nWithin this model:\n\n",
+    as.character(params)
+  )
+  as.report_text(text_full, summary = text_short)
+}
+
+
+#' @rdname report.lavaan
+#' @export
 report_performance.lavaan <- function(x, table = NULL, ...) {
-  if (!is.null(table) || is.null(attributes(table)$performance)) {
+  if (is.null(table) || is.null(attributes(table)$performance)) {
     table <- report_table(x, ...)
   }
   performance <- attributes(table)$performance
 
   # Chi2
   text_chi2 <- ""
-  if (all(c("p_Chi2", "Chi2", "Chi2_df") %in% names(performance))) {
+  # saturated models have no p-value for the chi-squared test
+  if (
+    all(c("p_Chi2", "Chi2", "Chi2_df") %in% names(performance)) &&
+      !is.na(performance$p_Chi2)
+  ) {
     sig <- "significantly"
     if (performance$p_Chi2 > 0.05) {
       sig <- "not significantly"

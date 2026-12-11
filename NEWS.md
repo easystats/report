@@ -2,6 +2,10 @@
 
 Bug fixes
 
+* `report()` now reports `lavaan` models. It no longer prints "Support for lavaan not fully implemented yet". New methods `report_model()`, `report_parameters()` and `report_text()` describe the estimator, the sample size, the numbers of latent variables, loadings, regressions and covariances, and each loading, regression and covariance with its estimate, confidence interval, z value and p-value. Parameters fixed by the model specification are reported as fixed (#293).
+
+* The performance text of `lavaan` models lists all indices that suggest a satisfactory or a poor fit in one sentence, instead of repeating the chi-squared sentence once per index. `report_performance()` no longer fails for saturated `lavaan` models, which have no chi-squared p-value, and reuses the table it receives (#293).
+
 * `report()` now supports `afex_aov` models from the afex package. It reports the ANOVA table stored in the model, which `print()` shows, and names its sphericity correction. ANOVA reports include the denominator degrees of freedom when the table stores them as `df_error`, e.g. for `afex` and `lmerTest` tables (#147, #425).
 
 * `report()` now supports `ARTool::art()` models and reports the ANOVA of the aligned rank transformed data. Reports of ARTool `anova()` tables name the aligned rank transform, include the residual degrees of freedom, and use the term names for models with `Error()` terms. Terms listed more than once, in several error strata or with `anova(all.rows = TRUE)`, get the stratum or the aligned term in their name (#337).
