@@ -51,6 +51,8 @@ Bug fixes
 * Fixed duplicated report text for data frames grouped by multiple variables.
 New features
 
+* New `as_latex()` and `print_latex()` convert report text to LaTeX. They escape special characters such as `%`, write `R2`, `~`, `<` and negative numbers as math, and convert list items to an `itemize` environment (#105).
+
 * `report()` supports `TukeyHSD()` results, including mean differences, simultaneous confidence intervals, and Tukey-adjusted p-values (#259).
 
 # report 0.6.4
