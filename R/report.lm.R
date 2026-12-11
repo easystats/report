@@ -80,6 +80,7 @@ report_effectsize.lm <- function(x, effectsize_method = "refit", ...) {
     method = effectsize_method,
     ...
   ))
+  effect_table <- .match_effectsize_names(effect_table, x)
   method <- .text_standardize(effect_table)
   estimate <- names(effect_table)[effectsize::is_effectsize_name(names(
     effect_table
@@ -900,4 +901,27 @@ report_text.lm <- function(x, table = NULL, ...) {
     estimate <- grep(candidates, names(table), value = TRUE)[1]
   }
   estimate
+}
+
+
+# Standardizing the data before refitting turns terms such as `factor(cyl)` into
+# factors of standardized values, so effectsize names the coefficients
+# `factor(cyl)-0.105`. Restore the names of the model coefficients, which have
+# the same order, so the effect sizes merge with the parameters table.
+.match_effectsize_names <- function(effect_table, model) {
+  if ("Component" %in% colnames(effect_table)) {
+    return(effect_table)
+  }
+  model_names <- tryCatch(
+    insight::get_parameters(model)$Parameter,
+    error = function(e) NULL
+  )
+  if (
+    !is.null(model_names) &&
+      length(model_names) == nrow(effect_table) &&
+      !all(effect_table$Parameter %in% model_names)
+  ) {
+    effect_table$Parameter <- model_names
+  }
+  effect_table
 }

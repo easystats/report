@@ -96,3 +96,16 @@ test_that("report_table methods work correctly", {
   # Test print (should not error)
   expect_output(print(result))
 })
+
+test_that("report_table() aligns standardized coefficients of inline factors (#4)", {
+  model <- lm(mpg ~ wt + factor(cyl), data = mtcars)
+  tab <- as.data.frame(report_table(model))
+  idx <- grepl("cyl", tab$Parameter, fixed = TRUE)
+  expect_identical(sum(idx), 2L)
+  expect_true(all(!is.na(tab$Std_Coefficient[idx])))
+  expect_equal(
+    tab$Std_Coefficient[idx],
+    unname(coef(lm(mpg ~ wt + factor(cyl), data = datawizard::standardize(mtcars, select = c("mpg", "wt"))))[3:4]),
+    tolerance = 1e-6
+  )
+})
