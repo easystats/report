@@ -2,6 +2,8 @@
 
 Bug fixes
 
+* `report()` now supports `geepack::geeglm()` models. The text names generalized estimating equations as the estimation method, the clustering variable and the working correlation structure, and no longer calls the model a mixed model (#233).
+
 * `report()` for `mcnemar.test()`, `binom.test()`, `fligner.test()` and `mantelhaen.test()` results now stops with an error naming the unsupported test instead of failing with "object 'out' not found".
 
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
