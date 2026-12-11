@@ -145,8 +145,12 @@ as.data.frame.report <- function(x, ...) {
 #'
 #' @export
 as.report <- function(text, table = NULL, plot = NULL, ...) {
+  text <- .translate_report_text(text)
   class(text) <- unique(c("report", class(text)))
   attributes(text) <- c(attributes(text), list(...))
+  if (!is.null(attr(text, "summary"))) {
+    attr(text, "summary") <- .translate_report_text(attr(text, "summary"))
+  }
 
   if (!is.null(table)) {
     attr(text, "table") <- table

@@ -1,5 +1,9 @@
 # report (devel)
 
+New features
+
+* `report()` and `report_text()` can replace English phrases with another language via `options(report_translations = c("English phrase" = "replacement"))` or `options(report_language = "de")`. `report_translations()` returns the built-in dictionary. Translation substitutes whole phrases and does not adapt grammar (#22).
+
 Bug fixes
 
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
