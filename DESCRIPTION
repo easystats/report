@@ -85,6 +85,7 @@ Suggests:
     Formula,
     rmarkdown,
     rstanarm,
+    see,
     betareg,
     survey,
     survival,
