@@ -4,6 +4,12 @@ Bug fixes
 
 * `report()` now supports `ARTool::art()` models and reports the ANOVA of the aligned rank transformed data. Reports of ARTool `anova()` tables name the aligned rank transform, include the residual degrees of freedom, and use the term names for models with `Error()` terms. Terms listed more than once, in several error strata or with `anova(all.rows = TRUE)`, get the stratum or the aligned term in their name (#337).
 
+* `report()` now supports `mediation::mediate()` objects. The text reports the ACME, the ADE, the total effect and the proportion mediated with intervals at the confidence level of the model. For nonlinear outcome models and treatment-mediator interactions, it reports the averages over the control and treated conditions (#485).
+
+* `report()` now supports `geepack::geeglm()` models. The text names generalized estimating equations as the estimation method, the clustering variable and the working correlation structure, and no longer calls the model a mixed model (#233).
+
+* `report()` for `mcnemar.test()`, `binom.test()`, `fligner.test()` and `mantelhaen.test()` results now stops with an error naming the unsupported test instead of failing with "object 'out' not found".
+
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
 
 * `report()` labels exponentiated coefficients as `OR` (logit link), `RR` or `IRR` (log link), and their standardized versions as `Std. OR`, `Std. RR` or `Std. IRR`, instead of `beta` when `exponentiate = TRUE` (#182).
@@ -52,6 +58,8 @@ Bug fixes
 
 * Fixed duplicated report text for data frames grouped by multiple variables.
 New features
+
+* `report()` names the type of sums of squares in ANOVA reports, for example "The Type III ANOVA suggests that:", using the type returned by `parameters::model_parameters()` (#159).
 
 * `report()` supports `TukeyHSD()` results, including mean differences, simultaneous confidence intervals, and Tukey-adjusted p-values (#259).
 

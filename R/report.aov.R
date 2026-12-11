@@ -370,6 +370,12 @@ report_model.aov <- function(x, table = NULL, ...) {
 
   if (inherits(x, "anova.art")) {
     model_text <- paste(model_text, "of aligned rank transformed data")
+  } else {
+    # sums of squares type, e.g. "Type III ANOVA"
+    ss_type <- .anova_ss_type(x)
+    if (!is.null(ss_type)) {
+      model_text <- paste("Type", ss_type, model_text)
+    }
   }
 
   if (inherits(x, "anova")) {
@@ -391,6 +397,21 @@ report_model.anova <- report_model.aov
 
 #' @export
 report_model.aovlist <- report_model.aov
+
+# Sums of squares type from parameters, as "I", "II" or "III"; NULL if unknown
+.anova_ss_type <- function(x) {
+  type <- tryCatch(
+    attr(
+      parameters::model_parameters(x, verbose = FALSE),
+      "anova_type",
+      exact = TRUE
+    ),
+    error = function(e) NULL
+  )
+  if (length(type) == 1L && type %in% 1:3) {
+    c("I", "II", "III")[type]
+  }
+}
 
 
 # report_info ------------------------------------------------------------

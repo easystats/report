@@ -68,9 +68,11 @@ Suggests:
     BayesFactor,
     ARTool,
     brms,
+    car,
     collapse,
     GLMMadaptive,
     glmmTMB,
+    geepack,
     ivreg,
     knitr,
     lavaan,
@@ -86,6 +88,7 @@ Suggests:
     modelbased (>= 0.9.0),
     emmeans,
     marginaleffects (>= 0.25.0),
+    mediation,
     RcppEigen,
     BH,
     testthat (>= 3.2.1)
@@ -128,11 +131,13 @@ Collate:
     'report.default.R'
     'report.estimate_contrasts.R'
     'report.factor.R'
+    'report.geeglm.R'
     'report.glm.R'
     'report.glmmTMB.R'
     'report.ivreg.R'
     'report.lavaan.R'
     'report.lme.R'
+    'report.mediate.R'
     'report.numeric.R'
     'report.sessionInfo.R'
     'report.survreg.R'

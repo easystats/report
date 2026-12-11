@@ -95,6 +95,7 @@ reference:
           - report.htest
           - report.lavaan
           - report.lm
+          - report.mediate
           - report.stanreg
           - report.test_performance
           - report.TukeyHSD
