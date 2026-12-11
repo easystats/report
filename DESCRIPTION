@@ -83,6 +83,7 @@ Suggests:
     nlme,
     dplyr,
     Formula,
+    psych,
     rmarkdown,
     rstanarm,
     betareg,
@@ -144,6 +145,7 @@ Collate:
     'report.lme.R'
     'report.mediate.R'
     'report.numeric.R'
+    'report.psych.R'
     'report.sessionInfo.R'
     'report.survreg.R'
     'report.test_performance.R'
