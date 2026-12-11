@@ -2,6 +2,8 @@
 
 Bug fixes
 
+* `report()` adds `(approximate)` to the label of the effect size of a t-test when *effectsize* computed it from the test statistic because the data of the test could not be retrieved, for example for a formula test that is called inside a function (#184). `report_effectsize()` stores this in the `approximate` attribute. The documentation of `report.htest()` describes how to obtain the exact effect size.
+
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
 
 * `report()` labels exponentiated coefficients as `OR` (logit link), `RR` or `IRR` (log link), and their standardized versions as `Std. OR`, `Std. RR` or `Std. IRR`, instead of `beta` when `exponentiate = TRUE` (#182).
