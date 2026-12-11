@@ -205,6 +205,10 @@
 
 ## New features
 
+* The text objects of the package, e.g. from `report()` and `report_text()`,
+  have `knit_print()` methods. In R Markdown and Quarto documents, they
+  render as Markdown without the chunk option `results = "asis"` (#17).
+
 * `report_ai()`: add support for `glm`, `merMod` (`lme4`), and `glmmTMB` model classes.
 
 * `report_ai()`: `## Model` section now includes a CI / degrees-of-freedom estimation line (e.g., `Inference: 95% CI [Satterthwaite df]`) when the information is available from `parameters::model_parameters()`.
