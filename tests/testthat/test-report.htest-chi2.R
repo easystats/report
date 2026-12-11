@@ -109,3 +109,20 @@ test_that("report.htest-chi2 for given probabilities", {
     report(x)
   )
 })
+
+test_that("report.htest - unsupported tests raise an informative error", {
+  tests <- list(
+    oneway.test(count ~ spray, data = InsectSprays),
+    prop.trend.test(c(83, 90, 129, 70), c(86, 93, 136, 82)),
+    fligner.test(count ~ spray, data = InsectSprays),
+    mantelhaen.test(UCBAdmissions)
+  )
+  for (x in tests) {
+    err <- tryCatch(suppressMessages(report(x)), error = conditionMessage)
+    expect_match(
+      gsub("[[:space:]]+", " ", err),
+      paste0("The test `", x$method, "` is not yet supported"),
+      fixed = TRUE
+    )
+  }
+})
