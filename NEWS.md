@@ -2,6 +2,8 @@
 
 Bug fixes
 
+* `report()` for ANOVA models obtains effect sizes from `parameters::model_parameters()` and gains the argument `es_type` (`"eta"`, `"omega"` or `"epsilon"`). Non-partial omega squared was labelled "Epsilon2" and is now labelled "Omega2" (#108).
+
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
 
 * `report()` labels exponentiated coefficients as `OR` (logit link), `RR` or `IRR` (log link), and their standardized versions as `Std. OR`, `Std. RR` or `Std. IRR`, instead of `beta` when `exponentiate = TRUE` (#182).

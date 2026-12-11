@@ -4,6 +4,12 @@
 #'
 #' @param x Object of class `aov`, `anova` or `aovlist`.
 #' @param include_intercept	Set to `TRUE` to include the intercept (relevant for type-3 ANOVA tables).
+#' @param es_type Effect size to report: `"eta"` (default), `"omega"` or
+#'   `"epsilon"`. The effect sizes are obtained from
+#'   [parameters::model_parameters()]. Further arguments of
+#'   [parameters::model_parameters()] such as `partial`, `generalized` and `ci`
+#'   are passed on. Effect sizes of `aovlist` objects are computed with
+#'   [effectsize::effectsize()].
 #' @inheritParams report
 #' @inheritParams report.htest
 #' @inherit report return seealso
@@ -18,6 +24,9 @@
 #' summary(r)
 #' as.data.frame(r)
 #' summary(as.data.frame(r))
+#'
+#' # Omega squared instead of eta squared
+#' report(model, es_type = "omega", partial = FALSE)
 #' @return An object of class [report()].
 #' @export
 report.aov <- function(x, ...) {
@@ -39,12 +48,18 @@ report.aovlist <- report.aov
 #' @rdname report.aov
 #' @inheritParams report.lm
 #' @export
-report_effectsize.aov <- function(x, include_intercept = FALSE, ...) {
-  results_table <- suppressMessages(effectsize::effectsize(
+report_effectsize.aov <- function(
+  x,
+  include_intercept = FALSE,
+  es_type = NULL,
+  ...
+) {
+  results_table <- .effectsize_table_aov(
     x,
     include_intercept = include_intercept,
+    es_type = es_type,
     ...
-  ))
+  )
   estimate <- names(results_table)[effectsize::is_effectsize_name(names(
     results_table
   ))]
@@ -88,7 +103,7 @@ report_effectsize.aov <- function(x, include_intercept = FALSE, ...) {
       insight::format_value(results_table[[estimate]])
     ),
     Omega2 = paste0(
-      "Epsilon2 = ",
+      "Omega2 = ",
       insight::format_value(results_table[[estimate]])
     ),
     Epsilon2_partial = paste0(
@@ -134,6 +149,59 @@ report_effectsize.aov <- function(x, include_intercept = FALSE, ...) {
   )
 }
 
+# Effect sizes are obtained from `parameters::model_parameters()`, which
+# computes them with the effectsize package. Returns a table with the columns
+# Parameter, the effect size, CI, CI_low and CI_high.
+.effectsize_table_aov <- function(
+  x,
+  include_intercept = FALSE,
+  es_type = NULL,
+  ...
+) {
+  dots <- list(...)
+  # `type` selects the effect size in effectsize::effectsize()
+  if (is.null(es_type) && isTRUE(dots$type %in% c("eta", "omega", "epsilon"))) {
+    es_type <- dots$type
+  }
+  es_type <- if (is.null(es_type)) "eta" else match.arg(
+    es_type,
+    c("eta", "omega", "epsilon")
+  )
+  # parameters does not support effect sizes for the strata of aovlist objects
+  if (inherits(x, "aovlist")) {
+    return(suppressMessages(effectsize::effectsize(
+      x,
+      include_intercept = include_intercept,
+      type = es_type,
+      ...
+    )))
+  }
+
+  mp_args <- c(
+    list(
+      x,
+      es_type = es_type,
+      ci = if (is.null(dots$ci)) 0.95 else dots$ci,
+      include_intercept = include_intercept,
+      verbose = FALSE
+    ),
+    dots[intersect(names(dots), c("partial", "generalized", "alternative"))]
+  )
+  params <- suppressMessages(do.call(parameters::model_parameters, mp_args))
+  estimate <- names(params)[effectsize::is_effectsize_name(names(params))]
+  ci_low <- grep("_CI_low$", names(params), value = TRUE)
+  ci_high <- grep("_CI_high$", names(params), value = TRUE)
+  out <- data.frame(
+    Parameter = params$Parameter,
+    params[[estimate]],
+    CI = attr(params, "ci"),
+    CI_low = params[[ci_low]],
+    CI_high = params[[ci_high]]
+  )
+  names(out)[2] <- estimate
+  out[!is.na(out[[estimate]]), , drop = FALSE]
+}
+
 #' @export
 report_effectsize.anova <- report_effectsize.aov
 
@@ -144,8 +212,18 @@ report_effectsize.aovlist <- report_effectsize.aov
 
 #' @rdname report.aov
 #' @export
-report_table.aov <- function(x, include_intercept = FALSE, ...) {
-  effsize <- report_effectsize(x, include_intercept = include_intercept, ...)
+report_table.aov <- function(
+  x,
+  include_intercept = FALSE,
+  es_type = NULL,
+  ...
+) {
+  effsize <- report_effectsize(
+    x,
+    include_intercept = include_intercept,
+    es_type = es_type,
+    ...
+  )
   effsize_table <- attributes(effsize)$table
   params <- parameters::model_parameters(x, ...)
 
