@@ -145,6 +145,7 @@ Collate:
     'report.mediate.R'
     'report.numeric.R'
     'report.sessionInfo.R'
+    'report.survfit.R'
     'report.survreg.R'
     'report.test_performance.R'
     'report.zeroinfl.R'
