@@ -1,9 +1,5 @@
 # report (devel)
 
-New features
-
-* The text objects of the package, e.g. from `report()` and `report_text()`, have `knit_print()` methods. In R Markdown and Quarto documents, they render as Markdown without the chunk option `results = "asis"` (#17).
-
 Bug fixes
 
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
@@ -54,6 +50,8 @@ Bug fixes
 
 * Fixed duplicated report text for data frames grouped by multiple variables.
 New features
+
+* The text objects of the package, e.g. from `report()` and `report_text()`, have `knit_print()` methods. In R Markdown and Quarto documents, they render as Markdown without the chunk option `results = "asis"` (#17).
 
 * `report()` supports `TukeyHSD()` results, including mean differences, simultaneous confidence intervals, and Tukey-adjusted p-values (#259).
 
