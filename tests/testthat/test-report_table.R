@@ -96,3 +96,29 @@ test_that("report_table methods work correctly", {
   # Test print (should not error)
   expect_output(print(result))
 })
+
+test_that("print.report_table styles", {
+  table <- report_table(lm(Sepal.Length ~ Petal.Length + Species, data = iris))
+  default <- capture.output(print(table))
+  apa <- capture.output(print(table, style = "apa"))
+
+  # default output keeps vertical lines
+  expect_identical(default, capture.output(print(table, style = "default")))
+  expect_true(any(grepl("|", default, fixed = TRUE)))
+
+  # apa output has no vertical lines and a rule above the fit indices
+  expect_false(any(grepl("|", apa, fixed = TRUE)))
+  rules <- which(grepl("^-+$", apa))
+  expect_gte(length(rules), 2L)
+  expect_match(apa[rules[1] + 5L], "^-+$")
+
+  # explicit arguments override the style
+  expect_true(any(grepl("|", capture.output(print(table, style = "apa", sep = " | ")), fixed = TRUE)))
+
+  # option sets the default and invalid styles fail
+  withr::with_options(
+    list(report_table_style = "apa"),
+    expect_identical(capture.output(print(table)), apa)
+  )
+  expect_error(print(table, style = "unknown"))
+})

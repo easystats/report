@@ -1,5 +1,9 @@
 # report (devel)
 
+New features
+
+* `print()` for `report_table` objects gains `style`. `style = "apa"` prints tables without vertical lines and with a horizontal rule above the fit indices. The option `report_table_style` sets the default (#65).
+
 Bug fixes
 
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
