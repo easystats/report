@@ -84,6 +84,7 @@ Suggests:
     dplyr,
     Formula,
     rmarkdown,
+    rstatix,
     rstanarm,
     betareg,
     survey,
@@ -144,6 +145,7 @@ Collate:
     'report.lme.R'
     'report.mediate.R'
     'report.numeric.R'
+    'report.rstatix_test.R'
     'report.sessionInfo.R'
     'report.survreg.R'
     'report.test_performance.R'
