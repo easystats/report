@@ -143,29 +143,11 @@ chi2_type <- function(x) {
 # report_parameters ----------------------------
 
 .report_parameters_chi2 <- function(table, stats, effsize, ...) {
-  if (is.null(attributes(effsize)$interpretation)) {
-    and <- ""
-  } else {
-    and <- paste0(", and ", attributes(effsize)$interpretation)
-  }
+  sig <- .sig_and(table$p, attributes(effsize)$interpretation)
 
-  text_full <- paste0(
-    "statistically ",
-    effectsize::interpret_p(table$p, rules = "default"),
-    and,
-    " (",
-    stats,
-    ")"
-  )
+  text_full <- trimws(paste0(sig, " (", stats, ")"))
 
-  text_short <- paste0(
-    "statistically ",
-    effectsize::interpret_p(table$p, rules = "default"),
-    and,
-    " (",
-    summary(stats),
-    ")"
-  )
+  text_short <- trimws(paste0(sig, " (", summary(stats), ")"))
 
   list(text_short = text_short, text_full = text_full)
 }

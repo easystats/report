@@ -116,20 +116,14 @@
 
 .report_parameters_friedman <- function(table, stats, effsize, ...) {
   text_full <- paste0(
-    "statistically ",
-    effectsize::interpret_p(table$p, rules = "default"),
-    ", and in ",
-    attributes(effsize)$interpretation,
+    .sig_and(table$p, paste0("in ", attributes(effsize)$interpretation)),
     " (",
     stats,
     ")"
   )
 
   text_short <- paste0(
-    "statistically ",
-    effectsize::interpret_p(table$p, rules = "default"),
-    ", and in ",
-    attributes(effsize)$interpretation,
+    .sig_and(table$p, paste0("in ", attributes(effsize)$interpretation)),
     " (",
     summary(stats),
     ")"

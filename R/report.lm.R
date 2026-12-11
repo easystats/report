@@ -503,6 +503,15 @@ report_parameters.lm <- function(
     effectsize::interpret_direction(.coefficient_direction(params, x))
   )
 
+  # Without significance wording, the sentence only gives the direction
+  if (!.interpret_p_enabled()) {
+    params_text <- sub(
+      " is (not )?statistically (non-)?significant and ",
+      " is ",
+      params_text
+    )
+  }
+
   # Effect size
   # if(include_effectsize){
   #   params_text <- paste0(params_text,  " and ", attributes(effsize)$interpretation)
