@@ -2,6 +2,8 @@
 
 Bug fixes
 
+* `report()` for linear models and `estimate_contrasts` objects writes "not statistically significant" instead of "statistically non-significant" (#158).
+
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
 
 * `report()` labels exponentiated coefficients as `OR` (logit link), `RR` or `IRR` (log link), and their standardized versions as `Std. OR`, `Std. RR` or `Std. IRR`, instead of `beta` when `exponentiate = TRUE` (#182).

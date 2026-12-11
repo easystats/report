@@ -61,10 +61,10 @@ test_that("glmmTMB duplication fix - parameters are deduplicated", {
     )
   )
 
-  # Verify it's marked as non-significant and negative as expected
+  # Verify it is marked as not significant and negative as expected
   expect_true(
     grepl(
-      "statistically non-significant and negative",
+      "not statistically significant and negative",
       params_text,
       fixed = TRUE
     ),
