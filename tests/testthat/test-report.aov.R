@@ -106,3 +106,20 @@ test_that("report.aov", {
     suppressWarnings(report(aov(wt ~ cyl + Error(gear), data = mtcars)))
   )
 })
+
+test_that("report.aov takes effect sizes from parameters and supports es_type (#108)", {
+  model <- aov(Sepal.Length ~ Species * Petal.Width, data = iris)
+  es <- effectsize::omega_squared(model, partial = FALSE)
+  r <- report(model, es_type = "omega", partial = FALSE)
+  tab <- as.data.frame(r)
+  expect_equal(tab$Omega2[1:3], es$Omega2, tolerance = 1e-6)
+  expect_match(as.character(r), "Omega2 =", fixed = TRUE)
+  expect_no_match(as.character(r), "Epsilon2", fixed = TRUE)
+  expect_match(
+    as.character(report(model, es_type = "epsilon")),
+    "Epsilon2 (partial) =",
+    fixed = TRUE
+  )
+  # default output is unchanged
+  expect_match(as.character(report(model)), "Eta2 (partial) =", fixed = TRUE)
+})
