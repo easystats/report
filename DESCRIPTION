@@ -75,6 +75,7 @@ Suggests:
     glmmTMB,
     geepack,
     ivreg,
+    ggeffects,
     knitr,
     lavaan,
     lme4,
