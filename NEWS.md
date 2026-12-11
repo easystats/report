@@ -1,5 +1,9 @@
 # report (devel)
 
+New features
+
+* `report()` supports `vegan::adonis2()` (PERMANOVA) and `vegan::anosim()` objects (#71).
+
 Bug fixes
 
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.

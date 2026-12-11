@@ -87,7 +87,8 @@ Suggests:
     marginaleffects (>= 0.25.0),
     RcppEigen,
     BH,
-    testthat (>= 3.2.1)
+    testthat (>= 3.2.1),
+    vegan
 VignetteBuilder:
     knitr
 Encoding: UTF-8
