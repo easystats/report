@@ -1,5 +1,9 @@
 # report (devel)
 
+New features
+
+* `report_performance()` and `report_text()` for linear models gain the argument `include_sigma`. `include_sigma = TRUE` adds the residual standard deviation (sigma) to the text as a value without interpretation (#100).
+
 Bug fixes
 
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.

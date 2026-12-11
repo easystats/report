@@ -40,7 +40,7 @@
 
 \method{report_model}{lm}(x, table = NULL, ...)
 
-\method{report_performance}{lm}(x, table = NULL, ...)
+\method{report_performance}{lm}(x, table = NULL, include_sigma = FALSE, ...)
 
 \method{report_info}{lm}(
   x,
@@ -71,6 +71,10 @@ indices (standardized coefficients, etc.).}
 indices for Bayesian models (ESS, Rhat).}
 
 \item{include_intercept}{If \code{FALSE}, won't include the intercept.}
+
+\item{include_sigma}{If \code{TRUE}, adds the residual standard deviation (sigma)
+to the performance text of linear models, as a value without
+interpretation. Defaults to \code{FALSE}.}
 
 \item{effectsize}{Provide the output of \code{report_effectsize()} to avoid
 its re-computation.}

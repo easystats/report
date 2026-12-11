@@ -7,6 +7,9 @@
 #'   indices (standardized coefficients, etc.).
 #' @param include_diagnostic If `FALSE`, won't include diagnostic related
 #'   indices for Bayesian models (ESS, Rhat).
+#' @param include_sigma If `TRUE`, adds the residual standard deviation (sigma)
+#'   to the performance text of linear models, as a value without
+#'   interpretation. Defaults to `FALSE`.
 #' @param include_intercept If `FALSE`, won't include the intercept.
 #' @param effectsize_method See documentation for
 #'   [effectsize::effectsize()].
@@ -704,11 +707,26 @@ report_model.lm <- function(x, table = NULL, ...) {
 }
 
 
+# Append a sentence to a text that may or may not end with a period.
+.append_sentence <- function(text, sentence) {
+  text <- trimws(text)
+  if (!nzchar(text)) {
+    return(sentence)
+  }
+  paste0(text, if (grepl("[.!?]$", text)) " " else ". ", sentence)
+}
+
+
 # report_info ------------------------------------------------------------
 
 #' @rdname report.lm
 #' @export
-report_performance.lm <- function(x, table = NULL, ...) {
+report_performance.lm <- function(
+  x,
+  table = NULL,
+  include_sigma = FALSE,
+  ...
+) {
   if (is.null(table) || is.null(attributes(table)$performance)) {
     perf_table <- report_table(x, ...)
   } else {
@@ -721,7 +739,27 @@ report_performance.lm <- function(x, table = NULL, ...) {
     return(as.report_performance("", summary = ""))
   }
 
-  out <- .text_r2(x, info = insight::model_info(x), performance)
+  info <- insight::model_info(x)
+  out <- .text_r2(x, info = info, performance)
+
+  # Residual standard deviation, reported as is. Only for models with a
+  # Gaussian residual term, where sigma is estimated.
+  sigma <- performance$Sigma
+  if (
+    isTRUE(include_sigma) &&
+      isTRUE(info$is_linear) &&
+      length(sigma) == 1L &&
+      !is.na(sigma)
+  ) {
+    text_sigma <- paste0(
+      "The residual standard deviation (sigma) is ",
+      insight::format_value(sigma),
+      "."
+    )
+    out$text_full <- .append_sentence(out$text_full, text_sigma)
+    out$text <- .append_sentence(out$text, text_sigma)
+  }
+
   as.report_performance(out$text_full, summary = out$text)
 }
 
