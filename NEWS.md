@@ -132,6 +132,8 @@
   terms such as `factor(cyl)` to their parameters, so they are no longer printed
   in separate rows without a parameter name (#4).
 
+* `report()` for `mgcv::gam()` models reports smooth terms with their F statistic and effective degrees of freedom instead of `NA` text, and reports the t statistics of the parametric terms (#255).
+
 * `report()` keeps `OR`, `RR`, and `IRR` labels when the parameter table's
   `Component` column is entirely `NA` (#182).
 
