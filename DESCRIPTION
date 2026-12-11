@@ -85,6 +85,7 @@ Suggests:
     Formula,
     rmarkdown,
     rstanarm,
+    betareg,
     survey,
     survival,
     modelbased (>= 0.9.0),
@@ -123,6 +124,7 @@ Collate:
     'report.afex_aov.R'
     'report.art.R'
     'report.bayesfactor_models.R'
+    'report.betareg.R'
     'report.lme4.R'
     'report.stanreg.R'
     'report.brmsfit.R'
