@@ -75,6 +75,7 @@ Suggests:
     glmmTMB,
     geepack,
     ivreg,
+    lfe,
     knitr,
     lavaan,
     lme4,
@@ -136,6 +137,7 @@ Collate:
     'report.default.R'
     'report.estimate_contrasts.R'
     'report.factor.R'
+    'report.felm.R'
     'report.geeglm.R'
     'report.glm.R'
     'report.glmmTMB.R'
