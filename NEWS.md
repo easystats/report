@@ -51,6 +51,8 @@ Bug fixes
 * Fixed duplicated report text for data frames grouped by multiple variables.
 New features
 
+* The print method of `report_table()` objects has new arguments `format` (`"text"`, `"markdown"`, `"html"`, `"latex"`) and `layout` (`"horizontal"`, `"vertical"`). New `print_md()`, `print_html()` and `knit_print()` methods return the table as Markdown, HTML or in the format of the R Markdown or Quarto document. Previously, `print(x, format = "markdown")` printed the table on one line and `format = "html"` failed (#101).
+
 * `report()` supports `TukeyHSD()` results, including mean differences, simultaneous confidence intervals, and Tukey-adjusted p-values (#259).
 
 # report 0.6.4
