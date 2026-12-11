@@ -11,7 +11,7 @@
 \alias{report_text.aov}
 \title{Reporting ANOVAs}
 \usage{
-\method{report}{aov}(x, ...)
+\method{report}{aov}(x, include_contrasts = FALSE, ...)
 
 \method{report_effectsize}{aov}(x, include_intercept = FALSE, ...)
 
@@ -21,14 +21,18 @@
 
 \method{report_parameters}{aov}(x, ...)
 
-\method{report_model}{aov}(x, table = NULL, ...)
+\method{report_model}{aov}(x, table = NULL, include_contrasts = FALSE, ...)
 
 \method{report_info}{aov}(x, effectsize = NULL, ...)
 
-\method{report_text}{aov}(x, table = NULL, ...)
+\method{report_text}{aov}(x, table = NULL, include_contrasts = FALSE, ...)
 }
 \arguments{
 \item{x}{Object of class \code{aov}, \code{anova} or \code{aovlist}.}
+
+\item{include_contrasts}{Set to \code{TRUE} to name the contrast coding of the
+factors in the model description, e.g., \code{contrasts: Species = contr.sum}.
+Only available for \code{aov} and \code{aovlist} objects, which store the contrasts.}
 
 \item{...}{Arguments passed to or from other methods.}
 

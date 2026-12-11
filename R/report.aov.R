@@ -4,6 +4,9 @@
 #'
 #' @param x Object of class `aov`, `anova` or `aovlist`.
 #' @param include_intercept	Set to `TRUE` to include the intercept (relevant for type-3 ANOVA tables).
+#' @param include_contrasts Set to `TRUE` to name the contrast coding of the
+#'   factors in the model description, e.g., `contrasts: Species = contr.sum`.
+#'   Only available for `aov` and `aovlist` objects, which store the contrasts.
 #' @inheritParams report
 #' @inheritParams report.htest
 #' @inherit report return seealso
@@ -20,9 +23,14 @@
 #' summary(as.data.frame(r))
 #' @return An object of class [report()].
 #' @export
-report.aov <- function(x, ...) {
+report.aov <- function(x, include_contrasts = FALSE, ...) {
   results_table <- report_table(x, ...)
-  result_text <- report_text(x, table = results_table, ...)
+  result_text <- report_text(
+    x,
+    table = results_table,
+    include_contrasts = include_contrasts,
+    ...
+  )
 
   as.report(result_text, table = results_table, ...)
 }
@@ -357,7 +365,7 @@ report_parameters.aovlist <- report_parameters.aov
 
 #' @rdname report.aov
 #' @export
-report_model.aov <- function(x, table = NULL, ...) {
+report_model.aov <- function(x, table = NULL, include_contrasts = FALSE, ...) {
   if (is.null(table)) {
     table <- report_table(x, ...)
   }
@@ -395,6 +403,12 @@ report_model.aov <- function(x, table = NULL, ...) {
       format_formula(x),
       ")"
     )
+    if (isTRUE(include_contrasts)) {
+      contr <- .anova_contrasts(x)
+      if (!is.null(contr)) {
+        text_full <- paste0(sub("[)]$", "", text_full), "; contrasts: ", contr, ")")
+      }
+    }
   }
 
   as.report_model(text_full, summary = model_text)
@@ -405,6 +419,24 @@ report_model.anova <- report_model.aov
 
 #' @export
 report_model.aovlist <- report_model.aov
+
+# Contrast coding of the factors, e.g. "Species = contr.sum"; NULL if unknown
+.anova_contrasts <- function(x) {
+  contr <- if (inherits(x, "aovlist")) {
+    attr(x, "contrasts", exact = TRUE)
+  } else {
+    x[["contrasts"]]
+  }
+  if (length(contr) == 0L) {
+    return(NULL)
+  }
+  coding <- vapply(
+    contr,
+    function(i) if (is.character(i)) i[1] else "user-defined",
+    character(1)
+  )
+  paste(names(contr), coding, sep = " = ", collapse = ", ")
+}
 
 # Sums of squares type from parameters, as "I", "II" or "III"; NULL if unknown
 .anova_ss_type <- function(x) {
@@ -445,10 +477,15 @@ report_info.aovlist <- report_info.aov
 
 #' @rdname report.aov
 #' @export
-report_text.aov <- function(x, table = NULL, ...) {
+report_text.aov <- function(x, table = NULL, include_contrasts = FALSE, ...) {
   params <- report_parameters(x, table = table, ...)
   table <- attributes(params)$table
-  model <- report_model(x, table = table, ...)
+  model <- report_model(
+    x,
+    table = table,
+    include_contrasts = include_contrasts,
+    ...
+  )
   info <- report_info(x, effectsize = attributes(params)$effectsize, ...)
 
   text_full <- paste0(
