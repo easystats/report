@@ -327,3 +327,30 @@ test_that("report_sample, print vertical", {
   out <- report_sample(iris_grp, select = 1:3)
   expect_snapshot(variant = "windows", print(out, layout = "vertical"))
 })
+
+test_that("report_sample detail_indices = FALSE moves the indices to the caption (#411)", {
+  x <- report_sample(
+    iris,
+    select = c("Sepal.Length", "Petal.Length", "Species"),
+    detail_indices = FALSE
+  )
+  expect_identical(
+    x$Variable,
+    c("Sepal.Length", "Petal.Length", "Species [setosa]", "Species [versicolor]", "Species [virginica]")
+  )
+  expect_identical(
+    attributes(x)$indices,
+    "Mean (SD) for numeric variables, % for levels of categorical variables"
+  )
+  expect_match(
+    capture.output(print_md(x))[1],
+    "Mean (SD) for numeric variables",
+    fixed = TRUE
+  )
+  x <- report_sample(iris, select = "Sepal.Length", centrality = "median", detail_indices = FALSE)
+  expect_identical(attributes(x)$indices, "Median (MAD) for numeric variables")
+
+  x <- report_sample(iris, select = c("Sepal.Length", "Species"))
+  expect_identical(x$Variable[1], "Mean Sepal.Length (SD)")
+  expect_null(attributes(x)$indices)
+})
