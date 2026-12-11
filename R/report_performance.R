@@ -274,7 +274,9 @@ print.report_performance <- print.report_text
   ) {
     text_satisfactory <- paste0(
       "The ",
-      perf_table[perf_table$Interpretation == "satisfactory", "Text"],
+      datawizard::text_concatenate(
+        perf_table[perf_table$Interpretation == "satisfactory", "Text"]
+      ),
       ifelse(
         length(perf_table[
           perf_table$Interpretation == "satisfactory",
@@ -294,7 +296,9 @@ print.report_performance <- print.report_text
   if (length(perf_table[perf_table$Interpretation == "poor", "Text"]) >= 1) {
     text_poor <- paste0(
       "The ",
-      perf_table[perf_table$Interpretation == "poor", "Text"],
+      datawizard::text_concatenate(
+        perf_table[perf_table$Interpretation == "poor", "Text"]
+      ),
       ifelse(
         length(perf_table[perf_table$Interpretation == "poor", "Text"]) > 1,
         " suggest",
