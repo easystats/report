@@ -58,6 +58,10 @@
 
 ## Changes
 
+* The text objects of the package, e.g. from `report()` and `report_text()`,
+  have `knit_print()` methods. In R Markdown and Quarto documents, they
+  render as Markdown without the chunk option `results = "asis"` (#17).
+
 * New `print_md()` and `print_html()` methods for the objects returned by
   `report()`, `report_text()`, `report_parameters()` and other text elements.
   They return Markdown or HTML for use in R Markdown and Quarto documents (#91).
@@ -204,10 +208,6 @@
 # report 0.6.4
 
 ## New features
-
-* The text objects of the package, e.g. from `report()` and `report_text()`,
-  have `knit_print()` methods. In R Markdown and Quarto documents, they
-  render as Markdown without the chunk option `results = "asis"` (#17).
 
 * `report_ai()`: add support for `glm`, `merMod` (`lme4`), and `glmmTMB` model classes.
 
