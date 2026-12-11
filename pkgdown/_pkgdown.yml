@@ -87,6 +87,7 @@ reference:
       desc: |
           Helper functions for reporting of statistical objects
       contents:
+          - report.afex_aov
           - report.aov
           - report.art
           - report.bayesfactor_models

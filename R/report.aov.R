@@ -368,6 +368,14 @@ report_model.aov <- function(x, table = NULL, ...) {
     model_text <- "ANOVA"
   }
 
+  # anova() tables from afex store the sphericity correction
+  correction <- attr(x, "correction", exact = TRUE)
+  if (identical(correction, "GG")) {
+    model_text <- paste0(model_text, " with Greenhouse-Geisser correction")
+  } else if (identical(correction, "HF")) {
+    model_text <- paste0(model_text, " with Huynh-Feldt correction")
+  }
+
   if (inherits(x, "anova.art")) {
     model_text <- paste(model_text, "of aligned rank transformed data")
   } else {

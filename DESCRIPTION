@@ -66,6 +66,7 @@ Imports:
     utils
 Suggests:
     BayesFactor,
+    afex,
     ARTool,
     brms,
     car,
@@ -77,6 +78,7 @@ Suggests:
     knitr,
     lavaan,
     lme4,
+    lmerTest,
     loo,
     nlme,
     dplyr,
@@ -118,6 +120,7 @@ Collate:
     'report.TukeyHSD.R'
     'report.htest.R'
     'report.aov.R'
+    'report.afex_aov.R'
     'report.art.R'
     'report.bayesfactor_models.R'
     'report.lme4.R'
