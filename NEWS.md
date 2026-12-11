@@ -1,5 +1,9 @@
 # report (devel)
 
+New features
+
+* `report()` and `report_performance()` gain `include_icc` to add the intraclass correlation coefficient (ICC, from `performance::icc()`) to the performance text of mixed models. The default `FALSE` keeps the current output (#14).
+
 Bug fixes
 
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
