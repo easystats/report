@@ -166,7 +166,7 @@ test_that("report.aov reports denominator df for lmerTest anova", {
     "F(1, 17.00) = 45.85",
     fixed = TRUE
   )
-)}
+})
 
 test_that("report.art", {
   skip_if_not_installed("ARTool")
