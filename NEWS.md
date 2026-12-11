@@ -2,6 +2,8 @@
 
 Bug fixes
 
+* `report_table()` for linear models matches the standardized coefficients of terms such as `factor(cyl)` to their parameters, so they are no longer printed in separate rows without a parameter name (#4).
+
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
 
 * `report()` labels exponentiated coefficients as `OR` (logit link), `RR` or `IRR` (log link), and their standardized versions as `Std. OR`, `Std. RR` or `Std. IRR`, instead of `beta` when `exponentiate = TRUE` (#182).
