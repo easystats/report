@@ -1,5 +1,9 @@
 # report (devel)
 
+New features
+
+* `report()` accepts a list of supported objects, such as the result of `lapply()` over several tests, and returns the report of each element (#295).
+
 Bug fixes
 
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
