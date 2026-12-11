@@ -51,6 +51,8 @@ Bug fixes
 * Fixed duplicated report text for data frames grouped by multiple variables.
 New features
 
+* New `report_ttest_summary()` creates a table of a `t.test()` in the layout of Stata: observations, mean, standard error, standard deviation and confidence interval per group, the difference, and the test statistic, degrees of freedom and p-values of the three alternatives in the footer (#128).
+
 * `report()` supports `TukeyHSD()` results, including mean differences, simultaneous confidence intervals, and Tukey-adjusted p-values (#259).
 
 # report 0.6.4
