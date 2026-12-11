@@ -80,6 +80,7 @@ Suggests:
     Formula,
     rmarkdown,
     rstanarm,
+    spgwr,
     survey,
     survival,
     modelbased (>= 0.9.0),
@@ -128,6 +129,7 @@ Collate:
     'report.factor.R'
     'report.glm.R'
     'report.glmmTMB.R'
+    'report.gwr.R'
     'report.ivreg.R'
     'report.lavaan.R'
     'report.lme.R'
