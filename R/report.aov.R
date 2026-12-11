@@ -145,9 +145,41 @@ report_effectsize.aovlist <- report_effectsize.aov
 #' @rdname report.aov
 #' @export
 report_table.aov <- function(x, include_intercept = FALSE, ...) {
+  # ARTool::anova.art() stores the term names in `Term` (row names are
+  # numbers for models with Error() terms) and the residual degrees of
+  # freedom in `Df.res`. A term is listed more than once when it is tested
+  # in several error strata or, with `all.rows = TRUE`, on the responses
+  # aligned for each term. Duplicated terms get the stratum and the
+  # aligned term in their name.
+  if (inherits(x, "anova.art")) {
+    term_names <- as.character(x[["Term"]])
+    is_duplicated <- term_names %in% term_names[duplicated(term_names)]
+    context <- Filter(Negate(is.null), list(
+      if ("Aligned By" %in% names(x)) paste("aligned for", x[["Aligned By"]]),
+      if ("Error" %in% names(x)) paste(x[["Error"]], "stratum")
+    ))
+    if (any(is_duplicated) && length(context) > 0) {
+      # strata and aligned terms can be interactions such as "S:X", and a
+      # ":" would make the report text describe the label as an interaction
+      context <- do.call(paste, c(context, sep = ", "))
+      context <- gsub(":", " by ", context, fixed = TRUE)
+      term_names[is_duplicated] <- paste0(
+        term_names[is_duplicated],
+        " (",
+        context[is_duplicated],
+        ")"
+      )
+    }
+    rownames(x) <- make.unique(term_names)
+  }
+
   effsize <- report_effectsize(x, include_intercept = include_intercept, ...)
   effsize_table <- attributes(effsize)$table
   params <- parameters::model_parameters(x, ...)
+
+  if (inherits(x, "anova.art") && !"df_error" %in% names(params)) {
+    params$df_error <- x[["Df.res"]][match(params$Parameter, rownames(x))]
+  }
 
   if (!include_intercept) {
     params <- params[params$Parameter != "(Intercept)", ]
@@ -344,6 +376,16 @@ report_model.aov <- function(x, table = NULL, ...) {
     model_text <- paste0(model_text, " with Huynh-Feldt correction")
   }
 
+  if (inherits(x, "anova.art")) {
+    model_text <- paste(model_text, "of aligned rank transformed data")
+  } else {
+    # sums of squares type, e.g. "Type III ANOVA"
+    ss_type <- .anova_ss_type(x)
+    if (!is.null(ss_type)) {
+      model_text <- paste("Type", ss_type, model_text)
+    }
+  }
+
   if (inherits(x, "anova")) {
     text_full <- model_text # Because anova() does not save the formula.
   } else {
@@ -363,6 +405,21 @@ report_model.anova <- report_model.aov
 
 #' @export
 report_model.aovlist <- report_model.aov
+
+# Sums of squares type from parameters, as "I", "II" or "III"; NULL if unknown
+.anova_ss_type <- function(x) {
+  type <- tryCatch(
+    attr(
+      parameters::model_parameters(x, verbose = FALSE),
+      "anova_type",
+      exact = TRUE
+    ),
+    error = function(e) NULL
+  )
+  if (length(type) == 1L && type %in% 1:3) {
+    c("I", "II", "III")[type]
+  }
+}
 
 
 # report_info ------------------------------------------------------------

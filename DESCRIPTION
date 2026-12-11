@@ -67,10 +67,13 @@ Imports:
 Suggests:
     BayesFactor,
     afex,
+    ARTool,
     brms,
+    car,
     collapse,
     GLMMadaptive,
     glmmTMB,
+    geepack,
     ivreg,
     knitr,
     lavaan,
@@ -87,6 +90,7 @@ Suggests:
     modelbased (>= 0.9.0),
     emmeans,
     marginaleffects (>= 0.25.0),
+    mediation,
     RcppEigen,
     BH,
     testthat (>= 3.2.1)
@@ -117,6 +121,7 @@ Collate:
     'report.htest.R'
     'report.aov.R'
     'report.afex_aov.R'
+    'report.art.R'
     'report.bayesfactor_models.R'
     'report.lme4.R'
     'report.stanreg.R'
@@ -129,11 +134,13 @@ Collate:
     'report.default.R'
     'report.estimate_contrasts.R'
     'report.factor.R'
+    'report.geeglm.R'
     'report.glm.R'
     'report.glmmTMB.R'
     'report.ivreg.R'
     'report.lavaan.R'
     'report.lme.R'
+    'report.mediate.R'
     'report.numeric.R'
     'report.sessionInfo.R'
     'report.survreg.R'
