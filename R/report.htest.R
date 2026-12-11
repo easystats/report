@@ -338,8 +338,12 @@ report_statistics.htest <- function(x, table = NULL, ...) {
     )
   }
 
-  # CI
-  if (!is.null(attributes(x$conf.int)$conf.level)) {
+  # Test CI, if the table has it (parameters returns none for wilcox.test())
+  if (
+    !is.null(attributes(x$conf.int)$conf.level) &&
+      !is.null(table$CI_low) &&
+      !is.null(table$CI_high)
+  ) {
     txt <- paste0(
       txt,
       ", ",
