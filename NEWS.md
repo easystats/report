@@ -2,7 +2,7 @@
 
 Bug fixes
 
-* `report()` for `wilcox.test()` objects created with `conf.int = TRUE` no longer fails with "no applicable method for 'format_ci'". The confidence interval of the rank-biserial effect size is reported as before.
+* `report()` for `wilcox.test()` objects created with `conf.int = TRUE` no longer fails with "no applicable method for 'format_ci'". The report is the same as for the test without `conf.int`. `report_effectsize()` for these objects no longer computes the confidence interval of the rank-biserial correlation at the level stored in the test while labelling it as 95%. Exact tests store the achieved level of the Hodges-Lehmann interval there, such as 0.961.
 
 * `report()` with `exponentiate = TRUE` or `exponentiate = "nongaussian"` uses 1 as the null value for the direction of exponentiated estimates, such as odds ratios, so an estimate below 1 is described as negative. `report_effectsize()` interprets exponentiated standardized estimates on the log scale, so its effect size labels no longer change with `exponentiate`.
 
