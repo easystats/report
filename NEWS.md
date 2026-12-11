@@ -61,6 +61,8 @@ Bug fixes
 * Fixed duplicated report text for data frames grouped by multiple variables.
 New features
 
+* `report()` of `aov` and `aovlist` models gains the argument `include_contrasts`. With `include_contrasts = TRUE`, the model description names the contrast coding of the factors. The default keeps the text unchanged (#159).
+
 * `report()` supports `betareg` models and labels their pseudo R2 as Ferrari's R2. `report()` and `format_model()` describe beta regression models, including `glmmTMB` models with a beta family, as beta models instead of logistic models (#386).
 
 * `report()` names the type of sums of squares in ANOVA reports, for example "The Type III ANOVA suggests that:", using the type returned by `parameters::model_parameters()` (#159).
