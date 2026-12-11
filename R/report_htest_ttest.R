@@ -62,13 +62,24 @@
   interpretation <- do.call(effectsize::interpret, es_args)$Interpretation
   rules <- .text_effectsize(attr(attr(interpretation, "rules"), "rule_name"))
 
+  # effectsize flags effect sizes that were computed from the test statistic
+  # because the data of the test could not be retrieved
+  approximate <- isTRUE(attr(es_table, "approximate", exact = TRUE))
+  approximate_label <- if (approximate) " (approximate)" else ""
+
   if (estimate %in% c("d", "Cohens_d")) {
-    main <- paste0("Cohen's d = ", insight::format_value(es_table[[estimate]]))
+    label <- "Cohen's d"
   } else if (estimate %in% c("g", "Hedges_g")) {
-    main <- paste0("Hedges's g = ", insight::format_value(es_table[[estimate]]))
+    label <- "Hedges's g"
   } else {
-    main <- paste0(estimate, " = ", insight::format_value(es_table[[estimate]]))
+    label <- estimate
   }
+  main <- paste0(
+    label,
+    approximate_label,
+    " = ",
+    insight::format_value(es_table[[estimate]])
+  )
 
   statistics <- paste0(
     main,
@@ -98,7 +109,8 @@
     interpretation = interpretation,
     rules = rules,
     ci = ci,
-    main = main
+    main = main,
+    approximate = approximate
   )
 }
 
