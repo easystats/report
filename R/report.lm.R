@@ -261,6 +261,9 @@ report_statistics.lm <- function(
   # For glmmTMB models with multiple components, don't filter the table itself
   # but prepare effectsize alignment for text generation
 
+  # Smooth terms of additive models have no coefficient, only F and edf
+  smooth_rows <- .smooth_term_rows(params_table)
+
   # Estimate
   estimate <- .find_regression_estimate(params_table)
   if (
@@ -285,6 +288,8 @@ report_statistics.lm <- function(
     )
   }
 
+  estimate_text[smooth_rows] <- ""
+
   # CI
   if (!is.null(params_table$CI_low)) {
     estimate_text <- datawizard::text_paste(
@@ -298,7 +303,27 @@ report_statistics.lm <- function(
   }
 
   # Statistic
-  if ("t" %in% names(params_table)) {
+  if ("t / F" %in% names(params_table)) {
+    # Mixed t and F statistics, as in additive models with smooth terms
+    degrees_freedom <- params_table[["df_error"]]
+    degrees_freedom[smooth_rows] <- params_table[["df"]][smooth_rows]
+    statistic_text <- ifelse(smooth_rows, "F", "t")
+    has_df <- !is.na(degrees_freedom)
+    statistic_text[has_df] <- paste0(
+      statistic_text[has_df],
+      "(",
+      insight::format_value(degrees_freedom[has_df], protect_integers = TRUE),
+      ")"
+    )
+    estimate_text <- datawizard::text_paste(
+      estimate_text,
+      paste0(
+        statistic_text,
+        " = ",
+        insight::format_value(params_table[["t / F"]])
+      )
+    )
+  } else if ("t" %in% names(params_table)) {
     # Use exact column names to avoid partial matching df to df_error.
     degrees_freedom <- params_table[["df_error"]]
     if (is.null(degrees_freedom)) {
@@ -387,6 +412,9 @@ report_statistics.lm <- function(
       effsize_stats <- attributes(effsize)$statistics
       effsize_main <- attributes(effsize)$main
     }
+
+    effsize_stats[smooth_rows] <- ""
+    effsize_main[smooth_rows] <- ""
 
     # Only include non-empty effectsize information
     has_effectsize <- !is.na(effsize_stats) & effsize_stats != ""
@@ -499,8 +527,14 @@ report_parameters.lm <- function(
       params$p,
       rules = effectsize::rules(0.05, c("significant", "non-significant"))
     ),
-    " and ",
-    effectsize::interpret_direction(.coefficient_direction(params, x))
+    ifelse(
+      .smooth_term_rows(params),
+      "",
+      paste0(
+        " and ",
+        effectsize::interpret_direction(.coefficient_direction(params, x))
+      )
+    )
   )
 
   # Effect size
@@ -530,6 +564,14 @@ report_parameters.lm <- function(
 
 # Direction of an estimate. Exponentiated coefficients (odds ratios, risk
 # ratios, ...) are ratios, so the null value is 1 instead of 0.
+# Rows of smooth terms in additive models, which have no coefficient.
+.smooth_term_rows <- function(params) {
+  if (!"Component" %in% names(params) || !"Coefficient" %in% names(params)) {
+    return(rep(FALSE, nrow(params)))
+  }
+  params$Component %in% "smooth_terms" & is.na(params$Coefficient)
+}
+
 .coefficient_direction <- function(params, x) {
   coefs <- params$Coefficient
   rows <- .exponentiated_rows(params, x)
