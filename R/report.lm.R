@@ -494,10 +494,13 @@ report_parameters.lm <- function(
   # Significance and effect size
   params_text <- paste0(
     params_text,
-    " is statistically ",
+    " is ",
     effectsize::interpret_p(
       params$p,
-      rules = effectsize::rules(0.05, c("significant", "non-significant"))
+      rules = effectsize::rules(
+        0.05,
+        c("statistically significant", "not statistically significant")
+      )
     ),
     " and ",
     effectsize::interpret_direction(.coefficient_direction(params, x))

@@ -200,12 +200,12 @@ report(model)
     # (Tjur's R2 = 0.51). The model's intercept, corresponding to mpg = 0 and drat =
     # 0, is at -33.43 (95% CI [-77.90, 3.25], p = 0.083). Within this model:
     # 
-    #   - The effect of mpg is statistically non-significant and positive (beta = 1.79,
+    #   - The effect of mpg is not statistically significant and positive (beta = 1.79,
     # 95% CI [-0.10, 4.05], p = 0.066; Std. beta = 3.63, 95% CI [1.36, 7.50])
-    #   - The effect of drat is statistically non-significant and positive (beta =
+    #   - The effect of drat is not statistically significant and positive (beta =
     # 5.96, 95% CI [-3.75, 16.26], p = 0.205; Std. beta = -0.36, 95% CI [-1.96,
     # 0.98])
-    #   - The effect of mpg × drat is statistically non-significant and negative (beta
+    #   - The effect of mpg × drat is not statistically significant and negative (beta
     # = -0.33, 95% CI [-0.83, 0.15], p = 0.141; Std. beta = -1.07, 95% CI [-2.66,
     # 0.48])
     # 
