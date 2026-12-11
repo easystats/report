@@ -25,3 +25,28 @@ test_that("report-lmer", {
 
   expect_snapshot(variant = "windows", report(m2))
 })
+
+test_that("report-lmer include_icc", {
+  m <- lme4::lmer(Reaction ~ Days + (1 | Subject), data = lme4::sleepstudy)
+
+  # default output is unchanged
+  expect_false(grepl("ICC", as.character(report(m)), fixed = TRUE))
+  expect_false(grepl("ICC", as.character(report_performance(m)), fixed = TRUE))
+
+  icc <- performance::icc(m)$ICC_adjusted
+  r <- report(m, include_icc = TRUE)
+  expect_match(as.character(r), "variance can be explained by the model's grouping structure", fixed = TRUE)
+  expect_match(as.character(r), paste0("ICC = ", insight::format_value(icc)), fixed = TRUE)
+  expect_match(as.character(summary(r)), "ICC = ", fixed = TRUE)
+  expect_match(
+    as.character(report_performance(m, include_icc = TRUE)),
+    "ICC = ",
+    fixed = TRUE
+  )
+
+  # ignored for models without random effects
+  expect_identical(
+    as.character(report(lm(mpg ~ wt, data = mtcars), include_icc = TRUE)),
+    as.character(report(lm(mpg ~ wt, data = mtcars)))
+  )
+})

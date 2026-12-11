@@ -8,6 +8,11 @@
 #' @param include_diagnostic If `FALSE`, won't include diagnostic related
 #'   indices for Bayesian models (ESS, Rhat).
 #' @param include_intercept If `FALSE`, won't include the intercept.
+#' @param include_icc If `TRUE`, adds the intraclass correlation coefficient
+#'   (ICC) to the performance text of mixed models, computed by
+#'   [performance::icc()]. The ICC is the share of the variance that the
+#'   grouping structure (random effects) accounts for. Ignored for models
+#'   without random effects. Defaults to `FALSE`.
 #' @param effectsize_method See documentation for
 #'   [effectsize::effectsize()].
 #' @param parameters Provide the output of `report_parameters()` to avoid
@@ -55,6 +60,7 @@ report.lm <- function(
   x,
   include_effectsize = TRUE,
   effectsize_method = "refit",
+  include_icc = FALSE,
   ...
 ) {
   result_table <- report_table(
@@ -63,7 +69,12 @@ report.lm <- function(
     effectsize_method = effectsize_method,
     ...
   )
-  result_text <- report_text(x, table = result_table, ...)
+  result_text <- report_text(
+    x,
+    table = result_table,
+    include_icc = include_icc,
+    ...
+  )
 
   as.report(result_text, table = result_table, ...)
 }
@@ -708,7 +719,7 @@ report_model.lm <- function(x, table = NULL, ...) {
 
 #' @rdname report.lm
 #' @export
-report_performance.lm <- function(x, table = NULL, ...) {
+report_performance.lm <- function(x, table = NULL, include_icc = FALSE, ...) {
   if (is.null(table) || is.null(attributes(table)$performance)) {
     perf_table <- report_table(x, ...)
   } else {
@@ -722,6 +733,11 @@ report_performance.lm <- function(x, table = NULL, ...) {
   }
 
   out <- .text_r2(x, info = insight::model_info(x), performance)
+  if (isTRUE(include_icc)) {
+    icc_text <- .text_icc(x)
+    out$text_full <- .append_sentence(out$text_full, icc_text)
+    out$text <- .append_sentence(out$text, icc_text)
+  }
   as.report_performance(out$text_full, summary = out$text)
 }
 
@@ -793,7 +809,7 @@ report_info.lm <- function(
 
 #' @rdname report.lm
 #' @export
-report_text.lm <- function(x, table = NULL, ...) {
+report_text.lm <- function(x, table = NULL, include_icc = FALSE, ...) {
   params <- report_parameters(x, table = table, include_intercept = FALSE, ...)
   report_table_data <- attributes(params)$table
 
@@ -804,7 +820,12 @@ report_text.lm <- function(x, table = NULL, ...) {
     ...
   )
   model <- report_model(x, table = report_table_data, ...)
-  perf <- report_performance(x, table = report_table_data, ...)
+  perf <- report_performance(
+    x,
+    table = report_table_data,
+    include_icc = include_icc,
+    ...
+  )
   intercept <- report_intercept(x, table = report_table_data, ...)
 
   if (suppressWarnings(insight::is_nullmodel(x))) {
