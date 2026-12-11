@@ -50,12 +50,10 @@ The package is available on `CRAN` and can be downloaded by running:
 install.packages("report")
 ```
 
-If you would instead like to experiment with the development version, you can
-download it from `GitHub`:
+If you would instead like to experiment with the development version, you can install it from R-universe:
 
 ```{r eval=FALSE}
-install.packages("remotes")
-remotes::install_github("easystats/report") # You only need to do that once
+install.packages("report", repos = "https://easystats.r-universe.dev")
 ```
 
 Load the package every time you start R
