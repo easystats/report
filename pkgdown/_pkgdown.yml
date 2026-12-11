@@ -88,6 +88,7 @@ reference:
           Helper functions for reporting of statistical objects
       contents:
           - report.aov
+          - report.art
           - report.bayesfactor_models
           - report.brmsfit
           - report.compare_performance
