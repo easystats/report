@@ -58,6 +58,10 @@
 
 ## Changes
 
+* `print()` for `report_table` objects gains a `style` argument. The
+  `apa` style omits vertical lines and adds a horizontal rule above each
+  block of fit indices. The `report_table_style` option sets the default (#65).
+
 * New `print_md()` and `print_html()` methods for the objects returned by
   `report()`, `report_text()`, `report_parameters()` and other text elements.
   They return Markdown or HTML for use in R Markdown and Quarto documents (#91).
