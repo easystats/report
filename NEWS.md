@@ -1,5 +1,9 @@
 # report (devel)
 
+New features
+
+* `report()`, `report_table()` and `report_text()` support principal component analyses of class `parameters_pca` (from `parameters::principal_components()` and `psych::principal()`), `prcomp` and `princomp` (#180).
+
 Bug fixes
 
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.

@@ -94,6 +94,7 @@ reference:
           - report.htest
           - report.lavaan
           - report.lm
+          - report.parameters_pca
           - report.stanreg
           - report.test_performance
           - report.TukeyHSD
