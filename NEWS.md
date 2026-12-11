@@ -53,6 +53,10 @@ New features
 
 * `report()` supports `TukeyHSD()` results, including mean differences, simultaneous confidence intervals, and Tukey-adjusted p-values (#259).
 
+Minor changes
+
+* The draft of the software paper in `paper/` has a complete summary and features section and states the MIT license (#47).
+
 # report 0.6.4
 
 New features

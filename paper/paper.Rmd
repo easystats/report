@@ -56,17 +56,37 @@ set.seed(2016)
 
 # Summary
 
-The `{report}` package for the R programming language [@base2021] provides
+The `{report}` package for the R programming language [@base2021] converts statistical models, hypothesis tests and data frames into text and tables that follow reporting conventions of the behavioral and social sciences. A single call to `report()` returns a description of the model, its parameters, effect sizes and fit indices, together with the corresponding table. The text uses the same numbers as the table, so the report and the analysis cannot diverge. This reduces transcription errors and makes the reporting of statistical results consistent and reproducible.
 
 # Statement of Need
 
-The `{report}` package is part of `{easystats}`, a collection of R packages designed to make statistical analysis easier (@Ben-Shachar2020, @Lüdecke2020parameters, @Lüdecke2020performance, @Lüdecke2021see, @Lüdecke2019, @Makowski2019, @Makowski2020, @Patil2022datawizard). 
+The `{report}` package is part of `{easystats}`, a collection of R packages designed to make statistical analysis easier (@Ben-Shachar2020, @Lüdecke2020parameters, @Lüdecke2020performance, @Lüdecke2021see, @Lüdecke2019, @Makowski2019, @Makowski2020, @Patil2022datawizard). Other packages in the ecosystem compute parameters, effect sizes and model performance. `{report}` formats their results as sentences and tables, which closes the last step between an R analysis and a manuscript. Researchers otherwise copy numbers by hand, which is slow and error-prone.
 
 # Features
 
+The main function is `report()`. It dispatches on the class of the object, and its result contains a detailed text, a short text and a table.
+
+```{r}
+library(report)
+model <- lm(mpg ~ wt, data = mtcars)
+r <- report(model)
+summary(r)
+```
+
+The package has the following features.
+
+- **Supported objects.** `report()` has methods for data frames, grouped data frames, numeric, character and factor vectors, hypothesis tests (`htest`, including t-tests, correlations, chi-squared, Fisher, Wilcoxon, Kruskal-Wallis and Friedman tests), ANOVAs (`aov`, `anova`, `aovlist`, `TukeyHSD`), linear and generalized linear models (`lm`, `glm`), mixed models (`lme4`, `nlme`, `glmmTMB`, `GLMMadaptive`), Bayesian models (`brms`, `rstanarm`, `BayesFactor`), structural equation models (`lavaan`), survival and instrumental variable models, and model comparisons.
+- **Components.** The text and the table are assembled from exported functions that can be used alone: `report_model()`, `report_parameters()`, `report_statistics()`, `report_effectsize()`, `report_performance()`, `report_priors()`, `report_random()`, `report_intercept()` and `report_info()`.
+- **Tables.** `report_table()` and `as.data.frame()` return the table, and `summary()` returns a shorter version of the text or the table. `as.report_text()` and `as.report_table()` convert existing results.
+- **Effect sizes and interpretation.** Effect sizes and standardized coefficients come from `{effectsize}` and `{parameters}`. They are labelled with published interpretation rules, and the rules are named in the text.
+- **Sample description.** `report_participants()` and `report_sample()` describe the sample, for example age, gender and education.
+- **Methods text.** `report_system()` and `report_packages()` describe the R version and the packages, and `cite_easystats()` returns the references of the easystats packages.
+- **Output for people and for language models.** The `audience` argument and the `report_audience` option select the human-readable report or a structured report for use with language models.
+- **Extensibility.** `report.default()` is a template for new classes, and the vignette "Supporting New Models" describes the steps.
+
 # Licensing and Availability
 
-`{report}` is licensed under the GNU General Public License (v3.0), with all source code openly developed and stored on GitHub (<https://github.com/easystats/report>), along with a corresponding issue tracker for bug reporting and feature enhancements. In the spirit of honest and open science, we encourage requests, tips for fixes, feature updates, as well as general questions and concerns via direct interaction with contributors and developers.
+`{report}` is licensed under the MIT license, with all source code openly developed and stored on GitHub (<https://github.com/easystats/report>), along with a corresponding issue tracker for bug reporting and feature enhancements. In the spirit of honest and open science, we encourage requests, tips for fixes, feature updates, as well as general questions and concerns via direct interaction with contributors and developers.
 
 # Acknowledgments
 
