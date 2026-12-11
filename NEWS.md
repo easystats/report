@@ -2,7 +2,7 @@
 
 Bug fixes
 
-* `report()`, `report_table()` and `report_effectsize()` for linear and generalized linear models accept `ci = NULL` and then omit confidence intervals from the text and tables, instead of failing with "attempt to set an attribute on NULL" (easystats/easystats#328).
+* `report()`, `report_table()` and `report_effectsize()` for linear, generalized linear and `aov` models accept `ci = NULL` and then omit confidence intervals from the text and tables, instead of failing with "attempt to set an attribute on NULL" (easystats/easystats#328).
 
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
 
