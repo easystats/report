@@ -2,6 +2,8 @@
 
 Bug fixes
 
+* `report()` for `mgcv::gam()` models reports smooth terms with their F statistic and effective degrees of freedom instead of `NA` text, and reports the t statistics of the parametric terms (#255).
+
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
 
 * `report()` labels exponentiated coefficients as `OR` (logit link), `RR` or `IRR` (log link), and their standardized versions as `Std. OR`, `Std. RR` or `Std. IRR`, instead of `beta` when `exponentiate = TRUE` (#182).
