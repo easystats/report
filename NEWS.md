@@ -1,5 +1,9 @@
 # report (devel)
 
+New features
+
+* New `report_modification_indices()` reports the modification indices of `lavaan` models above a threshold (#31).
+
 Bug fixes
 
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.

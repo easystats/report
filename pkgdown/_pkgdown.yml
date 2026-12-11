@@ -53,6 +53,7 @@ reference:
           - report_effectsize
           - report_info
           - report_intercept
+          - report_modification_indices
           - report_model
           - report_parameters
           - report_participants
