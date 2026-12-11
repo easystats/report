@@ -117,7 +117,7 @@ print.report_effectsize <- function(x, ...) {
 
 
 #' @keywords internal
-.text_standardize <- function(x, ...) {
+.text_standardize <- function(x, model = NULL, ...) {
   method <- attributes(x)$std_method
   robust <- attributes(x)$robust
   two_sd <- attributes(x)$two_sd
@@ -143,6 +143,23 @@ print.report_effectsize <- function(x, ...) {
       "Standardized parameters were obtained by standardizing the data by 2 times the ",
       standard_text,
       " (see Gelman, 2008)."
+    )
+  } else if (
+    method %in% c("smart", "basic", "posthoc") &&
+      !is.null(model) &&
+      !isTRUE(insight::model_info(model)$is_linear)
+  ) {
+    # The response of non-gaussian models is on the scale of the link function
+    # and is not standardized.
+    if (robust) {
+      standard_text <- "median and the MAD (a median-based equivalent of the SD) of the predictors"
+    } else {
+      standard_text <- "mean and the SD of the predictors"
+    }
+    standard_text <- paste0(
+      "Parameters were scaled by the ",
+      standard_text,
+      ". The response was not standardized."
     )
   } else if (method %in% c("smart", "basic", "posthoc")) {
     if (robust) {

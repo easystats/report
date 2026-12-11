@@ -173,3 +173,19 @@ test_that("report.lm - exponentiated estimates use 1 as null value", {
   expect_identical(directions(m, exponentiate = TRUE), directions(m))
   expect_identical(interpretation(m, exponentiate = TRUE), interpretation(m))
 })
+
+test_that("report() states that the response of GLMs is not standardized (#403)", {
+  set.seed(123)
+  d <- data.frame(
+    y = rpois(100, 3),
+    w = factor(sample(c("a", "b", "c"), 100, TRUE)),
+    x = rnorm(100)
+  )
+  m <- glm(y ~ w + x, data = d, family = "poisson")
+  txt <- as.character(report(m, effectsize_method = "basic"))
+  expect_match(txt, "The response was not standardized.", fixed = TRUE)
+  expect_no_match(txt, "of the response variable", fixed = TRUE)
+  # gaussian models keep the description of the response
+  txt_lm <- as.character(report(lm(mpg ~ wt, mtcars), effectsize_method = "basic"))
+  expect_match(txt_lm, "of the response variable", fixed = TRUE)
+})

@@ -61,7 +61,13 @@
 indices (standardized coefficients, etc.).}
 
 \item{effectsize_method}{See documentation for
-\code{\link[effectsize:effectsize]{effectsize::effectsize()}}.}
+\code{\link[effectsize:effectsize]{effectsize::effectsize()}}. For models with a non-gaussian family, such as
+Poisson or logistic regression, the response is on the scale of the link
+function and is never standardized, and the default \code{"refit"} method does
+not standardize categorical predictors. Their standardized coefficients
+then equal the unstandardized ones. Use \code{effectsize_method = "basic"} to
+scale all coefficients by the SD of the model matrix columns, including
+the dummy-coded columns of factors.}
 
 \item{...}{Arguments passed to or from other methods.}
 
