@@ -67,9 +67,11 @@ Imports:
 Suggests:
     BayesFactor,
     brms,
+    car,
     collapse,
     GLMMadaptive,
     glmmTMB,
+    geepack,
     ivreg,
     knitr,
     lavaan,
@@ -127,6 +129,7 @@ Collate:
     'report.default.R'
     'report.estimate_contrasts.R'
     'report.factor.R'
+    'report.geeglm.R'
     'report.glm.R'
     'report.glmmTMB.R'
     'report.ivreg.R'
