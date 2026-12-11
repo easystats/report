@@ -129,6 +129,7 @@ report_participants <- function(
   spell_n = FALSE,
   digits = 1,
   threshold = 10,
+  range_style = "brackets",
   group = NULL,
   ...
 ) {
@@ -190,6 +191,7 @@ report_participants <- function(
       spell_n = spell_n,
       digits = digits,
       threshold = threshold,
+      range_style = range_style,
       ...
     )
   } else {
@@ -207,7 +209,8 @@ report_participants <- function(
         participants = participants,
         spell_n = spell_n,
         digits = digits,
-        threshold = threshold
+        threshold = threshold,
+        range_style = range_style
       )
 
       pre_text <- paste0(
@@ -269,6 +272,7 @@ report_participants <- function(
   spell_n = FALSE,
   digits = 1,
   threshold = 10,
+  range_style = "brackets",
   ...
 ) {
   # Sanity checks
@@ -350,6 +354,7 @@ report_participants <- function(
         centrality = "mean",
         missing_percentage = TRUE,
         digits = digits,
+        range_style = range_style,
         ...
       )
     )
