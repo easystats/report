@@ -44,6 +44,14 @@ An object of class \code{\link[=report]{report()}}.
 Create reports for \code{htest} objects (\code{t.test()}, \code{cor.test()},
 etc.).
 }
+\details{
+Tests without a matching effect size are reported with their test
+statistic, degrees of freedom or other parameters, p-value, and estimate with
+its confidence interval, if present. These are \code{oneway.test()},
+\code{mantelhaen.test()}, \code{binom.test()}, \code{poisson.test()}, \code{ansari.test()},
+\code{mood.test()}, \code{fligner.test()}, \code{Box.test()}, \code{PP.test()}, \code{ks.test()},
+\code{quade.test()} and \code{mauchly.test()}.
+}
 \examples{
 # t-tests
 report(t.test(iris$Sepal.Width, iris$Sepal.Length))
@@ -58,6 +66,11 @@ report(cor.test(iris$Sepal.Width, iris$Sepal.Length))
 # Assumption tests
 report(shapiro.test(iris$Sepal.Length))
 report(bartlett.test(Sepal.Length ~ Species, data = iris))
+
+# Tests reported without effect size
+report(oneway.test(mpg ~ cyl, data = mtcars))
+report(binom.test(682, 925, p = 0.75))
+report(fligner.test(mpg ~ cyl, data = mtcars))
 }
 \seealso{
 Specific components of reports (especially for stats models):

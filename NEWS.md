@@ -53,6 +53,8 @@ New features
 
 * `report()` supports `TukeyHSD()` results, including mean differences, simultaneous confidence intervals, and Tukey-adjusted p-values (#259).
 
+* `report()` supports `oneway.test()`, `mantelhaen.test()`, `binom.test()`, `poisson.test()`, `ansari.test()`, `mood.test()`, `fligner.test()`, `Box.test()`, `PP.test()`, `ks.test()`, `quade.test()` and `mauchly.test()` results. They are reported with the test statistic, parameters, p-value and the estimate with its confidence interval. `poisson.test()` and `Box.test()` results no longer receive an unrelated effect size (#189).
+
 # report 0.6.4
 
 New features
