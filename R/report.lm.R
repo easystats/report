@@ -80,7 +80,7 @@ report_effectsize.lm <- function(x, effectsize_method = "refit", ...) {
     method = effectsize_method,
     ...
   ))
-  method <- .text_standardize(effect_table)
+  method <- .text_standardize(effect_table, model = x)
   estimate <- names(effect_table)[effectsize::is_effectsize_name(names(
     effect_table
   ))]
