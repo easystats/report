@@ -80,6 +80,7 @@ Suggests:
     Formula,
     rmarkdown,
     rstanarm,
+    RSA,
     survey,
     survival,
     modelbased (>= 0.9.0),
@@ -109,6 +110,7 @@ Collate:
     'utils_combine_tables.R'
     'report.lm.R'
     'report.MixMod.R'
+    'report.RSA.R'
     'report_text.R'
     'report.R'
     'report.TukeyHSD.R'
