@@ -2,6 +2,8 @@
 
 Bug fixes
 
+* `report()` for `brmsfit` models documents and exposes the `metrics` argument, which restricts the performance indices (LOO, WAIC, R2) that dominate the run time for large models (#191).
+
 * `report()` now supports `afex_aov` models from the afex package. It reports the ANOVA table stored in the model, which `print()` shows, and names its sphericity correction. ANOVA reports include the denominator degrees of freedom when the table stores them as `df_error`, e.g. for `afex` and `lmerTest` tables (#147, #425).
 
 * `report()` now supports `ARTool::art()` models and reports the ANOVA of the aligned rank transformed data. Reports of ARTool `anova()` tables name the aligned rank transform, include the residual degrees of freedom, and use the term names for models with `Error()` terms. Terms listed more than once, in several error strata or with `anova(all.rows = TRUE)`, get the stratum or the aligned term in their name (#337).
