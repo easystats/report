@@ -1,0 +1,55 @@
+test_that("report_ttest_summary() for Welch tests", {
+  x <- t.test(mpg ~ am, data = mtcars)
+  out <- report_ttest_summary(x, data = mtcars)
+  expect_s3_class(out, "report_ttest_summary")
+  expect_identical(out$Group, c("0", "1", "combined", "diff"))
+  expect_identical(out$Obs, c(19L, 13L, 32L, NA))
+  expect_equal(out$Mean[1:2], unname(x$estimate))
+  expect_equal(out$Mean[3], mean(mtcars$mpg))
+  expect_equal(out$Mean[4], unname(diff(rev(x$estimate))))
+  expect_equal(out$SD[1], sd(mtcars$mpg[mtcars$am == 0]))
+  expect_equal(c(out$CI_low[4], out$CI_high[4]), as.vector(x$conf.int))
+  expect_equal(attr(out, "p")[["two_sided"]], x$p.value)
+  expect_equal(attr(out, "statistic"), unname(x$statistic))
+})
+
+test_that("report_ttest_summary() prints the Stata-style layout", {
+  x <- t.test(mpg ~ am, data = mtcars)
+  out <- capture.output(print(report_ttest_summary(x, data = mtcars)))
+  expect_identical(out[1], "Welch Two Sample t-test")
+  expect_match(out[3], "^Group +\\| Obs +\\| +Mean +\\| Std. Err.")
+  expect_true(any(startsWith(out, "combined")))
+  expect_true(any(grepl("^diff = mean\\(0\\) - mean\\(1\\)", out)))
+  expect_true(any(grepl("^Ho: diff = 0", out)))
+  expect_true(any(grepl("^Ha: lower", out)))
+})
+
+test_that("report_ttest_summary() retrieves data from the test object", {
+  x <- t.test(mtcars$mpg ~ mtcars$am, var.equal = TRUE)
+  out <- report_ttest_summary(x)
+  expect_equal(out$SE[4], unname(x$stderr))
+  expect_equal(attr(out, "df"), unname(x$parameter))
+  expect_error(
+    report_ttest_summary(t.test(mpg ~ am, data = mtcars)),
+    "data"
+  )
+})
+
+test_that("report_ttest_summary() for one-sample and paired tests", {
+  x <- t.test(mtcars$mpg, mu = 20)
+  out <- report_ttest_summary(x)
+  expect_identical(nrow(out), 1L)
+  expect_equal(c(out$CI_low, out$CI_high), as.vector(x$conf.int))
+  expect_equal(attr(out, "p")[["two_sided"]], x$p.value)
+
+  x <- t.test(sleep$extra[1:10], sleep$extra[11:20], paired = TRUE)
+  out <- report_ttest_summary(x)
+  expect_identical(out$Group[3], "diff")
+  expect_equal(out$Mean[3], mean(sleep$extra[1:10] - sleep$extra[11:20]))
+  expect_equal(c(out$CI_low[3], out$CI_high[3]), as.vector(x$conf.int))
+  expect_equal(attr(out, "p")[["two_sided"]], x$p.value)
+})
+
+test_that("report_ttest_summary() rejects other tests", {
+  expect_error(report_ttest_summary(chisq.test(table(mtcars$am, mtcars$vs))), "t.test")
+})
