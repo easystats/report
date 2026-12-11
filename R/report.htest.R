@@ -71,6 +71,16 @@ report_effectsize.htest <- function(x, table = NULL, ...) {
 
   model_data <- insight::get_data(x)
   if (is.null(model_data) && is.null(dot_args$data)) {
+    # rank-based effect sizes cannot be approximated from the test statistic
+    if (model_info$is_ranktest && !model_info$is_correlation) {
+      insight::format_error(
+        paste0(
+          "Unable to retrieve data from htest object. Rank-based effect ",
+          "sizes need the data of the test."
+        ),
+        "Provide the data via the `data` argument, e.g., `report(x, data = data)`."
+      )
+    }
     insight::format_alert(
       paste0(
         "In the report() function, for htest objects, you can try providing ",
