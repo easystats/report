@@ -1,5 +1,9 @@
 # report (devel)
 
+New features
+
+* New `print_md()` and `print_html()` methods for the objects returned by `report()`, `report_text()`, `report_parameters()` and other text elements. They return Markdown or HTML for use in R Markdown and Quarto documents (#91).
+
 Bug fixes
 
 * `report()` now supports `afex_aov` models from the afex package. It reports the ANOVA table stored in the model, which `print()` shows, and names its sphericity correction. ANOVA reports include the denominator degrees of freedom when the table stores them as `df_error`, e.g. for `afex` and `lmerTest` tables (#147, #425).
