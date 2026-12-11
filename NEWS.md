@@ -1,5 +1,9 @@
 # report (devel)
 
+New features
+
+* `report_sample()` gains the argument `detail_indices`. With `detail_indices = FALSE`, the row labels contain only the variable names and the printed caption names the statistics, e.g. "Mean (SD) for numeric variables, % for levels of categorical variables" (#411).
+
 Bug fixes
 
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
