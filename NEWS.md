@@ -4,7 +4,23 @@ Bug fixes
 
 * `report()` for `wilcox.test()` objects created with `conf.int = TRUE` no longer fails with "no applicable method for 'format_ci'". The report is the same as for the test without `conf.int`. `report_effectsize()` for these objects no longer computes the confidence interval of the rank-biserial correlation at the level stored in the test while labelling it as 95%. Exact tests store the achieved level of the Hodges-Lehmann interval there, such as 0.961.
 
+* `report()` now supports `afex_aov` models from the afex package. It reports the ANOVA table stored in the model, which `print()` shows, and names its sphericity correction. ANOVA reports include the denominator degrees of freedom when the table stores them as `df_error`, e.g. for `afex` and `lmerTest` tables (#147, #425).
+
+* `report()` now supports `ARTool::art()` models and reports the ANOVA of the aligned rank transformed data. Reports of ARTool `anova()` tables name the aligned rank transform, include the residual degrees of freedom, and use the term names for models with `Error()` terms. Terms listed more than once, in several error strata or with `anova(all.rows = TRUE)`, get the stratum or the aligned term in their name (#337).
+
+* `report()` now supports `mediation::mediate()` objects. The text reports the ACME, the ADE, the total effect and the proportion mediated with intervals at the confidence level of the model. For nonlinear outcome models and treatment-mediator interactions, it reports the averages over the control and treated conditions (#485).
+
+* `report()` now supports `geepack::geeglm()` models. The text names generalized estimating equations as the estimation method, the clustering variable and the working correlation structure, and no longer calls the model a mixed model (#233).
+
+* `report()` for `mcnemar.test()`, `binom.test()`, `fligner.test()` and `mantelhaen.test()` results now stops with an error naming the unsupported test instead of failing with "object 'out' not found".
+
+* `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
+
+* `report()` labels exponentiated coefficients as `OR` (logit link), `RR` or `IRR` (log link), and their standardized versions as `Std. OR`, `Std. RR` or `Std. IRR`, instead of `beta` when `exponentiate = TRUE` (#182).
+
 * `report()` with `exponentiate = TRUE` or `exponentiate = "nongaussian"` uses 1 as the null value for the direction of exponentiated estimates, such as odds ratios, so an estimate below 1 is described as negative. `report_effectsize()` interprets exponentiated standardized estimates on the log scale, so its effect size labels no longer change with `exponentiate`.
+
+* `report_table()` for `bayesfactor_models` objects no longer fails when printed, because the table no longer contains an unnamed `log_BF` column (#323).
 
 * Linear model reports handle models without an intercept and omit reference-level wording when contrasts have no unique reference level (#156).
 
@@ -46,6 +62,10 @@ Bug fixes
 
 * Fixed duplicated report text for data frames grouped by multiple variables.
 New features
+
+* `report()` supports `betareg` models and labels their pseudo R2 as Ferrari's R2. `report()` and `format_model()` describe beta regression models, including `glmmTMB` models with a beta family, as beta models instead of logistic models (#386).
+
+* `report()` names the type of sums of squares in ANOVA reports, for example "The Type III ANOVA suggests that:", using the type returned by `parameters::model_parameters()` (#159).
 
 * `report()` supports `TukeyHSD()` results, including mean differences, simultaneous confidence intervals, and Tukey-adjusted p-values (#259).
 
