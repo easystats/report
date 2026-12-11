@@ -2,6 +2,8 @@
 
 Bug fixes
 
+* `report()` now supports `mediation::mediate()` objects. The text reports the ACME, the ADE, the total effect and the proportion mediated with intervals at the confidence level of the model. For nonlinear outcome models and treatment-mediator interactions, it reports the averages over the control and treated conditions (#485).
+
 * `report()` now supports `geepack::geeglm()` models. The text names generalized estimating equations as the estimation method, the clustering variable and the working correlation structure, and no longer calls the model a mixed model (#233).
 
 * `report()` for `mcnemar.test()`, `binom.test()`, `fligner.test()` and `mantelhaen.test()` results now stops with an error naming the unsupported test instead of failing with "object 'out' not found".
