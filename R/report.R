@@ -62,6 +62,28 @@
 #' identical.
 #' }
 #'
+#' \subsection{Long and short versions}{
+#'
+#' Reports store a detailed text and, where available, a short text. The short
+#' text is kept as the attribute `"summary"` of the detailed text. The
+#' following calls return them:
+#'
+#' - **`text_long(r)`**: The detailed text as a plain character vector.
+#'
+#' - **`text_short(r)`**: The short text as a plain character vector. It equals
+#' `as.character(summary(r))`. If an object has no short text, it returns the
+#' detailed text.
+#'
+#' - **`summary(r)`**: The short text as a `report_text` object.
+#'
+#' - **`as.report_text(r, summary = TRUE)`**: The short text as a `report_text`
+#' object.
+#'
+#' The two texts are created when `report()` runs. Printing and `summary()`
+#' select between them and do not change their content, so arguments such as
+#' the number of digits are set in `report()`.
+#' }
+#'
 #' @return A list-object of class `report`, which contains further
 #'   list-objects with a short and long description of the model summary, as
 #'   well as a short and long table of parameters and fit indices.

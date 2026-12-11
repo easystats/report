@@ -106,3 +106,65 @@ print.report_text <- function(x, width = NULL, ...) {
   x <- datawizard::text_format(as.character(x), width = width, ...)
   cat(x)
 }
+
+
+# TEXT ACCESSORS ----------------------------------------------------------
+
+#' Extract the long or short text of a report
+#'
+#' `text_long()` returns the detailed text of a report object. `text_short()`
+#' returns the short text, which is the text that `summary()` extracts. Both
+#' functions return a plain character vector without the `report_text` class,
+#' so the result can be pasted into other documents without further
+#' conversion.
+#'
+#' @param x An object returned by [report()], [report_text()],
+#'   [report_parameters()], [report_model()] or a similar function that returns
+#'   text. Tables (e.g., from [report_table()]) are not supported.
+#' @param ... Currently ignored.
+#'
+#' @details
+#' `report()` and its components store the long text and, where available, the
+#' short text as an attribute named `"summary"`. `text_short()` reads the short
+#' text via `summary()`. If an object stores no short text, `text_short()`
+#' returns the long text. See the section "Long and short versions" in
+#' [report()].
+#'
+#' @return A character vector.
+#'
+#' @seealso [report()], [report_text()], [as.report_text()]
+#'
+#' @examples
+#' library(report)
+#'
+#' r <- report(lm(Sepal.Length ~ Petal.Length, data = iris))
+#' text_long(r)
+#' text_short(r)
+#'
+#' # Same as summary()
+#' identical(text_short(r), as.character(summary(r)))
+#'
+#' # Components of a report
+#' text_short(report_parameters(lm(Sepal.Length ~ Petal.Length, data = iris)))
+#' @export
+text_long <- function(x, ...) {
+  check_text_object(x)
+  as.character(x)
+}
+
+#' @rdname text_long
+#' @export
+text_short <- function(x, ...) {
+  check_text_object(x)
+  as.character(summary(x))
+}
+
+check_text_object <- function(x) {
+  if (is.data.frame(x) || !(is.character(x) || inherits(x, "report"))) {
+    insight::format_error(
+      "`x` must be a report object that contains text.",
+      "Use the output of `report()`, `report_text()` or `report_parameters()`."
+    )
+  }
+  invisible(TRUE)
+}

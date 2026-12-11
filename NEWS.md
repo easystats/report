@@ -1,5 +1,9 @@
 # report (devel)
 
+New features
+
+* New exported functions `text_long()` and `text_short()` return the detailed and the short text of a report object as a plain character vector. `text_short()` equals `as.character(summary(x))`. The documentation of `report()` has a new section "Long and short versions" (#153).
+
 Bug fixes
 
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
