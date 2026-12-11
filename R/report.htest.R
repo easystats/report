@@ -338,7 +338,7 @@ report_statistics.htest <- function(x, table = NULL, ...) {
     )
   }
 
-  # CI (rank tests have no CI columns, their CI is part of the effect size)
+  # Test CI, if the table has it (parameters returns none for wilcox.test())
   if (
     !is.null(attributes(x$conf.int)$conf.level) &&
       !is.null(table$CI_low) &&
