@@ -12,6 +12,7 @@
 #'  - [Mixed models][report.lm] (`glmer, lmer, glmmTMB, ...`)
 #'  - [Bayesian models][report.stanreg] (`stanreg, brms...`)
 #'  - [Bayes factors][report.bayesfactor_models] (from `bayestestR`)
+#'  - [Principal component analyses][report.parameters_pca] (`prcomp, princomp, parameters_pca`)
 #'  - [Structural Equation Models (SEM)][report.lavaan] (from `lavaan`)
 #'  - [Model comparison][report.compare_performance] (from [`performance()`][performance::compare_performance])
 #'

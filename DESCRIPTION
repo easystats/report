@@ -82,6 +82,7 @@ Suggests:
     loo,
     nlme,
     ordinal,
+    psych,
     dplyr,
     Formula,
     rmarkdown,
