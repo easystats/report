@@ -669,11 +669,7 @@ report_model.lm <- function(x, table = NULL, ...) {
     to_predict_text <- paste0(
       to_predict_text,
       " with ",
-      datawizard::text_concatenate(insight::find_predictors(
-        x,
-        effects = "fixed",
-        flatten = TRUE
-      ))
+      datawizard::text_concatenate(.find_fixed_predictors(x))
     )
   }
 
@@ -687,7 +683,7 @@ report_model.lm <- function(x, table = NULL, ...) {
   model_text <- paste0(model_text, to_predict_text)
 
   # Random
-  if (info$is_mixed) {
+  if (info$is_mixed && !inherits(x, "felm")) {
     random_text <- report_random(x)
     text_full <- paste0(text_full, ". ", as.character(random_text))
     model_text <- paste0(model_text, ". ", summary(random_text))
@@ -900,4 +896,14 @@ report_text.lm <- function(x, table = NULL, ...) {
     estimate <- grep(candidates, names(table), value = TRUE)[1]
   }
   estimate
+}
+
+
+# `insight::find_predictors()` returns the cluster variables of `felm` models
+# as predictors, so only the "conditional" component is used for them.
+.find_fixed_predictors <- function(x) {
+  if (inherits(x, "felm")) {
+    return(insight::find_predictors(x, flatten = FALSE)$conditional)
+  }
+  insight::find_predictors(x, effects = "fixed", flatten = TRUE)
 }
