@@ -1,7 +1,7 @@
 Package: report
 Type: Package
 Title: Automated Reporting of Results and Statistical Models
-Version: 0.6.4.23
+Version: 0.6.4.24
 Authors@R:
     c(person(given = "Dominique",
              family = "Makowski",
@@ -82,6 +82,7 @@ Suggests:
     rstanarm,
     survey,
     survival,
+    tinytable,
     modelbased (>= 0.9.0),
     emmeans,
     marginaleffects (>= 0.25.0),
@@ -103,6 +104,7 @@ Collate:
     'format_citation.R'
     'format_formula.R'
     'format_model.R'
+    'report_table_format.R'
     'reexports.R'
     'report-package.R'
     'report.BFBayesFactor.R'
