@@ -1,0 +1,15 @@
+skip_if_not_installed("mice")
+
+test_that("report.mira pools models of imputed data (#494)", {
+  imp <- mice::mice(mice::nhanes, m = 3, printFlag = FALSE, seed = 1)
+  fit <- with(imp, lm(chl ~ age + bmi))
+  r <- report(fit)
+  expect_s3_class(r, "report")
+  txt <- as.character(r)
+  expect_match(txt, "to each of 3 imputed datasets", fixed = TRUE)
+  expect_match(txt, "formula: chl ~ age + bmi", fixed = TRUE)
+  expect_match(txt, "The effect of bmi is", fixed = TRUE)
+  tab <- report_table(fit)
+  expect_s3_class(tab, "report_table")
+  expect_identical(nrow(as.data.frame(tab)), 3L)
+})

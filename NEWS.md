@@ -1,5 +1,9 @@
 # report (devel)
 
+New features
+
+* `report()`, `report_table()` and `report_text()` support `mira` objects from `mice::with.mids()`, which hold models fitted to multiply imputed data. The estimates are pooled with Rubin's rules (#494).
+
 Bug fixes
 
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
