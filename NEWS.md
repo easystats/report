@@ -1,5 +1,9 @@
 # report (devel)
 
+New features
+
+* `print()` for `report_text()` objects gains the argument `highlight` (default `getOption("report_highlight", FALSE)`). With `highlight = TRUE` or a colour name, the parenthesised statistics are printed in colour in consoles that support ANSI colours. The default output is unchanged (#7).
+
 Bug fixes
 
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
