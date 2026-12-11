@@ -53,6 +53,8 @@ New features
 
 * `report()` supports `TukeyHSD()` results, including mean differences, simultaneous confidence intervals, and Tukey-adjusted p-values (#259).
 
+* `report()` and the `report_*()` functions support models fitted with *tidymodels*. Objects of class `model_fit` and trained `workflow` objects are reported through their underlying engine fit (#122).
+
 # report 0.6.4
 
 New features
