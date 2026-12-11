@@ -1,5 +1,9 @@
 # report (devel)
 
+New features
+
+* `report()`, `report_table()`, `report_text()` and the other `report_*()` functions support `gamm` models from `mgcv::gamm()` by reporting their `gam` element (#385).
+
 Bug fixes
 
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
