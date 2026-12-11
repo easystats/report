@@ -46,3 +46,43 @@ report_story <- function(...) {
 
   as.report_text(story_text, summary = text_short)
 }
+
+
+# Wording of p-values --------------------------------------------------------
+
+# `options(report_interpret_p = FALSE)` removes the "statistically significant"
+# and "statistically non-significant" wording from the text of reports. The
+# p-values stay in the statistics.
+.interpret_p_enabled <- function() {
+  !isFALSE(getOption("report_interpret_p", TRUE))
+}
+
+# Text for the significance of `p` and an optional effect size description
+# `eff` that follows it. With the default option, the result is
+# `<lead>statistically significant[,] and <eff>`. Without the wording, only
+# `<lead_off><eff>` remains.
+.sig_and <- function(
+  p,
+  eff = NULL,
+  lead = "",
+  lead_off = lead,
+  comma = TRUE,
+  rules = "default"
+) {
+  has_eff <- !is.null(eff) && length(eff) > 0L
+  if (.interpret_p_enabled()) {
+    sig <- paste0(
+      lead,
+      "statistically ",
+      effectsize::interpret_p(p, rules = rules)
+    )
+    if (has_eff) {
+      sig <- paste0(sig, if (comma) ",", " and ", eff)
+    }
+    sig
+  } else if (has_eff) {
+    paste0(lead_off, eff)
+  } else {
+    rep("", length(p))
+  }
+}

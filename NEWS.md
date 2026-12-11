@@ -1,5 +1,9 @@
 # report (devel)
 
+New features
+
+* `options(report_interpret_p = FALSE)` removes the wording "statistically significant" and "statistically non-significant" from the texts of linear models, ANOVAs, `htest` objects, R2 sentences and `lavaan` models. The p-values stay in the statistics. The default output is unchanged (#73).
+
 Bug fixes
 
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.

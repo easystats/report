@@ -289,10 +289,8 @@ report_parameters.aov <- function(x, ...) {
   # Significance
   parameter_text <- paste0(
     parameter_text,
-    " is statistically ",
-    effectsize::interpret_p(params$p),
-    " and ",
-    attributes(effsize)$interpretation,
+    " is",
+    .sig_and(params$p, attributes(effsize)$interpretation, " ", comma = FALSE),
     " ("
   )
 
