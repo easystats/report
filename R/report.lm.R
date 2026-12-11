@@ -12,6 +12,10 @@
 #'   [effectsize::effectsize()].
 #' @param parameters Provide the output of `report_parameters()` to avoid
 #'   its re-computation.
+#' @param explicit_test If `TRUE`, the performance text of linear models
+#'   reports the F-test of the model in a separate sentence that names the
+#'   comparison with an intercept-only model, instead of describing the
+#'   explained variance as "statistically significant". The default is `FALSE`.
 #' @inheritParams report
 #' @inheritParams report.htest
 #'
@@ -708,7 +712,7 @@ report_model.lm <- function(x, table = NULL, ...) {
 
 #' @rdname report.lm
 #' @export
-report_performance.lm <- function(x, table = NULL, ...) {
+report_performance.lm <- function(x, table = NULL, explicit_test = FALSE, ...) {
   if (is.null(table) || is.null(attributes(table)$performance)) {
     perf_table <- report_table(x, ...)
   } else {
@@ -721,7 +725,12 @@ report_performance.lm <- function(x, table = NULL, ...) {
     return(as.report_performance("", summary = ""))
   }
 
-  out <- .text_r2(x, info = insight::model_info(x), performance)
+  out <- .text_r2(
+    x,
+    info = insight::model_info(x),
+    performance,
+    explicit_test = explicit_test
+  )
   as.report_performance(out$text_full, summary = out$text)
 }
 
