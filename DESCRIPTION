@@ -94,7 +94,8 @@ Suggests:
     mediation,
     RcppEigen,
     BH,
-    testthat (>= 3.2.1)
+    testthat (>= 3.2.1),
+    withr
 VignetteBuilder:
     knitr
 Encoding: UTF-8
