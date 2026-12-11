@@ -1,5 +1,9 @@
 # report (devel)
 
+New features
+
+* `report_statistics()` and `report_parameters()` for regression models gain the argument `include_ci`. `include_ci = FALSE` omits the intervals of the estimates, e.g., `beta = 1.2, t(30) = 4.5, p < .001` (#196).
+
 Bug fixes
 
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.

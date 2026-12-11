@@ -25,6 +25,7 @@
   table = NULL,
   include_effectsize = TRUE,
   include_diagnostic = TRUE,
+  include_ci = TRUE,
   ...
 )
 
@@ -69,6 +70,10 @@ indices (standardized coefficients, etc.).}
 
 \item{include_diagnostic}{If \code{FALSE}, won't include diagnostic related
 indices for Bayesian models (ESS, Rhat).}
+
+\item{include_ci}{If \code{FALSE}, won't include confidence or credible
+intervals of the estimates in \code{report_statistics()}, e.g., to get
+\verb{beta = 1.2, t(30) = 4.5, p < .001}.}
 
 \item{include_intercept}{If \code{FALSE}, won't include the intercept.}
 

@@ -119,3 +119,26 @@ test_that("report_parameters methods work", {
   # Test print
   expect_output(print(result), "Test parameters")
 })
+
+test_that("report_statistics() can omit intervals and effect sizes (#196)", {
+  model <- lm(mpg ~ wt, data = mtcars)
+
+  full <- as.character(report_statistics(model))
+  expect_match(full, "95% CI", fixed = TRUE)
+
+  short <- as.character(report_statistics(
+    model,
+    include_ci = FALSE,
+    include_effectsize = FALSE
+  ))
+  expect_no_match(short, "CI", fixed = TRUE)
+  expect_no_match(short, "Std.", fixed = TRUE)
+  expect_identical(short[2], "beta = -5.34, t(30) = -9.56, p < .001")
+
+  params <- as.character(report_parameters(
+    model,
+    include_ci = FALSE,
+    include_effectsize = FALSE
+  ))
+  expect_no_match(params, "CI", fixed = TRUE)
+})
