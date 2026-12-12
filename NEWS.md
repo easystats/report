@@ -2,7 +2,7 @@
 
 Bug fixes
 
-* `report()` for ANOVA models obtains effect sizes from `parameters::model_parameters()` and gains the argument `es_type` (`"eta"`, `"omega"` or `"epsilon"`). Non-partial omega squared was labelled "Epsilon2" and is now labelled "Omega2" (#108).
+* `report()` for ANOVA models obtains effect sizes from `parameters::model_parameters()` and gains the argument `es_type` (`"eta"`, `"omega"` or `"epsilon"`). Non-partial omega squared was labeled "Epsilon2" and is now labeled "Omega2" (#108).
 
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
 
