@@ -17,7 +17,8 @@
 
 \item{...}{Arguments passed to \code{\link[parameters:model_parameters]{parameters::model_parameters()}}.}
 
-\item{table}{A table from \code{report_table()}. Computed when \code{NULL}.}
+\item{table}{A table from \code{report_table()}. Only used by \code{report_text()}.
+Computed when \code{NULL}.}
 }
 \value{
 An object of class \code{\link[=report]{report()}}.

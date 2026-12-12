@@ -4,7 +4,8 @@
 #' `forecast::Arima()`.
 #'
 #' @param x An object of class `Arima`.
-#' @param table A table from `report_table()`. Computed when `NULL`.
+#' @param table A table from `report_table()`. Only used by `report_text()`.
+#'   Computed when `NULL`.
 #' @param ... Arguments passed to [parameters::model_parameters()].
 #'
 #' @examples
@@ -61,13 +62,24 @@ report_text.Arima <- function(x, table = NULL, ...) {
       c("statistically significant", "not statistically significant")
     )
   )
+  # stats::arima() gives z values, forecast::Arima() gives t values
+  if ("z" %in% names(params)) {
+    stat_text <- paste0("z = ", insight::format_value(params$z))
+  } else {
+    stat_text <- paste0(
+      "t(",
+      insight::format_value(params$df_error, protect_integers = TRUE),
+      ") = ",
+      insight::format_value(params$Statistic)
+    )
+  }
   coef_text <- paste0(
     "beta = ",
     insight::format_value(params$Coefficient),
     ", ",
     insight::format_ci(params$CI_low, params$CI_high, ci = ci),
-    ", z = ",
-    insight::format_value(params$z),
+    ", ",
+    stat_text,
     ", ",
     insight::format_p(params$p, stars = FALSE, digits = "apa")
   )
@@ -84,12 +96,25 @@ report_text.Arima <- function(x, table = NULL, ...) {
   )
 
   n_obs <- x$nobs
+  method <- x$call$method
+  if (is.null(method)) {
+    method <- "CSS-ML"
+  }
+  method_text <- switch(
+    if (is.character(method) && length(method) == 1L) method else "",
+    "CSS-ML" = " (estimated using conditional sum of squares followed by maximum likelihood)",
+    "ML" = " (estimated using maximum likelihood)",
+    "CSS" = " (estimated using conditional sum of squares)",
+    ""
+  )
   results_text <- paste0(
     "We fitted an ",
     order_text,
     " model to a time series of ",
     n_obs,
-    " observations (estimated using maximum likelihood). Within this model:\n\n",
+    " observations",
+    method_text,
+    ". Within this model:\n\n",
     paste(param_text, collapse = "\n")
   )
   as.report_text(results_text)
