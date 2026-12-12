@@ -157,13 +157,20 @@ report_sample <- function(
   # make clean data frame
   class(data) <- "data.frame"
 
-  # character to factor
-  data[] <- lapply(data, function(i) {
-    if (is.character(i)) {
-      i <- as.factor(i)
-    }
-    i
-  })
+  # character to factor, logical to factor with both levels, so that the
+  # proportion of `TRUE` is reported
+  data[] <- stats::setNames(
+    lapply(names(data), function(cn) {
+      i <- data[[cn]]
+      if (is.character(i)) {
+        i <- as.factor(i)
+      } else if (is.logical(i) && !cn %in% c(by, weights)) {
+        i <- factor(i, levels = c(FALSE, TRUE))
+      }
+      i
+    }),
+    names(data)
+  )
 
   # coerce by columns to factor
   groups <- as.data.frame(lapply(data[by], factor))
@@ -489,15 +496,9 @@ report_sample <- function(
         1 +
         z * sqrt(z^2 + 2 - 1 / n + 4 * p * (n * quant - 1))) /
         (2 * (n + z^2))
-      # close to 0 or 1, then CI is 0 resp. 1
-      fix_ci <- p < 0.00001 | ci_low < 0.00001
-      if (any(fix_ci)) {
-        ci_low[fix_ci] <- 0
-      }
-      fix_ci <- p > 0.99999 | ci_high > 0.99999
-      if (any(fix_ci)) {
-        ci_high[fix_ci] <- 1
-      }
+      # Skip undefined intervals when clamping bounds near zero or one.
+      ci_low[which(p < 0.00001 | ci_low < 0.00001)] <- 0
+      ci_high[which(p > 0.99999 | ci_high > 0.99999)] <- 1
       out <- list(ci_low = ci_low, ci_high = ci_high)
     } else {
       prop <- (2 * n * p) + z^2
