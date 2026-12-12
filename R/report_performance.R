@@ -90,11 +90,15 @@ print.report_performance <- print.report_text
   # R2
   if ("R2" %in% names(performance)) {
     r2 <- attributes(performance)$r2
+    # betareg reports the pseudo R2 of Ferrari and Cribari-Neto (2004)
+    r2_name <- if (inherits(x, "betareg")) "Ferrari's R2" else "R2"
 
     r2_text <- paste0(
       "The model's explanatory power is ",
       effectsize::interpret_r2(performance$R2, ...),
-      " (R2 = ",
+      " (",
+      r2_name,
+      " = ",
       insight::format_value(performance$R2)
     )
 
