@@ -17,6 +17,7 @@ report_participants(
   spell_n = FALSE,
   digits = 1,
   threshold = 10,
+  output = c("text", "table"),
   group = NULL,
   ...
 )
@@ -56,13 +57,23 @@ instead of \code{"3 participants"}).}
 \item{threshold}{Percentage after which to combine, e.g., countries (default is 10\%,
 so countries that represent less than 10\% will be combined in the "other" category).}
 
+\item{output}{Character, either \code{"text"} (default) or \code{"table"}. With
+\code{"text"}, the function returns the description as a single character
+string. With \code{"table"}, it returns the same information as a data frame
+in long format (see 'Value').}
+
 \item{group}{Deprecated. Use \code{by} instead.}
 
 \item{...}{Arguments passed to or from other methods.}
 }
 \value{
-A character vector with description of the "participants", based on
-the information provided in \code{data}.
+For \code{output = "text"}, a character vector with description of the
+"participants", based on the information provided in \code{data}. For
+\code{output = "table"}, a data frame with the columns \code{Variable}, \code{Level} and
+\code{Summary}, and one row for the number of participants and for each
+statistic or category of the variables found in \code{data}. Counts are shown
+as \code{n (percent)}. Missing values are shown in the \code{"missing"} category.
+If \code{by} is set, the data frame has an additional first column \code{Group}.
 }
 \description{
 A helper function to help you format the participants data (age, sex, ...) in
@@ -120,6 +131,9 @@ report_participants(data)
 
 # Race/ethnicity, control presentation treshold
 report_participants(data, threshold = 5)
+
+# Table output
+report_participants(data, output = "table")
 
 # Repeated measures data
 data <- data.frame(

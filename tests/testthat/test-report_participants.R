@@ -197,3 +197,80 @@ test_that("report_participants different gender spellings", {
     report_participants(data)
   )
 })
+
+test_that("report_participants, table output", {
+  data <- data.frame(
+    Age = c(22, 23, 54, 21, 8, NA),
+    Sex = c("Intersex", "F", "M", "M", "F", NA),
+    Gender = c("N", "W", "W", "M", "M", "M"),
+    Country = c("USA", "USA", "USA", "Canada", "India", "USA"),
+    stringsAsFactors = FALSE
+  )
+  # text output is unchanged
+  expect_type(report_participants(data), "character")
+  expect_length(report_participants(data), 1L)
+  expect_null(attributes(report_participants(data)))
+
+  out <- report_participants(data, output = "table")
+  expect_s3_class(out, "data.frame")
+  expect_named(out, c("Variable", "Level", "Summary"))
+  expect_identical(out$Summary[out$Variable == "Participants"], "6")
+  expect_identical(
+    out$Summary[out$Variable == "Age" & out$Level == "Mean (SD)"],
+    "25.6 (17.0)"
+  )
+  expect_identical(
+    out$Summary[out$Variable == "Age" & out$Level == "missing"],
+    "1 (16.7%)"
+  )
+  expect_identical(
+    out$Summary[out$Variable == "Sex"],
+    c("2 (33.3%)", "2 (33.3%)", "1 (16.7%)", "1 (16.7%)")
+  )
+  expect_identical(
+    out$Level[out$Variable == "Sex"],
+    c("female", "male", "other", "missing")
+  )
+  expect_identical(
+    out$Level[out$Variable == "Gender"],
+    c("women", "men", "non-binary")
+  )
+  expect_identical(
+    out$Level[out$Variable == "Country"],
+    c("USA", "Canada", "India")
+  )
+  # rare countries are combined
+  out2 <- report_participants(data, threshold = 20, output = "table")
+  expect_identical(
+    out2$Level[out2$Variable == "Country"],
+    c("USA", "other")
+  )
+  expect_identical(out2$Summary[out2$Level == "other" & out2$Variable == "Country"], "2 (33.3%)")
+})
+
+test_that("report_participants, table output with by and participants", {
+  data <- data.frame(
+    Age = c(22, 22, 54, 54, 8, 8, 42, 42),
+    Sex = c("I", "I", "M", "M", "F", "F", "F", "F"),
+    Participant = c("S1", "S1", "s2", "s2", "s3", "s3", "s4", "s4"),
+    Condition = c("A", "A", "A", "A", "B", "B", "B", "B"),
+    stringsAsFactors = FALSE
+  )
+  out <- report_participants(
+    data,
+    participants = "Participant",
+    by = "Condition",
+    output = "table"
+  )
+  expect_named(out, c("Group", "Variable", "Level", "Summary"))
+  expect_identical(unique(out$Group), c("Condition - A", "Condition - B"))
+  expect_identical(
+    out$Summary[out$Variable == "Participants"],
+    c("2", "2")
+  )
+  expect_identical(
+    out$Summary[out$Variable == "Age" & out$Level == "Mean (SD)"],
+    c("38.0 (22.6)", "25.0 (24.0)")
+  )
+  expect_error(report_participants(data, output = "html"))
+})
