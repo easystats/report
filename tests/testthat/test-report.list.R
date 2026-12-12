@@ -8,5 +8,5 @@ test_that("report.list reports each element (#295)", {
   expect_s3_class(r$Petal.Width, "report")
   expect_match(as.character(r$Petal.Length), "Paired t-test", fixed = TRUE)
 
-  expect_error(report(list()), "not supported")
+  expect_error(report(list()), "empty list")
 })

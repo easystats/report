@@ -14,11 +14,11 @@
 #'   function(y) t.test(y, iris$Sepal.Length, paired = TRUE)
 #' )
 #' report(tests)
-#' @return A named list of objects of class [report()].
+#' @return A list of objects with class `report`, with one element per element of `x`.
 #' @export
 report.list <- function(x, ...) {
   if (length(x) == 0L) {
-    stop(.error_message(x, "report()"), call. = FALSE)
+    insight::format_error("Cannot report an empty list.")
   }
   lapply(x, report, ...)
 }
