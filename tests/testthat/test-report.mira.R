@@ -20,5 +20,5 @@ test_that("report.mira reports the CI level, df and statistic (#494)", {
   txt <- as.character(report_text(fit, ci = 0.9))
   expect_match(txt, "90% CI", fixed = TRUE)
   expect_false(grepl("95% CI", txt, fixed = TRUE))
-  expect_match(txt, "t\(\d+\.\d+\) = ")
+  expect_match(txt, "t\\(\\d+\\.\\d+\\) = ")
 })
