@@ -15,6 +15,7 @@ Magnusson
 Mattan
 Newcombe
 ORCID
+PERMANOVA
 RMarkdown
 Rhat
 SEXIT
@@ -35,6 +36,7 @@ glmmTMB
 htest
 ivreg
 participants’
+permutational
 pre
 rstanarm
 sIgnificance

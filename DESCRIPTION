@@ -136,6 +136,7 @@ Collate:
     'report.sessionInfo.R'
     'report.survreg.R'
     'report.test_performance.R'
+    'report.vegan.R'
     'report.zeroinfl.R'
     'report_ai.R'
     'report_effectsize.R'
