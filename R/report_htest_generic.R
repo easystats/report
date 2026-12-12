@@ -54,6 +54,11 @@
   if (is.null(parameter_names)) {
     parameter_names <- rep("", length(parameter))
   }
+  # unnamed parameters get stable, unique names
+  missing_name <- is.na(parameter_names) | !nzchar(parameter_names)
+  parameter_names[missing_name] <- paste0("parameter_", which(missing_name))
+  parameter_names <- make.unique(parameter_names, sep = "_")
+  names(parameter) <- parameter_names
   is_df <- parameter_names %in% c("df", "num df", "denom df")
   list(df = unname(parameter[is_df]), other = parameter[!is_df])
 }
