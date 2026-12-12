@@ -45,6 +45,12 @@ articles:
           - report_table
           - report_ai
 
+    - title: From the easystats blog
+      navbar: ~
+      contents:
+          - articles/report_anova
+          - articles/report_correlation
+
 reference:
     - title: Report Statistical Information
       desc: |
