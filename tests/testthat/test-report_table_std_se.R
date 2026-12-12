@@ -45,11 +45,38 @@ test_that("report_table() prints a labelled SE of standardized coefficients", {
   expect_no_match(out, "Std_Coefficient", fixed = TRUE)
 })
 
+test_that("report_table() uses the odds-ratio scale for standardized SEs", {
+  model <- glm(vs ~ disp, data = mtcars, family = binomial())
+  scaled_data <- transform(mtcars, disp = as.numeric(scale(disp)))
+  refit <- update(model, data = scaled_data)
+  refit_se <- sqrt(diag(vcov(refit))) * exp(coef(refit))
+  predictor_scale <- stats::sd(mtcars$disp)
+  scaled_slope <- coef(model)[["disp"]] * predictor_scale
+  scaled_se <- sqrt(vcov(model)["disp", "disp"]) * predictor_scale
+  non_refit_se <- c(`(Intercept)` = NA_real_, disp = scaled_se * exp(scaled_slope))
+
+  for (method in c("refit", "basic", "posthoc")) {
+    tab <- report_table(model, effectsize_method = method, ci = 0.8, exponentiate = TRUE)
+    expected <- if (method == "refit") refit_se else non_refit_se
+    rows <- match(names(expected), tab$Parameter)
+    expect_equal(tab$Std_Odds_Ratio_SE[rows], unname(expected), info = method)
+  }
+})
+
 test_that("report_table() omits the SE when it is unavailable", {
   skip_on_cran()
   skip_if_not_installed("rstanarm")
   model <- insight::download_model("stanreg_lm_1")
   skip_if(is.null(model))
   tab <- report_table(model, effectsize_method = "basic")
-  expect_false(any(grepl("_SE$", names(tab))))
+  expect_false(any(endsWith(names(tab), "_SE")))
+})
+
+test_that("standardization preserves a zero standard error for a zero slope", {
+  data <- data.frame(y = c(1, 0, 0, 0), x = c(0, 1, 0, 0), z = c(1, 0, 0, 0))
+  model <- lm(y ~ x + z - 1, data = data)
+  tab <- suppressWarnings(report_table(model, effectsize_method = "basic"))
+  row <- match("x", tab$Parameter)
+  expect_identical(tab$Std_Coefficient[row], 0)
+  expect_identical(tab$Std_Coefficient_SE[row], 0)
 })
