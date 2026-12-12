@@ -1,5 +1,9 @@
 # report (devel)
 
+New features
+
+* `print()` for `report_text()` objects gains the argument `highlight` (default `getOption("report_highlight", FALSE)`). With `highlight = TRUE` or a color name, the parenthesized statistics are printed in color in consoles that support ANSI colors. The default output is unchanged (#7).
+
 Bug fixes
 
 * `report()` now supports `afex_aov` models from the afex package. It reports the ANOVA table stored in the model, which `print()` shows, and names its sphericity correction. ANOVA reports include the denominator degrees of freedom when the table stores them as `df_error`, e.g. for `afex` and `lmerTest` tables (#147, #425).
