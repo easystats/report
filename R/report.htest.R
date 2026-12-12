@@ -41,6 +41,18 @@ report.htest <- function(x, ...) {
 }
 
 
+.stop_unsupported_htest <- function(x) {
+  insight::format_error(
+    paste0(
+      "The test `",
+      x$method,
+      "` is not yet supported. Please open an issue at ",
+      "{.url https://github.com/easystats/report/issues}."
+    )
+  )
+}
+
+
 # report_effectsize -------------------------------------------------------
 
 #' @rdname report.htest
@@ -137,15 +149,11 @@ report_effectsize.htest <- function(x, table = NULL, ...) {
   # TODO: Chi-squared test -------------
 
   if (
-    (model_info$is_xtab && !model_info$is_chi2test) ||
+    isTRUE(model_info$is_binomtest) ||
+      (model_info$is_xtab && !model_info$is_chi2test) ||
       model_info$is_onewaytest
   ) {
-    stop(
-      insight::format_message(
-        "This test is not yet supported. Please open an issue at {.url https://github.com/easystats/report/issues}."
-      ),
-      call. = FALSE
-    )
+    .stop_unsupported_htest(x)
   }
 
   parameters <- paste0(out$interpretation, " (", out$statistics, ")")

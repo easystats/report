@@ -112,7 +112,7 @@ chi2_type <- function(x) {
   } else if (grepl("McNemar", x$method, fixed = TRUE)) {
     out <- "mcnemar"
   } else {
-    out <- "unknown"
+    out <- "other"
   }
   out
 }
