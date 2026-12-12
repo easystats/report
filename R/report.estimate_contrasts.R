@@ -46,7 +46,7 @@ report_text.estimate_contrasts <- function(x, table = NULL, ...) {
     " and ",
     x$Level2,
     " is ",
-    ifelse(x$Difference < 0, " negative", "positive"),
+    ifelse(x$Difference < 0, "negative", "positive"),
     " and ",
     ifelse(x$p < 0.05, "statistically significant", "not statistically significant"),
     " (difference = ",

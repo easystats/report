@@ -175,8 +175,7 @@ test_that("report.lm - exponentiated estimates use 1 as null value", {
 })
 
 test_that("report.lm writes 'not statistically significant' (#158)", {
-  set.seed(1)
-  d <- data.frame(y = rnorm(30), x = rnorm(30))
+  d <- data.frame(x = 1:10, y = rep(c(1, 2), 5))
   r <- as.character(report(lm(y ~ x, data = d)))
   expect_match(r, "is not statistically significant and", fixed = TRUE)
   expect_no_match(r, "non-significant", fixed = TRUE)
