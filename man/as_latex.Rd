@@ -43,6 +43,5 @@ r <- report(lm(mpg ~ wt + cyl, data = mtcars))
 as_latex(r)
 print_latex(r)
 
-# Pipe-friendly
-report_text(lm(mpg ~ wt, data = mtcars)) |> print_latex()
+print_latex(report_text(lm(mpg ~ wt, data = mtcars)))
 }

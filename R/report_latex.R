@@ -27,8 +27,7 @@
 #' as_latex(r)
 #' print_latex(r)
 #'
-#' # Pipe-friendly
-#' report_text(lm(mpg ~ wt, data = mtcars)) |> print_latex()
+#' print_latex(report_text(lm(mpg ~ wt, data = mtcars)))
 #' @export
 as_latex <- function(x, ...) {
   UseMethod("as_latex")
@@ -110,7 +109,7 @@ knit_print.report_latex <- function(x, ...) {
   }
 
   # minus signs of negative numbers
-  x <- gsub("(?<=[=\\[( ])-(?=[0-9.])", "$-$", x, perl = TRUE)
+  x <- gsub("(?:^|(?<=[=\\[(\\s]))-(?=[0-9]|\\.[0-9])", "$-$", x, perl = TRUE)
 
   .latex_itemize(strsplit(x, "\n", fixed = TRUE)[[1L]])
 }

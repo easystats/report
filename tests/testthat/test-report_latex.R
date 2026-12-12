@@ -20,6 +20,18 @@ test_that("as_latex() converts blocks of list items to itemize", {
   )
 })
 
+test_that("as_latex() converts negative numbers at the start of a line", {
+  out <- as_latex(c("-1.25", "\t-2", "range 1-3", "- item", "A\r\n-.5"))
+  expect_identical(
+    unclass(out),
+    paste(
+      "$-$1.25", "\t$-$2", "range 1-3", "\\begin{itemize}", "\\item item",
+      "\\end{itemize}", "A", "$-$.5",
+      sep = "\n"
+    )
+  )
+})
+
 test_that("as_latex() handles a list at the start and the end of the text", {
   out <- as_latex(c("- a", "- b"))
   expect_identical(
