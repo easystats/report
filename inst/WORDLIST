@@ -34,6 +34,7 @@ github
 glmmTMB
 htest
 ivreg
+knitr
 participants’
 pre
 rstanarm
