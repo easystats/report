@@ -81,6 +81,7 @@ Suggests:
     lmerTest,
     loo,
     nlme,
+    ordinal,
     dplyr,
     Formula,
     rmarkdown,
@@ -129,6 +130,7 @@ Collate:
     'report.stanreg.R'
     'report.brmsfit.R'
     'report.character.R'
+    'report.clm.R'
     'report.compare.loo.R'
     'report.compare_performance.R'
     'report.coxph.R'
