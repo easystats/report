@@ -141,6 +141,7 @@ Collate:
     'report.glmmTMB.R'
     'report.ivreg.R'
     'report.lavaan.R'
+    'report.list.R'
     'report.lme.R'
     'report.mediate.R'
     'report.numeric.R'
