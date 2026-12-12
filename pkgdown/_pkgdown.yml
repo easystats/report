@@ -91,6 +91,7 @@ reference:
           - report.bayesfactor_models
           - report.brmsfit
           - report.compare_performance
+          - report.gwr
           - report.htest
           - report.lavaan
           - report.lm
