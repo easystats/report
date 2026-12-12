@@ -61,5 +61,7 @@ test_that("report.BFBayesFactor - linear models (#410)", {
   expect_match(r, "cond + id model", fixed = TRUE)
 
   rez <- BayesFactor::lmBF(y ~ cond, data = d, progress = FALSE)
-  expect_no_error(report(rez))
+  r <- expect_no_error(report(rez))
+  expect_match(r, "evidence", fixed = TRUE)
+  expect_match(r, "cond model", fixed = TRUE)
 })

@@ -2,7 +2,7 @@
 
 Bug fixes
 
-* `report()` for `BFBayesFactor` objects with linear models, such as `BayesFactor::lmBF()` and `anovaBF()`, no longer fails with "the condition has length > 1" and reports the model comparison (#410).
+* `report()` for `BFBayesFactor` objects with linear models, such as `BayesFactor::lmBF()` and `anovaBF()`, no longer fails with the error `the condition has length > 1`. `report()` reports the model comparison (#410).
 
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
 
