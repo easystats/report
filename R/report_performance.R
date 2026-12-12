@@ -90,8 +90,15 @@ print.report_performance <- print.report_text
   # R2
   if ("R2" %in% names(performance)) {
     r2 <- attributes(performance)$r2
-    # quantile regression reports the pseudo R2 of Koenker and Machado (1999)
-    r2_name <- if (inherits(x, "rq")) "pseudo R2" else "R2"
+    # quantile regression reports the pseudo R2 of Koenker and Machado (1999),
+    # betareg the pseudo R2 of Ferrari and Cribari-Neto (2004)
+    r2_name <- if (inherits(x, "rq")) {
+      "pseudo R2"
+    } else if (inherits(x, "betareg")) {
+      "Ferrari's R2"
+    } else {
+      "R2"
+    }
 
     r2_text <- paste0(
       "The model's explanatory power is ",
