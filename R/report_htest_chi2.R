@@ -10,9 +10,7 @@
 
 .report_effectsize_chi2 <- function(x, dot_args, rules = "funder2019") {
   if (!chi2_type(x) %in% c("pearson", "probabilities")) {
-    insight::format_error(
-      "This test is not yet supported. Please open an issue at {.url https://github.com/easystats/report/issues}."
-    )
+    .stop_unsupported_htest(x)
   }
   es_args <- c(list(x), dot_args)
   es_table <- do.call(effectsize::effectsize, es_args)
