@@ -157,26 +157,23 @@ print.report_table <- function(
 ) {
   style <- match.arg(style, c("default", "apa"))
 
-  # try to guess appropriate caption and footer
-  caption <- .report_table_caption(x)
-  footer <- .report_table_footer(x)
-
   dots <- list(...)
-  style_args <- .report_table_style(style)
-  dots <- c(dots, style_args[setdiff(names(style_args), names(dots))])
+  defaults <- c(
+    .report_table_style(style),
+    list(caption = .report_table_caption(x), footer = .report_table_footer(x))
+  )
+  dots <- c(dots, defaults[setdiff(names(defaults), names(dots))])
 
   cat(do.call(
     insight::export_table,
-    c(list(format(x, ...), caption = caption, footer = footer), dots)
+    c(list(format(x, ...)), dots)
   ))
   invisible(x)
 }
 
 # Arguments of `insight::export_table()` for each print style
-#' @keywords internal
 .report_table_style <- function(style) {
-  switch(
-    style,
+  switch(style,
     apa = list(sep = "  ", header = "-", empty_line = "-"),
     list()
   )

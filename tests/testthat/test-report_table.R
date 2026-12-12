@@ -123,9 +123,9 @@ test_that("print.report_table styles", {
 
   # apa output has no vertical lines and a rule above the fit indices
   expect_false(any(grepl("|", apa, fixed = TRUE)))
-  rules <- grep("^-+$", apa)
-  expect_gte(length(rules), 2L)
-  expect_match(apa[rules[1] + 5L], "^-+$")
+  fit_rows <- grep("^AIC[[:space:]]", apa)
+  expect_gt(length(fit_rows), 0L)
+  expect_true(all(grepl("^-+$", apa[fit_rows - 1L])))
 
   # explicit arguments override the style
   expect_true(any(grepl("|", capture.output(print(table, style = "apa", sep = " | ")), fixed = TRUE)))
@@ -136,4 +136,17 @@ test_that("print.report_table styles", {
     expect_identical(capture.output(print(table)), apa)
   )
   expect_error(print(table, style = "unknown"))
+})
+
+test_that("print.report_table accepts explicit captions and footers", {
+  table <- report_table(t.test(mtcars$mpg))
+  caption <- capture.output(print(table, caption = "Custom caption"))
+  footer <- capture.output(print(table, style = "apa", footer = "Custom footer"))
+  no_caption_footer <- capture.output(print(table, style = "apa", caption = NULL, footer = NULL))
+
+  expect_true(any(grepl("Custom caption", caption, fixed = TRUE)))
+  expect_true(any(grepl("Alternative hypothesis", caption, fixed = TRUE)))
+  expect_true(any(grepl("One Sample t-test", footer, fixed = TRUE)))
+  expect_true(any(grepl("Custom footer", footer, fixed = TRUE)))
+  expect_false(any(grepl("One Sample t-test|Alternative hypothesis", no_caption_footer)))
 })
