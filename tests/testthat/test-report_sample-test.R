@@ -75,7 +75,8 @@ test_that("report_sample(test = TRUE) handles non-factor categorical and date co
     g = rep(c("a", "b"), each = 6),
     l = c(TRUE, TRUE, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE, TRUE, FALSE, TRUE, TRUE),
     s = rep(c("u", "v", "w"), 4),
-    day = as.Date("2026-01-01") + c(0:5, 3:8)
+    day = as.Date("2026-01-01") + c(0:5, 3:8),
+    stringsAsFactors = FALSE
   )
   g <- factor(d$g)
   fp <- function(p) insight::format_p(p, name = NULL)
@@ -97,10 +98,11 @@ test_that("report_sample(test = TRUE) handles non-factor categorical and date co
 })
 
 test_that("report_sample(test = TRUE) warns with the variable name if a test fails (#72)", {
-  d <- data.frame(g = rep(c("a", "b"), each = 5), x = 1)
+  d <- data.frame(g = rep(c("a", "b"), each = 5), x = 1, stringsAsFactors = FALSE)
   expect_warning(
-    out <- report_sample(d, by = "g", test = TRUE),
+    report_sample(d, by = "g", test = TRUE),
     "Could not compute the test for `x`"
   )
+  out <- suppressWarnings(report_sample(d, by = "g", test = TRUE))
   expect_identical(out$p, "")
 })
