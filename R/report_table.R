@@ -127,6 +127,17 @@ format.report_table <- function(x, ...) {
   x$Method <- NULL
   x$Alternative <- NULL
 
+  # `insight::format_table()` mislabels more than one "Std_*" column that is
+  # not a CI column, so label the SE of standardized estimates here
+  std_se <- grepl("^Std_.+_SE$", names(x))
+  names(x)[std_se] <- gsub(
+    "Coefficient",
+    "Coef.",
+    gsub("_", " ", sub("_SE$", " SE", names(x)[std_se]), fixed = TRUE),
+    fixed = TRUE
+  )
+  names(x)[std_se] <- sub("^Std ", "Std. ", names(x)[std_se])
+
   insight::format_table(x, ...)
 }
 

@@ -126,6 +126,10 @@ report_effectsize.lm <- function(x, effectsize_method = "refit", ...) {
     start_col <- 3L
   }
 
+  # standard errors of the standardized coefficients (not available for all
+  # models and methods, e.g., Bayesian models)
+  std_se <- .std_coefficient_se(effect_table, estimate)
+
   effect_table <- as.data.frame(effect_table)[c(
     merge_by,
     estimate,
@@ -136,6 +140,17 @@ report_effectsize.lm <- function(x, effectsize_method = "refit", ...) {
     paste0(estimate, "_CI_low"),
     paste0(estimate, "_CI_high")
   )
+  if (!is.null(std_se)) {
+    se_name <- paste0(estimate, "_SE")
+    effect_table[[se_name]] <- std_se
+    # place the SE next to the estimate, as in `parameters::model_parameters()`
+    effect_table <- effect_table[c(
+      merge_by,
+      estimate,
+      se_name,
+      paste0(estimate, c("_CI_low", "_CI_high"))
+    )]
+  }
 
   rules <- .text_effectsize(attr(attr(interpret, "rules"), "rule_name"))
   parameters <- paste0(interpretation, " (", statistics, ")")
@@ -199,7 +214,7 @@ report_table.lm <- function(x, include_effectsize = TRUE, ...) {
   table_full <- datawizard::data_remove(params, "SE")
   params_table <- datawizard::data_remove(
     table_full,
-    select = "(_CI_low|_CI_high)$",
+    select = "(_CI_low|_CI_high|_SE)$",
     regex = TRUE,
     verbose = FALSE
   )
@@ -777,6 +792,23 @@ report_info.lm <- function(
   # }
 
   as.report_info(info_text)
+}
+
+# Standard errors of standardized coefficients, as attached by
+# `effectsize::standardize_parameters()`. Returns `NULL` if unavailable.
+.std_coefficient_se <- function(effect_table, estimate) {
+  se <- attr(effect_table, "standard_error")
+  if (is.data.frame(se)) {
+    se <- se$SE
+  }
+  if (!is.numeric(se) || length(se) != nrow(effect_table)) {
+    return(NULL)
+  }
+  se <- as.vector(se)
+  # fixed intercept of standardized models has no uncertainty
+  coefs <- effect_table[[estimate]]
+  se[!is.na(se) & se == 0 & coefs == 0] <- NA_real_
+  se
 }
 
 .skip_intercept_only_refit <- function(x, effectsize_method = "refit", ...) {

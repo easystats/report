@@ -61,6 +61,8 @@ Bug fixes
 * Fixed duplicated report text for data frames grouped by multiple variables.
 New features
 
+* `report_table()` for `lm`, `glm` and mixed models returns the standard error of the standardized coefficients in the column `Std_Coefficient_SE` (`Std_Odds_Ratio_SE` etc. for exponentiated estimates), taken from `effectsize::standardize_parameters()`. It matches the `effectsize_method` in use. The column is absent where effectsize returns no standard error, e.g. for Bayesian models. Intervals that account for the uncertainty of the standard deviations used for standardization are not available yet (#94).
+
 * `report()` supports `betareg` models and labels their pseudo R2 as Ferrari's R2. `report()` and `format_model()` describe beta regression models, including `glmmTMB` models with a beta family, as beta models instead of logistic models (#386).
 
 * `report()` names the type of sums of squares in ANOVA reports, for example "The Type III ANOVA suggests that:", using the type returned by `parameters::model_parameters()` (#159).
