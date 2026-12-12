@@ -34,6 +34,7 @@ github
 glmmTMB
 htest
 ivreg
+knitr
 participants’
 pre
 rstanarm
@@ -41,6 +42,7 @@ sIgnificance
 setosa
 suboptimal
 tidyverse
+tinytable
 unarchive
 versicolor
 virginica

@@ -56,11 +56,16 @@ knit_print.report_table <- function(x, layout = "horizontal", ...) {
 
 # Return the table as export object (`format = "markdown"`, `"html"`, `"latex"`)
 # or as character (`format = "text"`).
-.report_table_export <- function(x, format = "text", layout = "horizontal", ...) {
+.report_table_export <- function(x, format = "text", layout = "horizontal", caption = NULL, footer = NULL, ...) {
   format <- match.arg(format, c("text", "markdown", "html", "latex"))
   layout <- match.arg(layout, c("horizontal", "vertical"))
-  caption <- .report_table_caption(x)
-  footer <- .report_table_footer(x)
+  # a caption or footer passed by the user overrides the guessed one
+  if (is.null(caption)) {
+    caption <- .report_table_caption(x)
+  }
+  if (is.null(footer)) {
+    footer <- .report_table_footer(x)
+  }
 
   x <- .report_table_layout(format(x, ...), layout)
 
