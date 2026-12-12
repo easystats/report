@@ -8,7 +8,7 @@ test_that("report.multinom (#298)", {
   # one coefficient per predictor and response level, versus the first level
   expect_match(txt, "(log odds of cyl = 6 versus cyl = 4)", fixed = TRUE)
   expect_match(txt, "(log odds of cyl = 8 versus cyl = 4)", fixed = TRUE)
-  expect_equal(lengths(regmatches(txt, gregexpr("The effect of ", txt, fixed = TRUE))), 4L)
+  expect_identical(lengths(regmatches(txt, gregexpr("The effect of ", txt, fixed = TRUE))), 4L)
 
   # estimates, CIs and p-values match summary()
   smry <- summary(model)
@@ -44,15 +44,16 @@ test_that("report.multinom (#298)", {
   tab <- suppressWarnings(report_table(model))
   expect_s3_class(tab, "report_table")
   expect_false("Std_Coefficient" %in% names(tab))
-  expect_equal(sum(tab$Parameter == "mpg", na.rm = TRUE), 2L)
-  expect_equal(tab$Fit[tab$Parameter == "AIC" & !is.na(tab$Parameter)], stats::AIC(model))
+  expect_identical(sum(tab$Parameter == "mpg", na.rm = TRUE), 2L)
+  expect_equal(tab$Fit[tab$Parameter == "AIC" & !is.na(tab$Parameter)], stats::AIC(model), tolerance = 1e-8)
 })
 
 test_that("report.multinom accepts include_effectsize", {
   skip_if_not_installed("nnet")
   model <- nnet::multinom(factor(cyl) ~ factor(am) + mpg, data = mtcars, trace = FALSE)
-  expect_no_error(out <- suppressWarnings(report(model, include_effectsize = FALSE)))
-  expect_equal(
+  expect_no_error(suppressWarnings(report(model, include_effectsize = FALSE)))
+  out <- suppressWarnings(report(model, include_effectsize = FALSE))
+  expect_identical(
     as.character(out),
     as.character(suppressWarnings(report(model)))
   )
