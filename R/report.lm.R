@@ -872,6 +872,7 @@ report_text.lm <- function(x, table = NULL, ...) {
 # stored by `parameters::model_parameters()` (e.g. "Odds Ratio" when
 # `exponentiate = TRUE`). OR requires a logit link, RR and IRR a log link.
 # Rows of other model components (e.g. zero-inflation) keep "beta".
+# When every component is missing, apply the coefficient label to all rows.
 #' @keywords internal
 .estimate_label <- function(coefficient_name, link_function, component = NULL) {
   lbls <- c("Odds Ratio" = "OR", "Risk Ratio" = "RR", IRR = "IRR")
@@ -886,6 +887,9 @@ report_text.lm <- function(x, table = NULL, ...) {
   }
   if (is.null(component)) {
     return(label)
+  }
+  if (all(is.na(component))) {
+    return(rep(label, length(component)))
   }
   ifelse(is.na(component) | component != "conditional", "beta", label)
 }
