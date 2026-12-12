@@ -5,12 +5,15 @@ Args
 BayesFactor
 BibLaTeX
 CMD
+Cronbach's
 CSL
 ELPD
 ENP
 Gabry
 Hotfix
 IC
+lavaan
+lfe
 LLM
 LLMs
 Magnusson
@@ -19,9 +22,12 @@ Newcombe
 ORCID
 RMarkdown
 Rhat
+rstatix
 SEXIT
 Shachar
 Sivula
+Stata
+Stata's
 Vehtari
 afex
 amongst
@@ -48,4 +54,6 @@ tidyverse
 unarchive
 versicolor
 virginica
+WAIC
+Welch
 ’s
