@@ -47,7 +47,9 @@
 #' statistic, e.g. `Mean x (SD)` or `Species [setosa], %`. If `FALSE`, the
 #' row labels contain only the variable names and levels, and the printed
 #' caption names the statistics instead, e.g. "Mean (SD) for numeric variables,
-#' % for levels of categorical variables".
+#' % for levels of categorical variables". The caption note is stored in the
+#' `"indices"` attribute of the returned object and is only set when at least
+#' one label was recognized.
 #' @param group_by Deprecated. Use `by` instead.
 #' @inheritParams report.data.frame
 #'
@@ -286,14 +288,14 @@ report_sample <- function(
 # Remove the names of the statistics from the row labels and store them in an
 # attribute that is used for the caption of the printed table
 .remove_sample_indices <- function(out, centrality, n) {
-  labels <- out[[1]]
+  labels <- out[["Variable"]]
   numeric_pattern <- "^(Mean|Median) (.*) \\((SD|MAD)\\)(, n)?$"
   factor_pattern <- "^(.*) (\\[[^]]*\\]), %(, n)?$"
   is_numeric <- grepl(numeric_pattern, labels)
   is_factor <- grepl(factor_pattern, labels)
   labels <- sub(numeric_pattern, "\\2", labels)
   labels <- sub(factor_pattern, "\\1 \\2", labels)
-  out[[1]] <- labels
+  out[["Variable"]] <- labels
 
   indices <- c(
     if (any(is_numeric)) {
@@ -308,7 +310,9 @@ report_sample <- function(
   if (isTRUE(n) && nzchar(note)) {
     note <- paste0(note, ", each followed by n")
   }
-  attr(out, "indices") <- note
+  if (nzchar(note)) {
+    attr(out, "indices") <- note
+  }
   out
 }
 

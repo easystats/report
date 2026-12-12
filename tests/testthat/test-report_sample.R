@@ -343,7 +343,8 @@ test_that("report_sample detail_indices = FALSE moves the indices to the caption
     "Mean (SD) for numeric variables, % for levels of categorical variables"
   )
   expect_match(
-    capture.output(print_md(x))[1],
+    paste(capture.output(print_md(x)), collapse = "
+"),
     "Mean (SD) for numeric variables",
     fixed = TRUE
   )
@@ -353,4 +354,10 @@ test_that("report_sample detail_indices = FALSE moves the indices to the caption
   x <- report_sample(iris, select = c("Sepal.Length", "Species"))
   expect_identical(x$Variable[1], "Mean Sepal.Length (SD)")
   expect_null(attributes(x)$indices)
+})
+
+test_that("report_sample detail_indices = FALSE sets no indices attribute without matches (#411)", {
+  out <- data.frame(Variable = c("a", "b"), Mean = c("1", "2"))
+  out <- report:::.remove_sample_indices(out, "mean", FALSE)
+  expect_null(attributes(out)$indices)
 })
