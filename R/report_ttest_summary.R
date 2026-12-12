@@ -12,9 +12,14 @@
 #' @param data Optional data frame. It is required for tests with a formula
 #'   interface and the `data` argument, e.g. `t.test(mpg ~ am, data = mtcars)`,
 #'   because the data cannot be retrieved from the test object.
-#' @param digits Number of digits of means, standard errors and standard
-#'   deviations.
+#' @param digits Number of digits of means, standard errors, standard
+#'   deviations, confidence limits, and the test statistic and degrees of
+#'   freedom in the footer.
 #' @param ... Currently ignored.
+#'
+#' @details The confidence intervals are always two-sided and use the
+#' confidence level of `x`, also when `x` was computed with a one-sided
+#' `alternative`. The footer shows the p-values of all three alternatives.
 #'
 #' @return A data frame of class `report_ttest_summary` with the columns
 #'   `Group`, `Obs`, `Mean`, `SE`, `SD`, `CI_low` and `CI_high`. The test
@@ -107,8 +112,8 @@ print.report_ttest_summary <- function(x, digits = NULL, ...) {
 
   footer <- paste0(
     "\n",
-    attr(x, "label"), "    t = ", insight::format_value(attr(x, "statistic")), "\n",
-    "Ho: ", attr(x, "null"), "    df = ", insight::format_value(attr(x, "df")), "\n",
+    attr(x, "label"), "    t = ", insight::format_value(attr(x, "statistic"), digits = digits), "\n",
+    "Ho: ", attr(x, "null"), "    df = ", insight::format_value(attr(x, "df"), digits = digits), "\n",
     "Ha: lower: ", insight::format_p(p[["lower"]], name = "Pr"),
     " | two-sided: ", insight::format_p(p[["two_sided"]], name = "Pr"),
     " | upper: ", insight::format_p(p[["upper"]], name = "Pr"), "\n"
@@ -132,6 +137,17 @@ print.report_ttest_summary <- function(x, digits = NULL, ...) {
   )
 }
 
+# Evaluates a term of the formula in the data. Returns NULL on failure.
+.ttest_eval <- function(term, data) {
+  if (is.null(data)) {
+    return(NULL)
+  }
+  tryCatch(
+    eval(str2lang(term), data, globalenv()),
+    error = function(e) NULL
+  )
+}
+
 # Named list with the numeric vectors of the groups.
 .ttest_groups <- function(x, data, paired) {
   dn <- x$data.name
@@ -144,13 +160,15 @@ print.report_ttest_summary <- function(x, digits = NULL, ...) {
         vars <- names(data)
       }
     }
-    if (is.null(data) || !all(vars %in% names(data))) {
+    # Evaluate the terms in the data so that transformations such as
+    # `log(mpg)` or `I(x / 2)` and backticked names work.
+    values <- .ttest_eval(vars[1L], data)
+    group_values <- .ttest_eval(vars[2L], data)
+    if (is.null(values) || is.null(group_values)) {
       insight::format_error(
         "The data of the test cannot be retrieved. Please provide it with the `data` argument."
       )
     }
-    values <- data[[vars[1L]]]
-    group_values <- data[[vars[2L]]]
     keep <- !is.na(values) & !is.na(group_values)
     return(split(values[keep], droplevels(as.factor(group_values[keep]))))
   }

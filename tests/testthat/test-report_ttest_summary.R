@@ -53,3 +53,19 @@ test_that("report_ttest_summary() for one-sample and paired tests", {
 test_that("report_ttest_summary() rejects other tests", {
   expect_error(report_ttest_summary(chisq.test(table(mtcars$am, mtcars$vs))), "t.test")
 })
+
+test_that("report_ttest_summary() handles transformed formula terms", {
+  x <- t.test(log(mpg) ~ am, data = mtcars)
+  out <- report_ttest_summary(x, data = mtcars)
+  expect_equal(out$Mean[1], mean(log(mtcars$mpg[mtcars$am == 0])))
+  expect_equal(attr(out, "p")[["two_sided"]], x$p.value)
+})
+
+test_that("report_ttest_summary() uses two-sided CIs for one-sided tests", {
+  x <- t.test(mpg ~ am, data = mtcars, alternative = "less")
+  out <- report_ttest_summary(x, data = mtcars)
+  two <- t.test(mpg ~ am, data = mtcars)
+  expect_equal(c(out$CI_low[4], out$CI_high[4]), as.vector(two$conf.int))
+  expect_equal(attr(out, "p")[["lower"]], x$p.value)
+  expect_equal(attr(out, "p")[["two_sided"]], two$p.value)
+})

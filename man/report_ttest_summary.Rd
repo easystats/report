@@ -14,8 +14,9 @@ pooled) or paired test.}
 interface and the \code{data} argument, e.g. \code{t.test(mpg ~ am, data = mtcars)},
 because the data cannot be retrieved from the test object.}
 
-\item{digits}{Number of digits of means, standard errors and standard
-deviations.}
+\item{digits}{Number of digits of means, standard errors, standard
+deviations, confidence limits, and the test statistic and degrees of
+freedom in the footer.}
 
 \item{...}{Currently ignored.}
 }
@@ -31,6 +32,11 @@ error, standard deviation and confidence interval, a row for the combined
 sample and a row for the difference. The footer gives the null hypothesis,
 the test statistic, the degrees of freedom and the p-values of the
 left-sided, two-sided and right-sided alternative.
+}
+\details{
+The confidence intervals are always two-sided and use the
+confidence level of \code{x}, also when \code{x} was computed with a one-sided
+\code{alternative}. The footer shows the p-values of all three alternatives.
 }
 \examples{
 x <- t.test(mpg ~ am, data = mtcars)
