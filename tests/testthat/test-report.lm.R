@@ -188,4 +188,8 @@ test_that("report() states that the response of GLMs is not standardized (#403)"
   # gaussian models keep the description of the response
   txt_lm <- as.character(report(lm(mpg ~ wt, mtcars), effectsize_method = "basic"))
   expect_match(txt_lm, "of the response variable", fixed = TRUE)
+  m_gauss <- glm(mpg ~ wt, data = mtcars, family = gaussian())
+  txt_gauss <- as.character(report(m_gauss, effectsize_method = "basic"))
+  expect_match(txt_gauss, "of the response variable", fixed = TRUE)
+  expect_no_match(txt_gauss, "The response was not standardized.", fixed = TRUE)
 })

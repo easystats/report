@@ -2,7 +2,7 @@
 
 Bug fixes
 
-* `report()` states that the response was not standardized for non-gaussian models when `effectsize_method` is `"basic"`, `"smart"` or `"posthoc"`, instead of claiming that parameters were scaled by the SD of the response. The documentation of `effectsize_method` explains the standardization of GLMs (#403).
+* `report()` states that the response was not standardized for non-linear models (e.g., GLMs with a non-gaussian family) when `effectsize_method` is `"basic"`, `"smart"` or `"posthoc"`, instead of claiming that parameters were scaled by the SD of the response. The documentation of `effectsize_method` explains the standardization of GLMs (#403).
 
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
 
