@@ -319,8 +319,15 @@ report_statistics.lm <- function(
   # Statistic
   if ("t / F" %in% names(params_table)) {
     # Mixed t and F statistics, as in additive models with smooth terms
-    degrees_freedom <- params_table[["df_error"]]
-    degrees_freedom[smooth_rows] <- params_table[["df"]][smooth_rows]
+    degrees_freedom <- rep(NA_real_, nrow(params_table))
+    residual_df <- params_table[["df_error"]]
+    smooth_df <- params_table[["df"]]
+    if (!is.null(residual_df)) {
+      degrees_freedom[!smooth_rows] <- residual_df[!smooth_rows]
+    }
+    if (!is.null(smooth_df)) {
+      degrees_freedom[smooth_rows] <- smooth_df[smooth_rows]
+    }
     statistic_text <- ifelse(smooth_rows, "F", "t")
     has_df <- !is.na(degrees_freedom)
     statistic_text[has_df] <- paste0(
@@ -586,7 +593,8 @@ report_parameters.lm <- function(
   if (!"Component" %in% names(params) || !"Coefficient" %in% names(params)) {
     return(rep(FALSE, nrow(params)))
   }
-  !is.na(params$Component) & params$Component == "smooth_terms" & is.na(params$Coefficient)
+  component <- tolower(params$Component)
+  component %in% c("smooth_terms", "smooth terms") & is.na(params$Coefficient)
 }
 
 .coefficient_direction <- function(params, x) {
