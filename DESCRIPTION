@@ -1,7 +1,7 @@
 Package: report
 Type: Package
 Title: Automated Reporting of Results and Statistical Models
-Version: 0.6.4.23
+Version: 0.6.4.25
 Authors@R:
     c(person(given = "Dominique",
              family = "Makowski",
@@ -66,25 +66,32 @@ Imports:
     utils
 Suggests:
     BayesFactor,
+    afex,
+    ARTool,
     brms,
+    car,
     collapse,
     GLMMadaptive,
     glmmTMB,
+    geepack,
     ivreg,
     knitr,
     lavaan,
     lme4,
+    lmerTest,
     loo,
     nlme,
     dplyr,
     Formula,
     rmarkdown,
     rstanarm,
+    betareg,
     survey,
     survival,
     modelbased (>= 0.9.0),
     emmeans,
     marginaleffects (>= 0.25.0),
+    mediation,
     RcppEigen,
     BH,
     testthat (>= 3.2.1)
@@ -114,7 +121,10 @@ Collate:
     'report.TukeyHSD.R'
     'report.htest.R'
     'report.aov.R'
+    'report.afex_aov.R'
+    'report.art.R'
     'report.bayesfactor_models.R'
+    'report.betareg.R'
     'report.lme4.R'
     'report.stanreg.R'
     'report.brmsfit.R'
@@ -126,11 +136,13 @@ Collate:
     'report.default.R'
     'report.estimate_contrasts.R'
     'report.factor.R'
+    'report.geeglm.R'
     'report.glm.R'
     'report.glmmTMB.R'
     'report.ivreg.R'
     'report.lavaan.R'
     'report.lme.R'
+    'report.mediate.R'
     'report.numeric.R'
     'report.sessionInfo.R'
     'report.survreg.R'

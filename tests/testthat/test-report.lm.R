@@ -99,6 +99,30 @@ test_that("report.lm - lm intercept-only", {
   )
 })
 
+test_that("report.lm - geeglm", {
+  skip_if_not_installed("geepack")
+  data(dietox, package = "geepack")
+  model <- suppressWarnings(geepack::geeglm(
+    Weight ~ Time,
+    data = dietox,
+    id = Pig,
+    family = gaussian,
+    corstr = "ar1"
+  ))
+  r <- report(model)
+  expect_s3_class(r, "report")
+  txt <- paste(as.character(r), collapse = " ")
+  expect_match(
+    txt,
+    "estimated using generalized estimating equations",
+    fixed = TRUE
+  )
+  expect_false(grepl("estimated using ML", txt, fixed = TRUE))
+  expect_match(txt, "clustering within Pig", fixed = TRUE)
+  expect_match(txt, "working correlation structure: ar1", fixed = TRUE)
+  expect_false(grepl("mixed", txt, fixed = TRUE))
+})
+
 test_that("report_statistics labels exponentiated coefficients (#182)", {
   m <- glm(vs ~ mpg, data = mtcars, family = "binomial")
   out <- as.character(report_statistics(m, exponentiate = TRUE))

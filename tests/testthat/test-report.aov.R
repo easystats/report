@@ -107,6 +107,150 @@ test_that("report.aov", {
   )
 })
 
+test_that("report.afex_aov", {
+  skip_if_not_installed("afex")
+  skip_on_cran()
+  data(obk.long, package = "afex")
+  # F and sphericity-corrected df match the ANOVA table that afex prints
+  expect_afex_table <- function(model, correction) {
+    r <- suppressMessages(report(model))
+    expect_s3_class(r, "report")
+    an <- as.data.frame(model$anova_table)
+    txt <- paste(as.character(r), collapse = " ")
+    expect_match(txt, paste0("ANOVA with ", correction), fixed = TRUE)
+    expect_match(txt, "main effect of phase is statistically significant", fixed = TRUE)
+    for (i in seq_len(nrow(an))) {
+      expect_match(
+        txt,
+        paste0(
+          "F(",
+          insight::format_value(an[["num Df"]][i]),
+          ", ",
+          insight::format_value(an[["den Df"]][i]),
+          ") = ",
+          insight::format_value(an$F[i])
+        ),
+        fixed = TRUE
+      )
+    }
+  }
+  model <- suppressWarnings(suppressMessages(afex::aov_ez(
+    "id",
+    "value",
+    obk.long,
+    between = "treatment",
+    within = "phase"
+  )))
+  expect_afex_table(model, "Greenhouse-Geisser correction")
+
+  model <- suppressWarnings(suppressMessages(afex::aov_ez(
+    "id",
+    "value",
+    obk.long,
+    between = "treatment",
+    within = "phase",
+    anova_table = list(correction = "HF")
+  )))
+  expect_afex_table(model, "Huynh-Feldt correction")
+
+  model$anova_table <- NULL
+  expect_error(report(model), "anova_table")
+})
+
+test_that("report.aov reports denominator df for lmerTest anova", {
+  skip_if_not_installed("lmerTest")
+  skip_if_not_installed("lme4")
+  m <- lmerTest::lmer(Reaction ~ Days + (Days | Subject), data = lme4::sleepstudy)
+  expect_match(
+    as.character(report_statistics(anova(m))),
+    "F(1, 17.00) = 45.85",
+    fixed = TRUE
+  )
+)}
+
+test_that("report.art", {
+  skip_if_not_installed("ARTool")
+  skip_on_cran()
+  model <- ARTool::art(Sepal.Length ~ Species, data = iris)
+  r <- report(model)
+  expect_s3_class(r, "report")
+  txt <- paste(as.character(r), collapse = " ")
+  expect_match(txt, "ANOVA of aligned rank transformed data", fixed = TRUE)
+  expect_match(txt, "main effect of Species is statistically significant", fixed = TRUE)
+  expect_match(txt, "F(2, 147) = 136.85", fixed = TRUE)
+
+  # models with Error() terms have numeric row names in anova.art()
+  data(Higgins1990Table5, package = "ARTool")
+  model <- ARTool::art(
+    DryMatter ~ Moisture * Fertilizer + Error(Tray),
+    data = Higgins1990Table5
+  )
+  txt <- as.character(report(model))
+  expect_match(txt, "main effect of Moisture", fixed = TRUE)
+  expect_match(txt, "F(3, 8) = 23.83", fixed = TRUE)
+  expect_match(txt, "F(9, 24) = 5.12", fixed = TRUE)
+
+  # a term that varies between and within subjects is tested in two strata
+  set.seed(1)
+  dat <- data.frame(S = factor(rep(1:12, each = 2)))
+  dat$X <- factor(ifelse(
+    as.integer(dat$S) <= 6,
+    rep(c("a", "b"), 12),
+    rep(c("a", "a", "b", "b", "a", "a"), 2)
+  ))
+  dat$Y <- rnorm(24) + (dat$X == "b")
+  model <- ARTool::art(Y ~ X + Error(S), data = dat)
+  an <- stats::anova(model)
+  txt <- as.character(report(model))
+  # each stratum keeps its own residual df and F value
+  expect_match(
+    txt,
+    paste0(
+      "main effect of X \\(S stratum\\) [^(]+\\(F\\(1, 10\\) = ",
+      insight::format_value(an[["F value"]][1])
+    )
+  )
+  expect_match(
+    txt,
+    paste0(
+      "main effect of X \\(Within stratum\\) [^(]+\\(F\\(1, 11\\) = ",
+      insight::format_value(an[["F value"]][2])
+    )
+  )
+
+  # anova(all.rows = TRUE) lists each term once per aligned response
+  data(Higgins1990Table1, package = "ARTool")
+  model <- ARTool::art(Response ~ Row * Column, data = Higgins1990Table1)
+  an <- stats::anova(model, all.rows = TRUE)
+  txt <- as.character(report(an))
+  is_column <- an$Term == "Column" & an[["Aligned By"]] == "Column"
+  expect_match(
+    txt,
+    paste0(
+      "main effect of Column \\(aligned for Column\\) [^(]+\\(F\\(2, 27\\) = ",
+      insight::format_value(an[["F value"]][is_column])
+    )
+  )
+  expect_match(txt, "main effect of Row (aligned for Row by Column)", fixed = TRUE)
+  expect_false(grepl("Column.1", txt, fixed = TRUE))
+})
+
+test_that("report.aov names the sums of squares type", {
+  model <- lm(Sepal.Length ~ Species, data = iris)
+  expect_match(as.character(report_model(aov(model))), "^Type I ANOVA")
+  expect_match(as.character(report_model(anova(model))), "^Type I ANOVA")
+
+  skip_if_not_installed("car")
+  expect_match(
+    as.character(report_model(car::Anova(model, type = 2))),
+    "^Type II ANOVA"
+  )
+  expect_match(
+    as.character(suppressMessages(report_model(car::Anova(model, type = 3)))),
+    "^Type III ANOVA"
+  )
+})
+
 test_that("ci = NULL omits confidence intervals for aov (easystats/easystats#328)", {
   model <- aov(mpg ~ factor(cyl), data = mtcars)
   tab <- report_table(model, ci = NULL)
