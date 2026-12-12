@@ -16,7 +16,8 @@
 \item{x}{An object of class \code{ggcomparisons}, from
 \code{\link[ggeffects:test_predictions]{ggeffects::test_predictions()}}.}
 
-\item{...}{Currently ignored.}
+\item{...}{Arguments passed by \code{report()} to \code{report_table()} and
+\code{report_text()}, and by \code{report_text()} to \code{report_table()} when needed.}
 
 \item{table}{A table from \code{report_table()}. Computed when \code{NULL}.}
 }

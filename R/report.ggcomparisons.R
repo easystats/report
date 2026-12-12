@@ -6,7 +6,8 @@
 #' @param x An object of class `ggcomparisons`, from
 #'   [ggeffects::test_predictions()].
 #' @param table A table from `report_table()`. Computed when `NULL`.
-#' @param ... Currently ignored.
+#' @param ... Arguments passed by `report()` to `report_table()` and
+#'   `report_text()`, and by `report_text()` to `report_table()` when needed.
 #'
 #' @examplesIf requireNamespace("ggeffects", quietly = TRUE)
 #' \donttest{
@@ -45,16 +46,22 @@ report_text.ggcomparisons <- function(x, table = NULL, ...) {
   if (is.null(ci)) {
     ci <- 0.95
   }
+  columns <- names(results)
+  ci_low <- match("conf.low", columns)
+  if (is.na(ci_low) || ci_low < 2L || !all(c("conf.high", "p.value") %in% columns)) {
+    insight::format_error(
+      "`table` must contain an estimate column immediately before `conf.low`, plus `conf.high` and `p.value` columns."
+    )
+  }
   # Columns before the estimate hold the labels of the compared levels
-  ci_low <- match("conf.low", names(results))
-  estimate <- names(results)[ci_low - 1L]
-  labels <- names(results)[seq_len(ci_low - 2L)]
+  estimate <- columns[ci_low - 1L]
+  label_columns <- columns[seq_len(ci_low - 2L)]
 
-  label_text <- if (length(labels) > 0L) {
+  label_text <- if (length(label_columns) > 0L) {
     do.call(
       paste,
       c(
-        lapply(labels, function(l) paste0(l, " = ", results[[l]])),
+        lapply(label_columns, function(l) paste0(l, " = ", results[[l]])),
         sep = ", "
       )
     )
@@ -62,7 +69,7 @@ report_text.ggcomparisons <- function(x, table = NULL, ...) {
     rep("Overall", nrow(results))
   }
 
-  lines <- paste0(
+  comparison_lines <- paste0(
     "  - ",
     label_text,
     ": ",
@@ -91,5 +98,5 @@ report_text.ggcomparisons <- function(x, table = NULL, ...) {
     },
     " gave the following results:\n\n"
   )
-  as.report_text(paste0(intro, paste(lines, collapse = "\n")))
+  as.report_text(paste0(intro, paste(comparison_lines, collapse = "\n")))
 }
