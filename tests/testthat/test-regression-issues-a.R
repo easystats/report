@@ -16,17 +16,22 @@ test_that("display() works for report_table objects (#289)", {
   expect_true(any(grepl("wt", out, fixed = TRUE)))
 })
 
-# easystats/report#379: report() of a model with `$` in the formula --------
+# easystats/report#379: the `data` argument that the `$` warning recommends --
 
-test_that("report() works for lm formulas with `$`, #379", {
+test_that("report() works with the data argument instead of `$`, #379", {
   skip_if_not_installed("performance")
   d_wide <- data.frame(
     group0 = sleep$extra[sleep$group == 1],
     group1 = sleep$extra[sleep$group == 2]
   )
-  model <- lm(d_wide$group0 - d_wide$group1 ~ 1)
-  # the `$` warning of insight is the only condition signalled
-  out <- suppressWarnings(report(model))
+  # `$` in the formula gives a warning that recommends the `data` argument
+  expect_warning(
+    report(lm(d_wide$group0 - d_wide$group1 ~ 1)),
+    "data` argument",
+    fixed = TRUE
+  )
+  # the recommended form runs without warnings or errors
+  expect_no_warning(out <- report(lm(group0 - group1 ~ 1, data = d_wide)))
   expect_s3_class(out, "report")
   expect_match(as.character(out), "intercept is at -1.58", fixed = TRUE)
 })
