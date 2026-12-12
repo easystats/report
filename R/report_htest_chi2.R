@@ -145,9 +145,14 @@ chi2_type <- function(x) {
 .report_parameters_chi2 <- function(table, stats, effsize, ...) {
   sig <- .sig_and(table$p, attributes(effsize)$interpretation)
 
-  text_full <- trimws(paste0(sig, " (", stats, ")"))
+  # Without significance wording and effect size description, `sig` is empty
+  # and only the statistics remain.
+  wrap <- function(stats_text) {
+    ifelse(nzchar(sig), paste0(sig, " (", stats_text, ")"), as.character(stats_text))
+  }
+  text_full <- trimws(wrap(stats))
 
-  text_short <- trimws(paste0(sig, " (", summary(stats), ")"))
+  text_short <- trimws(wrap(summary(stats)))
 
   list(text_short = text_short, text_full = text_full)
 }
