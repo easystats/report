@@ -81,7 +81,9 @@ reported descriptive statistics (i.e., without the missing values).}
 statistic, e.g. \verb{Mean x (SD)} or \verb{Species [setosa], \%}. If \code{FALSE}, the
 row labels contain only the variable names and levels, and the printed
 caption names the statistics instead, e.g. "Mean (SD) for numeric variables,
-\% for levels of categorical variables".}
+\% for levels of categorical variables". The caption note is stored in the
+\code{"indices"} attribute of the returned object and is only set when at least
+one label was recognized.}
 
 \item{group_by}{Deprecated. Use \code{by} instead.}
 
