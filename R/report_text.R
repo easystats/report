@@ -156,13 +156,18 @@ text_long <- function(x, ...) {
 #' @export
 text_short <- function(x, ...) {
   check_text_object(x)
+  # summary() on a plain character vector returns a table, not text
+  if (!inherits(x, c("report", "report_text"))) {
+    return(as.character(x))
+  }
   as.character(summary(x))
 }
 
 check_text_object <- function(x) {
   if (is.data.frame(x) || !(is.character(x) || inherits(x, "report"))) {
     insight::format_error(
-      "`x` must be a report object that contains text.",
+      "`x` must be a `report` or `report_text` object that contains text.",
+      "Tables (e.g., from `report_table()`) are not supported.",
       "Use the output of `report()`, `report_text()` or `report_parameters()`."
     )
   }

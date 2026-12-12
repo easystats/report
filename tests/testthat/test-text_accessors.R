@@ -23,7 +23,12 @@ test_that("text_short() returns the long text without a short version", {
 
 test_that("text_long() and text_short() reject tables", {
   tab <- report_table(lm(mpg ~ wt, data = mtcars))
-  expect_error(text_long(tab), "report object")
-  expect_error(text_short(tab), "report object")
-  expect_error(text_short(1:3), "report object")
+  expect_error(text_long(tab), "contains text")
+  expect_error(text_short(tab), "contains text")
+  expect_error(text_short(1:3), "contains text")
+})
+
+test_that("text_short() returns a plain character vector unchanged", {
+  expect_identical(text_short("Some text."), "Some text.")
+  expect_identical(text_long("Some text."), "Some text.")
 })
