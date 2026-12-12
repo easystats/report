@@ -569,7 +569,7 @@ report_parameters.lm <- function(
   if (!"Component" %in% names(params) || !"Coefficient" %in% names(params)) {
     return(rep(FALSE, nrow(params)))
   }
-  params$Component %in% "smooth_terms" & is.na(params$Coefficient)
+  !is.na(params$Component) & params$Component == "smooth_terms" & is.na(params$Coefficient)
 }
 
 .coefficient_direction <- function(params, x) {
