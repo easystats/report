@@ -24,8 +24,8 @@
   x,
   table = NULL,
   include_effectsize = TRUE,
-  include_diagnostic = TRUE,
   include_ci = TRUE,
+  include_diagnostic = TRUE,
   ...
 )
 
@@ -68,12 +68,13 @@ indices (standardized coefficients, etc.).}
 
 \item{table}{Provide the output of \code{report_table()} to avoid its re-computation.}
 
+\item{include_ci}{If \code{FALSE}, won't include confidence or credible
+intervals of the estimates in the output of \code{report_statistics()} and
+\code{report_parameters()}, e.g., to get \verb{beta = 1.2, t(30) = 4.5, p < .001}.}
+
 \item{include_diagnostic}{If \code{FALSE}, won't include diagnostic related
 indices for Bayesian models (ESS, Rhat).}
 
-\item{include_ci}{If \code{FALSE}, won't include confidence or credible
-intervals of the estimates in \code{report_statistics()}, e.g., to get
-\verb{beta = 1.2, t(30) = 4.5, p < .001}.}
 
 \item{include_intercept}{If \code{FALSE}, won't include the intercept.}
 

@@ -6,8 +6,8 @@
 #' @param include_effectsize If `FALSE`, won't include effect-size related
 #'   indices (standardized coefficients, etc.).
 #' @param include_ci If `FALSE`, won't include confidence or credible
-#'   intervals of the estimates in `report_statistics()`, e.g., to get
-#'   `beta = 1.2, t(30) = 4.5, p < .001`.
+#'   intervals of the estimates in the output of `report_statistics()` and
+#'   `report_parameters()`, e.g., to get `beta = 1.2, t(30) = 4.5, p < .001`.
 #' @param include_diagnostic If `FALSE`, won't include diagnostic related
 #'   indices for Bayesian models (ESS, Rhat).
 #' @param include_intercept If `FALSE`, won't include the intercept.
@@ -250,8 +250,8 @@ report_statistics.lm <- function(
   x,
   table = NULL,
   include_effectsize = TRUE,
-  include_diagnostic = TRUE,
   include_ci = TRUE,
+  include_diagnostic = TRUE,
   ...
 ) {
   if (is.null(table)) {

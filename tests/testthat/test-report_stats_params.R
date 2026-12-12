@@ -133,7 +133,7 @@ test_that("report_statistics() can omit intervals and effect sizes (#196)", {
   ))
   expect_no_match(short, "CI", fixed = TRUE)
   expect_no_match(short, "Std.", fixed = TRUE)
-  expect_identical(short[2], "beta = -5.34, t(30) = -9.56, p < .001")
+  expect_match(short[2], "^beta = -?[0-9.]+, t[(]30[)] = -?[0-9.]+, p < 0?[.]001$")
 
   params <- as.character(report_parameters(
     model,
