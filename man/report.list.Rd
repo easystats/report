@@ -13,7 +13,7 @@ objects or models.}
 \item{...}{Arguments passed to the \code{report()} method of each element.}
 }
 \value{
-A list of objects with class de{report}, with one element per element of de{x}.
+A list of objects with class de{report}, with one element per element of de{x}.
 }
 \description{
 Report each element of a list, for example the results of \code{lapply()} over
