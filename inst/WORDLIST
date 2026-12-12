@@ -36,10 +36,12 @@ htest
 ivreg
 participants’
 pre
+preprocessor
 rstanarm
 sIgnificance
 setosa
 suboptimal
+tidymodels
 tidyverse
 unarchive
 versicolor
