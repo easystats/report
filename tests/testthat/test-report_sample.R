@@ -332,7 +332,8 @@ test_that("report_sample, logical columns", {
   d <- data.frame(
     l = c(TRUE, FALSE, NA, TRUE),
     g = c("a", "a", "b", "b"),
-    x = c(1, 2, 3, 4)
+    x = c(1, 2, 3, 4),
+    stringsAsFactors = FALSE
   )
   out <- report_sample(d, select = c("l", "x"))
   expect_identical(out$Variable[1], "l [TRUE], %")

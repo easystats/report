@@ -199,7 +199,7 @@ test_that("report_participants different gender spellings", {
 })
 
 test_that("report_participants, singular for one participant", {
-  d <- data.frame(Age = c(20, 30, 40), Sex = c("F", "M", "F"))
+  d <- data.frame(Age = c(20, 30, 40), Sex = c("F", "M", "F"), stringsAsFactors = FALSE)
   expect_match(
     suppressWarnings(report_participants(d[1, ], age = "Age", sex = "Sex")),
     "1 participant (",
