@@ -22,3 +22,7 @@ Sys.unsetenv(vars)
 # (Optional) double-check during tests
 # message("FLAGS after cleanup:\n",
 #         paste(sprintf("%s='%s'", vars, Sys.getenv(vars)), collapse="\n"))
+
+# parameters shows this message once per session for lmerMod models. Disable
+# it so that snapshots do not depend on the order in which test files run.
+options(.suggest_satterthwaite_for_lmerMod = FALSE)
