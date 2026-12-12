@@ -1,5 +1,9 @@
 # report (devel)
 
+New features
+
+* `report_performance()` and `report_text()` for linear models gain the argument `include_sigma`. `include_sigma = TRUE` adds the residual standard deviation (sigma) to the text as a value without interpretation (#100).
+
 Bug fixes
 
 * `report()` now supports `afex_aov` models from the afex package. It reports the ANOVA table stored in the model, which `print()` shows, and names its sphericity correction. ANOVA reports include the denominator degrees of freedom when the table stores them as `df_error`, e.g. for `afex` and `lmerTest` tables (#147, #425).
