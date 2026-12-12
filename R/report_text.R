@@ -104,17 +104,17 @@ summary.report_text <- function(object, ...) {
 #' @rdname report_text
 #' @param width Width of the printed text, passed to
 #'   [datawizard::text_format()].
-#' @param highlight Logical or character. If `TRUE`, the parenthesised
+#' @param highlight Logical or character. If `TRUE`, the parenthesized
 #'   statistics in the console output, such as `(beta = 0.50, 95% CI [0.2, 0.8],
-#'   p < .001)`, are printed in colour. A character value sets the colour, for
-#'   example `"red"` (see [insight::print_color()] for supported colours).
+#'   p < .001)`, are printed in color. A character value sets the color, for
+#'   example `"red"` (see [insight::print_color()] for supported colors).
 #'   `TRUE` uses `"cyan"`. Defaults to `getOption("report_highlight", FALSE)`.
-#'   The text is printed without colour if the console does not support ANSI
-#'   colours. The colour does not change the text, the line breaks or the
+#'   The text is printed without color if the console does not support ANSI
+#'   colors. The color does not change the text, the line breaks or the
 #'   result of `as.character()`.
 #'
 #' @section Highlighting statistics:
-#' `print()` marks the statistics of a report in colour when `highlight = TRUE`
+#' `print()` marks the statistics of a report in color when `highlight = TRUE`
 #' or `options(report_highlight = TRUE)` is set. Bold, italic and other
 #' formatting is not supported. Use [as.character()] to get the plain text.
 #'
@@ -137,14 +137,14 @@ print.report_text <- function(x, width = NULL, highlight = getOption("report_hig
     return("cyan")
   }
   if (!is.character(highlight) || length(highlight) != 1L) {
-    insight::format_error("`highlight` must be `TRUE`, `FALSE` or a single colour name.")
+    insight::format_error("`highlight` must be `TRUE`, `FALSE` or a single color name.")
   }
   highlight
 }
 
 
-# Colours parenthesised segments that contain a statistic (`=`, `<` or `>`).
-# Segments are coloured line by line, so line breaks stay outside the codes.
+# Colors parenthesized segments that contain a statistic (`=`, `<` or `>`).
+# Segments are colored line by line, so line breaks stay outside the codes.
 .highlight_statistics <- function(x, color) {
   pattern <- "\\((?:[^()]|\\([^()]*\\))*[=<>](?:[^()]|\\([^()]*\\))*\\)"
   m <- gregexpr(pattern, x, perl = TRUE)

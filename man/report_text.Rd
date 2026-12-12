@@ -21,12 +21,12 @@ will run it.}
 \item{width}{Width of the printed text, passed to
 \code{\link[datawizard:text_format]{datawizard::text_format()}}.}
 
-\item{highlight}{Logical or character. If \code{TRUE}, the parenthesised
-statistics in the console output, such as \verb{(beta = 0.50, 95\% CI [0.2, 0.8], p < .001)}, are printed in colour. A character value sets the colour, for
-example \code{"red"} (see \code{\link[insight:print_color]{insight::print_color()}} for supported colours).
+\item{highlight}{Logical or character. If \code{TRUE}, the parenthesized
+statistics in the console output, such as \verb{(beta = 0.50, 95\% CI [0.2, 0.8], p < .001)}, are printed in color. A character value sets the color, for
+example \code{"red"} (see \code{\link[insight:print_color]{insight::print_color()}} for supported colors).
 \code{TRUE} uses \code{"cyan"}. Defaults to \code{getOption("report_highlight", FALSE)}.
-The text is printed without colour if the console does not support ANSI
-colours. The colour does not change the text, the line breaks or the
+The text is printed without color if the console does not support ANSI
+colors. The color does not change the text, the line breaks or the
 result of \code{as.character()}.}
 }
 \value{
@@ -38,7 +38,7 @@ list of supported objects in \code{\link[=report]{report()}}).
 }
 \section{Highlighting statistics}{
 
-\code{print()} marks the statistics of a report in colour when \code{highlight = TRUE}
+\code{print()} marks the statistics of a report in color when \code{highlight = TRUE}
 or \code{options(report_highlight = TRUE)} is set. Bold, italic and other
 formatting is not supported. Use \code{\link[=as.character]{as.character()}} to get the plain text.
 }

@@ -2,7 +2,7 @@
 
 New features
 
-* `print()` for `report_text()` objects gains the argument `highlight` (default `getOption("report_highlight", FALSE)`). With `highlight = TRUE` or a colour name, the parenthesised statistics are printed in colour in consoles that support ANSI colours. The default output is unchanged (#7).
+* `print()` for `report_text()` objects gains the argument `highlight` (default `getOption("report_highlight", FALSE)`). With `highlight = TRUE` or a color name, the parenthesized statistics are printed in color in consoles that support ANSI colors. The default output is unchanged (#7).
 
 Bug fixes
 
