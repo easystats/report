@@ -63,6 +63,12 @@ report_translations <- function(language = "de") {
 .get_translations <- function() {
   custom <- getOption("report_translations")
   if (!is.null(custom)) {
+    nms <- names(custom)
+    if (!is.character(custom) || is.null(nms) || anyNA(nms) || any(!nzchar(nms)) || anyDuplicated(nms)) {
+      insight::format_error(
+        "`options(report_translations)` must be a named character vector with non-empty, unique names."
+      )
+    }
     return(custom)
   }
   language <- getOption("report_language")

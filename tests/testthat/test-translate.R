@@ -42,3 +42,13 @@ test_that("unsupported language errors and report_translations() returns the dic
   expect_type(report_translations("de"), "character")
   expect_true("The effect of" %in% names(report_translations("de")))
 })
+
+test_that("invalid report_translations option errors", {
+  withr::local_options(report_language = NULL)
+  withr::local_options(report_translations = c("a", "b"))
+  expect_error(.translate_report_text("a"), "named character vector")
+  withr::local_options(report_translations = c(a = "x", a = "y"))
+  expect_error(.translate_report_text("a"), "unique names")
+  withr::local_options(report_translations = list(a = "x"))
+  expect_error(.translate_report_text("a"), "named character vector")
+})
