@@ -634,7 +634,7 @@ report_model.lm <- function(x, table = NULL, ...) {
   is_nullmodel <- suppressWarnings(insight::is_nullmodel(x))
 
   # Bootstrap
-  if (attributes(model_table)$bootstrap) {
+  if (isTRUE(attr(model_table, "bootstrap", exact = TRUE))) {
     bootstrapped <- paste0(
       "bootstrapped (",
       attributes(model_table)$iterations,
@@ -664,7 +664,7 @@ report_model.lm <- function(x, table = NULL, ...) {
   }
 
   # To predict
-  to_predict_text <- paste0(" to predict ", insight::find_response(x))
+  to_predict_text <- paste0(" to predict ", .report_model_response(x, info))
   if (!is_nullmodel) {
     to_predict_text <- paste0(
       to_predict_text,
@@ -701,6 +701,17 @@ report_model.lm <- function(x, table = NULL, ...) {
   }
 
   as.report_model(text_full, summary = model_text, ...)
+}
+
+.report_model_response <- function(x, info) {
+  if (inherits(x, "brmsfit") && isTRUE(info$is_meta) && !isTRUE(info$is_multivariate)) {
+    model_formula <- stats::formula(x)
+    response <- if (is.list(model_formula)) model_formula[["resp"]]
+    if (is.character(response) && length(response) == 1L && !is.na(response) && nzchar(response)) {
+      return(response)
+    }
+  }
+  insight::find_response(x)
 }
 
 
