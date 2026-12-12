@@ -127,7 +127,20 @@ format.report_table <- function(x, ...) {
   x$Method <- NULL
   x$Alternative <- NULL
 
-  insight::format_table(x, ...)
+  out <- insight::format_table(x, ...)
+
+  # escape characters that break markdown tables, e.g. two "$" in
+  # neighbouring cells are rendered as inline math
+  if (isTRUE(list(...)$format %in% c("markdown", "md"))) {
+    out[] <- lapply(out, function(column) {
+      if (is.character(column)) {
+        column <- gsub("([$|])", "\\\\\\1", column)
+      }
+      column
+    })
+  }
+
+  out
 }
 
 
