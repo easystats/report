@@ -6,7 +6,7 @@
 \alias{report_text.parameters_pca}
 \title{Reporting Principal Component Analyses (PCA)}
 \usage{
-\method{report}{parameters_pca}(x, ...)
+\method{report}{parameters_pca}(x, ..., table = NULL)
 
 \method{report_table}{parameters_pca}(x, ...)
 
@@ -19,7 +19,8 @@ of a \code{\link[psych:principal]{psych::principal()}} object), \code{prcomp} or
 
 \item{...}{Arguments passed to or from other methods.}
 
-\item{table}{A table from \code{report_table()} for the same object.}
+\item{table}{A table from \code{report_table()} for the same object. When
+supplied to \code{report()}, it is used for the text and stored in the report.}
 
 \item{loading_threshold}{Smallest absolute loading that is named in the
 text. Each variable is assigned to the component on which it loads

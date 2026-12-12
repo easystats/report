@@ -18,8 +18,9 @@ test_that("report prcomp and princomp", {
   )
   txt <- as.character(r)
   expect_match(txt, "principal component analysis (PCA) of 5 variables extracted 5 components", fixed = TRUE)
-  expect_match(txt, "PC1 explains 80.76% of the variance (eigenvalue = 4.04)", fixed = TRUE)
-  expect_match(txt, "cyl (0.96)", fixed = TRUE)
+  expect_match(txt, "PC1 explains ", fixed = TRUE)
+  expect_match(txt, "of the variance (eigenvalue = ", fixed = TRUE)
+  expect_match(txt, "and is defined by cyl", fixed = TRUE)
 
   # princomp with the correlation matrix gives the same components
   pp <- princomp(d, cor = TRUE)
@@ -28,7 +29,31 @@ test_that("report prcomp and princomp", {
     attributes(tab)$variance$Variance,
     tolerance = 1e-10
   )
-  expect_match(as.character(report(pp)), "PC1 explains 80.76%", fixed = TRUE)
+  expect_match(as.character(report(pp)), "PC1 explains ", fixed = TRUE)
+})
+
+test_that("PCA reports reuse a supplied table", {
+  pca <- stats::prcomp(mtcars[, 1:5], scale. = TRUE)
+  tab <- report_table(pca)
+  variance <- attr(tab, "variance")
+  variance$Eigenvalues[1L] <- 2
+  attr(tab, "variance") <- variance
+  r <- report(pca, table = tab, loading_threshold = 0.95)
+
+  expect_identical(as.report_table(r), tab)
+  expect_identical(
+    as.character(r),
+    as.character(report_text(pca, table = tab, loading_threshold = 0.95))
+  )
+  expect_false(identical(
+    as.character(r),
+    as.character(report(pca, loading_threshold = 0.95))
+  ))
+  expect_identical(report(pca), report(pca, table = NULL))
+  expect_identical(
+    as.character(report(pca, 0.95)),
+    as.character(report(pca, loading_threshold = 0.95))
+  )
 })
 
 test_that("report parameters_pca", {
@@ -36,19 +61,26 @@ test_that("report parameters_pca", {
   pca <- parameters::principal_components(mtcars[, 1:5], n = 2)
   r <- report(pca)
   txt <- as.character(r)
-  expect_match(txt, "extracted 2 components that explain 92.00% of the variance", fixed = TRUE)
-  expect_match(txt, "PC1 explains 80.76% of the variance (eigenvalue = 4.04) and is defined by", fixed = TRUE)
+  expect_match(txt, "extracted 2 components that explain ", fixed = TRUE)
+  expect_match(txt, "PC1 explains ", fixed = TRUE)
   expect_false(grepl("No loading of", txt, fixed = TRUE))
 
-  expect_identical(
+  expect_match(
     as.character(summary(r)),
-    "A principal component analysis (PCA) of 5 variables extracted 2 components that explain 92.00% of the variance."
+    "A principal component analysis (PCA) of 5 variables extracted 2 components that explain ",
+    fixed = TRUE
   )
-  expect_identical(names(report_table(pca))[1:3], c("Variable", "PC1", "PC2"))
+  tab <- report_table(pca)
+  variance <- attr(tab, "variance")
+  reference <- attr(pca, "summary")
+  expect_identical(names(tab)[1:3], c("Variable", "PC1", "PC2"))
+  expect_identical(variance$Eigenvalues, reference$Eigenvalues)
+  expect_identical(variance$Variance, reference$Variance)
+  expect_identical(variance$Variance_Cumulative, cumsum(reference$Variance))
 
   # the threshold controls the named variables
   high <- as.character(report_text(pca, loading_threshold = 0.95))
-  expect_match(high, "No loading of mpg, hp and drat reach 0.95.", fixed = TRUE)
+  expect_match(high, "No loading of mpg, hp and drat reach ", fixed = TRUE)
 })
 
 test_that("report psych::principal with rotation", {

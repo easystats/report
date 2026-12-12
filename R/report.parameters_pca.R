@@ -12,7 +12,8 @@
 #' @param x Object of class `parameters_pca` (from
 #'   [parameters::principal_components()] or [parameters::model_parameters()]
 #'   of a [psych::principal()] object), `prcomp` or `princomp`.
-#' @param table A table from `report_table()` for the same object.
+#' @param table A table from `report_table()` for the same object. When
+#'   supplied to `report()`, it is used for the text and stored in the report.
 #' @param loading_threshold Smallest absolute loading that is named in the
 #'   text. Each variable is assigned to the component on which it loads
 #'   highest. Defaults to 0.3.
@@ -39,10 +40,12 @@
 #' as.data.frame(r)
 #' }
 #' @export
-report.parameters_pca <- function(x, ...) {
-  results_table <- report_table(x, ...)
-  results_text <- report_text(x, table = results_table, ...)
-  as.report(results_text, table = results_table, ...)
+report.parameters_pca <- function(x, ..., table = NULL) {
+  if (is.null(table)) {
+    table <- report_table(x, ...)
+  }
+  results_text <- report_text(x, table = table, ...)
+  as.report(results_text, table = table, ...)
 }
 
 #' @rdname report.parameters_pca
