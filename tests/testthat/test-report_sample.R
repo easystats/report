@@ -346,3 +346,19 @@ test_that("report_sample, logical columns", {
   expect_identical(out[[2]][1], "50.0")
   expect_identical(out[[3]][1], "100.0")
 })
+
+test_that("corrected logical proportions retain undefined intervals for missing groups", {
+  data <- data.frame(
+    flag = c(TRUE, FALSE, NA, NA),
+    group = c("observed", "observed", "missing", "missing"),
+    stringsAsFactors = FALSE
+  )
+
+  ordinary <- report_sample(data, by = "group", ci = 0.95)
+  corrected <- report_sample(data, by = "group", ci = 0.95, ci_correct = TRUE)
+
+  expect_identical(corrected$Variable, "flag [TRUE], %")
+  expect_length(corrected[["missing (n=2)"]], 1L)
+  expect_identical(corrected[["missing (n=2)"]], ordinary[["missing (n=2)"]])
+  expect_match(corrected[["observed (n=2)"]], "50.0 [", fixed = TRUE)
+})
