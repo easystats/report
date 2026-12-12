@@ -1,5 +1,9 @@
 # report (devel)
 
+New features
+
+* `report()`, `report_table()`, `report_text()` and the other `report_*()` functions support `gamm` models from `mgcv::gamm()` by reporting their `gam` element (#385).
+
 Bug fixes
 
 * `report()` now supports `afex_aov` models from the afex package. It reports the ANOVA table stored in the model, which `print()` shows, and names its sphericity correction. ANOVA reports include the denominator degrees of freedom when the table stores them as `df_error`, e.g. for `afex` and `lmerTest` tables (#147, #425).

@@ -79,6 +79,7 @@ Suggests:
     lavaan,
     lme4,
     lmerTest,
+    mgcv,
     loo,
     nlme,
     dplyr,
@@ -136,6 +137,7 @@ Collate:
     'report.default.R'
     'report.estimate_contrasts.R'
     'report.factor.R'
+    'report.gamm.R'
     'report.geeglm.R'
     'report.glm.R'
     'report.glmmTMB.R'
