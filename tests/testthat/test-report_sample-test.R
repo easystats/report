@@ -97,6 +97,21 @@ test_that("report_sample(test = TRUE) handles non-factor categorical and date co
   )
 })
 
+test_that("report_sample() summarizes logical columns as binary factors (#72)", {
+  d <- data.frame(
+    g = rep(c("a", "b"), each = 8L),
+    flag = c(rep(TRUE, 9L), rep(FALSE, 7L)),
+    stringsAsFactors = FALSE
+  )
+  d_factor <- transform(d, flag = factor(flag, levels = c(FALSE, TRUE)))
+  out <- report_sample(d, by = "g", test = TRUE)
+  expected_p <- stats::fisher.test(table(d$flag, d$g))$p.value
+
+  expect_identical(out, report_sample(d_factor, by = "g", test = TRUE))
+  expect_identical(out$p, insight::format_p(expected_p, name = NULL))
+  expect_identical(report_sample(d, by = "g"), report_sample(d_factor, by = "g"))
+})
+
 test_that("report_sample(test = TRUE) warns with the variable name if a test fails (#72)", {
   d <- data.frame(g = rep(c("a", "b"), each = 5), x = 1, stringsAsFactors = FALSE)
   expect_warning(

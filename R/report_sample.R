@@ -58,12 +58,11 @@
 #'     Fisher's exact test ([`fisher.test()`][stats::fisher.test]) is used.
 #'     Larger tables always use the chi-squared test.
 #'
-#'   Tests use the complete cases of each variable and the groups. Date and
-#'   date-time variables are tested as numeric, other non-numeric variables
-#'   as factors. If a test fails, the p-value is empty and a warning names
-#'   the variable. For a
-#'   categorical variable with more than two levels, the p-value is shown in
-#'   the row of the first level. P-values are formatted with
+#'   Tests use the complete cases of each variable and the groups. Logical and
+#'   character variables are tested as factors. If a test fails, the p-value
+#'   is empty and a warning names the variable. For categorical variables with
+#'   more than two levels, the p-value is shown in the first level's row.
+#'   P-values are formatted with
 #'   [insight::format_p()]. Tests are not available with `weights`. The
 #'   p-values are not adjusted for multiple testing. In randomized trials,
 #'   the CONSORT statement advises against tests of baseline differences
@@ -566,6 +565,10 @@ report_sample <- function(
 
 
 .report_sample_row.character <- .report_sample_row.factor
+
+.report_sample_row.logical <- function(x, ...) {
+  .report_sample_row.factor(factor(x, levels = c(FALSE, TRUE)), ...)
+}
 
 
 # Standard error for confidence interval of proportions ----
