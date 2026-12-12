@@ -85,19 +85,19 @@ report_effectsize.lm <- function(x, effectsize_method = "refit", ...) {
     effect_table
   ))]
 
-  # TODO: finally solve this.
-  # interpret <- effectsize::interpret_parameters(x, ...)
   # the interpretation rules expect estimates on the log scale
   values <- effect_table[[estimate]]
   rows <- .exponentiated_rows(effect_table, x)
   values[rows] <- log(values[rows])
   if (insight::model_info(x)$is_logit) {
     interpret <- effectsize::interpret_oddsratio(values, log = TRUE, ...)
+    interpretation <- interpret
+    rules <- .text_effectsize(attr(attr(interpret, "rules"), "rule_name"))
   } else {
-    interpret <- effectsize::interpret_cohens_d(values, ...)
+    slopes <- .interpret_std_slopes(x, effect_table, values, ...)
+    interpretation <- slopes$interpretation
+    rules <- slopes$rules
   }
-
-  interpretation <- interpret
   main <- paste0(
     "Std. ",
     .estimate_label(
@@ -137,8 +137,7 @@ report_effectsize.lm <- function(x, effectsize_method = "refit", ...) {
     paste0(estimate, "_CI_high")
   )
 
-  rules <- .text_effectsize(attr(attr(interpret, "rules"), "rule_name"))
-  parameters <- paste0(interpretation, " (", statistics, ")")
+  parameters <- trimws(paste0(interpretation, " (", statistics, ")"))
 
   as.report_effectsize(
     parameters,
