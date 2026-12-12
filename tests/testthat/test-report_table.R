@@ -98,6 +98,7 @@ test_that("report_table methods work correctly", {
 })
 
 test_that("print.report_table styles", {
+  skip_if_not_installed("withr")
   table <- report_table(lm(Sepal.Length ~ Petal.Length + Species, data = iris))
   default <- capture.output(print(table))
   apa <- capture.output(print(table, style = "apa"))
@@ -108,7 +109,7 @@ test_that("print.report_table styles", {
 
   # apa output has no vertical lines and a rule above the fit indices
   expect_false(any(grepl("|", apa, fixed = TRUE)))
-  rules <- which(grepl("^-+$", apa))
+  rules <- grep("^-+$", apa)
   expect_gte(length(rules), 2L)
   expect_match(apa[rules[1] + 5L], "^-+$")
 
