@@ -99,6 +99,30 @@ test_that("report.lm - lm intercept-only", {
   )
 })
 
+test_that("report.lm - geeglm", {
+  skip_if_not_installed("geepack")
+  data(dietox, package = "geepack")
+  model <- suppressWarnings(geepack::geeglm(
+    Weight ~ Time,
+    data = dietox,
+    id = Pig,
+    family = gaussian,
+    corstr = "ar1"
+  ))
+  r <- report(model)
+  expect_s3_class(r, "report")
+  txt <- paste(as.character(r), collapse = " ")
+  expect_match(
+    txt,
+    "estimated using generalized estimating equations",
+    fixed = TRUE
+  )
+  expect_false(grepl("estimated using ML", txt, fixed = TRUE))
+  expect_match(txt, "clustering within Pig", fixed = TRUE)
+  expect_match(txt, "working correlation structure: ar1", fixed = TRUE)
+  expect_false(grepl("mixed", txt, fixed = TRUE))
+})
+
 test_that("report_statistics labels exponentiated coefficients (#182)", {
   m <- glm(vs ~ mpg, data = mtcars, family = "binomial")
   out <- as.character(report_statistics(m, exponentiate = TRUE))
@@ -116,6 +140,44 @@ test_that("report_statistics labels exponentiated coefficients (#182)", {
   m <- glm(vs ~ mpg, data = mtcars, family = binomial(link = "cloglog"))
   out <- as.character(report_statistics(m, exponentiate = TRUE))
   expect_true(all(startsWith(out, "beta = ")))
+})
+
+test_that(".estimate_label() ignores a Component column that is all NA (#182)", {
+  expect_identical(
+    report:::.estimate_label("Odds Ratio", "logit", c(NA_character_, NA_character_)),
+    c("OR", "OR")
+  )
+  expect_identical(
+    report:::.estimate_label("Risk Ratio", "log", c(NA_character_, NA_character_)),
+    c("RR", "RR")
+  )
+  expect_identical(
+    report:::.estimate_label("IRR", "log", c(NA_character_, NA_character_)),
+    c("IRR", "IRR")
+  )
+  expect_identical(
+    report:::.estimate_label("IRR", "log", c("conditional", "zero_inflated", NA)),
+    c("IRR", "beta", "beta")
+  )
+  expect_identical(
+    report:::.estimate_label("Odds Ratio", "probit", c(NA_character_, NA_character_)),
+    c("beta", "beta")
+  )
+  expect_identical(
+    report:::.estimate_label("Odds Ratio", "logit", character(0)),
+    character(0)
+  )
+})
+
+test_that("report_statistics labels odds ratios with only missing components (#182)", {
+  model <- glm(vs ~ wt, data = mtcars, family = binomial())
+  table <- report_table(model, exponentiate = TRUE)
+  table$Component <- NA_character_
+
+  result <- as.character(report_statistics(model, table = table, exponentiate = TRUE))
+  expect_length(result, length(stats::coef(model)))
+  expect_true(all(startsWith(result, "OR = ")))
+  expect_true(all(grepl("Std. OR = ", result, fixed = TRUE)))
 })
 
 test_that("report_statistics labels only conditional components (#182)", {
