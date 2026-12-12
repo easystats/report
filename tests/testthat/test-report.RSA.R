@@ -24,7 +24,7 @@ test_that("report.RSA reports a strict congruence effect", {
   expect_identical(attr(tab, "model_fits")$Model, c("full", "IA", "additive", "SQD"))
 
   pars <- RSA::getPar(model, "coef", model = "full")
-  expect_equal(tab$Estimate[tab$Parameter == "a4"], pars$est[pars$label == "a4"])
+  expect_equal(tab$Estimate[tab$Parameter == "a4"], pars$est[pars$label == "a4"], tolerance = 1e-8)
 
   txt <- as.character(report_text(model))
   expect_match(txt, "congruence effect in the strict sense", fixed = TRUE)
