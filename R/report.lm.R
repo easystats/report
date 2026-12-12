@@ -724,8 +724,8 @@ report_model.lm <- function(x, table = NULL, ...) {
 report_performance.lm <- function(
   x,
   table = NULL,
-  include_sigma = FALSE,
-  ...
+  ...,
+  include_sigma = FALSE
 ) {
   if (is.null(table) || is.null(attributes(table)$performance)) {
     perf_table <- report_table(x, ...)

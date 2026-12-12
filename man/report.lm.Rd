@@ -40,7 +40,7 @@
 
 \method{report_model}{lm}(x, table = NULL, ...)
 
-\method{report_performance}{lm}(x, table = NULL, include_sigma = FALSE, ...)
+\method{report_performance}{lm}(x, table = NULL, ..., include_sigma = FALSE)
 
 \method{report_info}{lm}(
   x,
