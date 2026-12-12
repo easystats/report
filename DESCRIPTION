@@ -137,6 +137,7 @@ Collate:
     'report.default.R'
     'report.estimate_contrasts.R'
     'report.factor.R'
+    'report.gamm.R'
     'report.geeglm.R'
     'report.glm.R'
     'report.glmmTMB.R'
