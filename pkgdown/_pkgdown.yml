@@ -76,6 +76,8 @@ reference:
           - report.default
           - report_table
           - report_text
+          - text_long
+          - text_short
 
     - title: AI-Optimized Reports
       desc: |
