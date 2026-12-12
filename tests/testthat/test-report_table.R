@@ -103,9 +103,10 @@ test_that("report_table() aligns standardized coefficients of inline factors (#4
   idx <- grepl("cyl", tab$Parameter, fixed = TRUE)
   expect_identical(sum(idx), 2L)
   expect_true(all(!is.na(tab$Std_Coefficient[idx])))
+  coefs <- coef(lm(mpg ~ wt + factor(cyl), data = datawizard::standardize(mtcars, select = c("mpg", "wt"))))
   expect_equal(
     tab$Std_Coefficient[idx],
-    unname(coef(lm(mpg ~ wt + factor(cyl), data = datawizard::standardize(mtcars, select = c("mpg", "wt"))))[3:4]),
+    unname(coefs[grepl("cyl", names(coefs), fixed = TRUE)]),
     tolerance = 1e-6
   )
 })
