@@ -149,6 +149,16 @@ report_effectsize.aov <- function(
   )
 }
 
+# Legacy usage: `type = "eta"/"omega"/"epsilon"` selects the effect size. For
+# `parameters::model_parameters()`, `type` refers to the type of sums of
+# squares, so the legacy values are removed from the arguments.
+.remove_legacy_es_type <- function(dots) {
+  if (isTRUE(dots$type %in% c("eta", "omega", "epsilon"))) {
+    dots$type <- NULL
+  }
+  dots
+}
+
 # Effect sizes are obtained from `parameters::model_parameters()`, which
 # computes them with the effectsize package. Returns a table with the columns
 # Parameter, the effect size, CI, CI_low and CI_high.
@@ -167,13 +177,16 @@ report_effectsize.aov <- function(
     es_type,
     c("eta", "omega", "epsilon")
   )
+  # `type` was consumed above and must not be passed twice
+  dots <- .remove_legacy_es_type(dots)
   # parameters does not support effect sizes for the strata of aovlist objects
   if (inherits(x, "aovlist")) {
-    return(suppressMessages(effectsize::effectsize(
-      x,
-      include_intercept = include_intercept,
-      type = es_type,
-      ...
+    return(suppressMessages(do.call(
+      effectsize::effectsize,
+      c(
+        list(x, include_intercept = include_intercept, type = es_type),
+        dots
+      )
     )))
   }
 
@@ -225,7 +238,10 @@ report_table.aov <- function(
     ...
   )
   effsize_table <- attributes(effsize)$table
-  params <- parameters::model_parameters(x, ...)
+  params <- do.call(
+    parameters::model_parameters,
+    c(list(x), .remove_legacy_es_type(list(...)))
+  )
 
   if (!include_intercept) {
     params <- params[params$Parameter != "(Intercept)", ]

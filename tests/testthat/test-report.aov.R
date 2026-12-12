@@ -120,6 +120,18 @@ test_that("report.aov takes effect sizes from parameters and supports es_type (#
     "Epsilon2 (partial) =",
     fixed = TRUE
   )
+  # legacy `type` selects the effect size and is not passed on twice
+  expect_match(
+    as.character(report(model, type = "omega", partial = FALSE)),
+    "Omega2 =",
+    fixed = TRUE
+  )
+  model_strata <- aov(yield ~ N * P + Error(block), npk)
+  expect_match(
+    as.character(report(model_strata, type = "omega")),
+    "Omega2",
+    fixed = TRUE
+  )
   # default output is unchanged
   expect_match(as.character(report(model)), "Eta2 (partial) =", fixed = TRUE)
 })
