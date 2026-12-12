@@ -7,7 +7,7 @@
 \usage{
 report_text(x, table = NULL, ...)
 
-\method{print}{report_text}(x, width = NULL, highlight = getOption("report_highlight", FALSE), ...)
+\method{print}{report_text}(x, width = NULL, ..., highlight = getOption("report_highlight", FALSE))
 }
 \arguments{
 \item{x}{The R object that you want to report (see list of of supported

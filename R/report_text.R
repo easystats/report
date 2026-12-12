@@ -119,7 +119,7 @@ summary.report_text <- function(object, ...) {
 #' formatting is not supported. Use [as.character()] to get the plain text.
 #'
 #' @export
-print.report_text <- function(x, width = NULL, highlight = getOption("report_highlight", FALSE), ...) {
+print.report_text <- function(x, width = NULL, ..., highlight = getOption("report_highlight", FALSE)) {
   x <- datawizard::text_format(as.character(x), width = width, ...)
   color <- .highlight_color(highlight)
   if (!is.null(color)) {
