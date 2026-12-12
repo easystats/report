@@ -144,6 +144,7 @@ Collate:
     'report.lavaan.R'
     'report.lme.R'
     'report.mediate.R'
+    'report.mira.R'
     'report.numeric.R'
     'report.sessionInfo.R'
     'report.survreg.R'
