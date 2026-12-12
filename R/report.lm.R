@@ -744,16 +744,16 @@ report_performance.lm <- function(
 
   # Residual standard deviation, reported as is. Only for models with a
   # Gaussian residual term, where sigma is estimated.
-  sigma <- performance$Sigma
+  sigma_value <- performance$Sigma
   if (
     isTRUE(include_sigma) &&
       isTRUE(info$is_linear) &&
-      length(sigma) == 1L &&
-      !is.na(sigma)
+      length(sigma_value) == 1L &&
+      !is.na(sigma_value)
   ) {
     text_sigma <- paste0(
       "The residual standard deviation (sigma) is ",
-      insight::format_value(sigma),
+      insight::format_value(sigma_value),
       "."
     )
     out$text_full <- .append_sentence(out$text_full, text_sigma)
