@@ -135,7 +135,7 @@ report_parameters.stanreg <- function(
 
   # Include intercept
   if (isFALSE(include_intercept)) {
-    idx <- params$Parameter != "(Intercept)"
+    idx <- !.is_bayesian_intercept(params$Parameter)
   } else {
     idx <- rep(TRUE, nrow(params))
   }
@@ -192,12 +192,13 @@ report_parameters.stanreg <- function(
 #' @export
 report_intercept.stanreg <- function(x, ...) {
   posteriors <- insight::get_parameters(x)
+  intercept_name <- names(posteriors)[.is_bayesian_intercept(names(posteriors))]
 
-  if (!("(Intercept)" %in% names(posteriors))) {
+  if (length(intercept_name) != 1L) {
     return(as.report_intercept("", summary = "", ...))
   }
 
-  intercept <- posteriors[["(Intercept)"]]
+  intercept <- posteriors[[intercept_name]]
 
   intercept_data <- bayestestR::sexit(intercept, ...)
 
@@ -235,4 +236,13 @@ report_info.stanreg <- function(x, parameters = NULL, ...) {
   info_text <- attributes(parameters)$info
 
   as.report_info(info_text)
+}
+
+
+# helpers -----------------------------------------------------------------
+
+# rstanarm names the intercept "(Intercept)", brms names it "b_Intercept"
+#' @keywords internal
+.is_bayesian_intercept <- function(parameters) {
+  parameters %in% c("(Intercept)", "b_Intercept")
 }
