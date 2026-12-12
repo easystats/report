@@ -37,6 +37,38 @@ test_that("report.lm - glm", {
   )
 })
 
+test_that("report_model handles tables without a bootstrap attribute", {
+  model <- lm(mpg ~ wt, data = mtcars)
+  table <- report_table(model)
+  expected <- report_model(model, table = table)
+
+  attr(table, "bootstrap") <- NULL
+  expect_identical(report_model(model, table = table), expected)
+
+  attr(table, "bootstrap") <- TRUE
+  attr(table, "iterations") <- 20L
+  expect_match(
+    as.character(report_model(model, table = table)),
+    "bootstrapped (20 iterations)",
+    fixed = TRUE
+  )
+})
+
+test_that("model descriptions use the outcome of brms meta-analysis models", {
+  skip_if_not_installed("brms")
+  data <- data.frame(estimate = c(0.1, 0.2, 0.3), standard_error = c(0.1, 0.2, 0.1))
+  model <- brms::brm(estimate | se(standard_error) ~ 1, data = data, empty = TRUE)
+
+  info <- insight::model_info(model)
+  expect_identical(.report_model_response(model, info), "estimate")
+
+  fallback <- insight::find_response(model)
+  for (response in list(NULL, 1L, character(), "", NA_character_, c("a", "b"))) {
+    model$formula$resp <- response
+    expect_identical(.report_model_response(model, info), fallback)
+  }
+})
+
 test_that("report.lm - lm intercept-only", {
   data(sleep)
   d <- datawizard::data_modify(sleep, group = as.integer(group) - 1L)
