@@ -10,9 +10,9 @@ test_that("report.anova works for model comparisons of lm (#53)", {
   expect_match(txt, "Model 2 and the previous model is statistically significant (F(1, 28) = 17.97, p < .001)", fixed = TRUE)
   expect_match(txt, "F(1, 28) = 14.09", fixed = TRUE)
   tab <- as.data.frame(report_table(a))
-  expect_equal(tab$Value, a$F[2:3])
-  expect_equal(tab$p, a[["Pr(>F)"]][2:3])
-  expect_equal(tab$df_error, c(28, 28))
+  expect_equal(tab$Value, a$F[2:3], tolerance = 1e-8)
+  expect_equal(tab$p, a[["Pr(>F)"]][2:3], tolerance = 1e-8)
+  expect_identical(tab$df_error, c(28, 28))
 
   # with test = "Chisq", the statistic is the sum of squares divided by the
   # residual variance of the largest model, which reproduces the p-values
@@ -43,7 +43,7 @@ test_that("report.anova works for glm model comparisons and deviance (#53)", {
   expect_match(txt, sprintf("chi2(1) = %s", expected), fixed = TRUE)
 
   # F test of a model with unknown dispersion
-  suppressWarnings(a_f <- anova(g1, test = "F"))
+  a_f <- suppressWarnings(anova(g1, test = "F"))
   txt <- as.character(report(a_f))
   expect_match(txt, "F(1, 30) = 21.16", fixed = TRUE)
 })
@@ -93,8 +93,8 @@ test_that("report.anova works for car::leveneTest() (#53, #257)", {
     fixed = TRUE
   )
   tab <- as.data.frame(report_table(lt))
-  expect_equal(tab$Value, lt[["F value"]][1])
-  expect_equal(tab$df_error, 29)
+  expect_equal(tab$Value, lt[["F value"]][1], tolerance = 1e-8)
+  expect_identical(tab$df_error, 29L)
 })
 
 test_that("report.anova derives chi2 from the p-value for estimated dispersion (#53)", {
@@ -109,7 +109,7 @@ test_that("report.anova derives chi2 from the p-value for estimated dispersion (
     tolerance = 1e-10
   )
   expect_false(isTRUE(all.equal(tab$Value, a$Deviance[2])))
-  expect_equal(tab$p, a[["Pr(>Chi)"]][2])
+  expect_equal(tab$p, a[["Pr(>Chi)"]][2], tolerance = 1e-8)
   expect_match(
     as.character(report(a)),
     sprintf("chi2(1) = %s", insight::format_value(tab$Value)),

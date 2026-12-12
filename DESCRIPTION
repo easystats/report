@@ -75,6 +75,7 @@ Suggests:
     knitr,
     lavaan,
     lme4,
+    lmerTest,
     loo,
     nlme,
     dplyr,
