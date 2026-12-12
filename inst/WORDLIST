@@ -1,4 +1,6 @@
+ADE
 APA
+ARTool
 Args
 BayesFactor
 BibLaTeX
@@ -24,6 +26,7 @@ SEXIT
 Shachar
 Sivula
 Vehtari
+afex
 al
 amongst
 anova
@@ -45,6 +48,7 @@ pre
 rstanarm
 sIgnificance
 setosa
+sphericity
 suboptimal
 tidyverse
 unarchive
