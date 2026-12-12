@@ -148,6 +148,7 @@ Collate:
     'report.lme.R'
     'report.mediate.R'
     'report.numeric.R'
+    'report.parameters_pca.R'
     'report.rstatix_test.R'
     'report.sessionInfo.R'
     'report.survfit.R'
