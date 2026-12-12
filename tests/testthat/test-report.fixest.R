@@ -69,8 +69,9 @@ test_that("report.fixest (#477)", {
 test_that("report.fixest accepts include_effectsize", {
   skip_if_not_installed("fixest")
   model <- fixest::feols(mpg ~ wt + hp | cyl, data = mtcars)
-  expect_no_error(out <- suppressWarnings(report(model, include_effectsize = FALSE)))
-  expect_equal(
+  expect_no_error(suppressWarnings(report(model, include_effectsize = FALSE)))
+  out <- suppressWarnings(report(model, include_effectsize = FALSE))
+  expect_identical(
     as.character(out),
     as.character(suppressWarnings(report(model)))
   )
