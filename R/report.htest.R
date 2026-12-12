@@ -3,6 +3,20 @@
 #' Create reports for `htest` objects (`t.test()`, `cor.test()`,
 #' etc.).
 #'
+#' @details
+#' `report_table()` adds an `n_Obs` column with the number of observations
+#' the test used (missing values excluded). For one-sample t-tests, t-tests
+#' with equal variances, Pearson correlation tests and chi-squared tests, it
+#' follows from the test object. For the other tests, it is counted in the
+#' data that `insight::get_data()` retrieves or in the `data` argument. The
+#' column is omitted when no data is found. Paired tests count pairs and
+#' Friedman tests count blocks.
+#'
+#' For chi-squared and Fisher's exact tests, `report_table()` stores the
+#' observed counts in the `"observed"` attribute and, for chi-squared tests,
+#' the expected counts in the `"expected"` attribute. The printed table is
+#' unchanged.
+#'
 #' @param x Object of class `htest`.
 #' @param table Provide the output of  `report_table()` to avoid its
 #'   re-computation.
@@ -233,7 +247,7 @@ report_table.htest <- function(x, ...) {
     out <- list(table_full = table_full, table = NULL)
   }
 
-  n_obs <- .htest_n_obs(x)
+  n_obs <- .htest_n_obs(x, data = dot_args$data)
   if (!is.na(n_obs)) {
     out$table_full$n_Obs <- n_obs
     if (!is.null(out$table)) {
@@ -241,14 +255,37 @@ report_table.htest <- function(x, ...) {
     }
   }
 
-  as.report_table(out$table_full, summary = out$table, effsize = effsize)
+  # observed and expected counts of contingency table tests
+  counts <- .htest_counts(x)
+
+  do.call(
+    as.report_table,
+    c(
+      list(out$table_full, summary = out$table, effsize = effsize),
+      counts
+    )
+  )
 }
 
-# Number of observations, derived from the htest object only. Returns NA when
-# the number cannot be determined without guessing the data, e.g., for
-# two-sample t-tests with unequal variances, rank tests, or Spearman and
-# Kendall correlations.
-.htest_n_obs <- function(x) {
+# Observed and expected counts of chi-squared and Fisher tests. Fisher's exact
+# test stores no counts, so they are retrieved with `insight::get_data()`.
+.htest_counts <- function(x) {
+  observed <- x$observed
+  if (is.null(observed) && grepl("Fisher", x$method, fixed = TRUE)) {
+    observed <- insight::get_data(x, verbose = FALSE)
+  }
+  if (is.null(observed) || !is.numeric(observed)) {
+    return(NULL)
+  }
+  list(observed = observed, expected = x$expected)
+}
+
+# Number of observations. Tests that store the sample size, or the counts it
+# is the sum of, are handled without data. For the other tests, the data is
+# retrieved with `insight::get_data()` (as `report_effectsize()` does), or
+# from the `data` argument for formula tests. Returns NA when no data can be
+# found. Paired tests count pairs, Friedman tests count blocks.
+.htest_n_obs <- function(x, data = NULL) {
   method <- trimws(x$method)
   dof <- if ("df" %in% names(x$parameter)) {
     unname(x$parameter[["df"]])
@@ -272,9 +309,58 @@ report_table.htest <- function(x, ...) {
     # paired t-test: number of pairs
     n_obs <- dof + 1
   } else {
-    n_obs <- NA_real_
+    n_obs <- .htest_n_obs_data(x, data)
   }
   as.numeric(n_obs)
+}
+
+.htest_n_obs_data <- function(x, data = NULL) {
+  paired <- grepl("Paired|signed rank", x$method)
+  d <- insight::get_data(x, verbose = FALSE)
+
+  # formula tests: variables are named in `data.name`, e.g., "mpg by am"
+  if (is.null(d) && is.data.frame(data)) {
+    vars <- trimws(strsplit(x$data.name, " (by|and) ")[[1]])
+    if (length(vars) > 1L && all(vars %in% names(data))) {
+      d <- data[vars]
+    }
+  }
+  if (is.null(d)) {
+    return(NA_real_)
+  }
+  if (grepl("Friedman", x$method, fixed = TRUE) && is.data.frame(d)) {
+    # long format with the blocks in the last column
+    d <- d[stats::complete.cases(d), , drop = FALSE]
+    return(insight::n_unique(d[[ncol(d)]]))
+  }
+
+  if (is.list(d) && !is.data.frame(d)) {
+    # Kruskal-Wallis test of a list of samples
+    return(sum(vapply(d, function(i) sum(!is.na(i)), numeric(1))))
+  }
+  if (is.matrix(d)) {
+    # contingency tables (Fisher) count cases, Friedman matrices count blocks
+    return(if (grepl("Fisher", x$method, fixed = TRUE)) {
+      sum(d)
+    } else {
+      sum(stats::complete.cases(d))
+    })
+  }
+  if (!is.data.frame(d)) {
+    return(NA_real_)
+  }
+  if (ncol(d) == 2L && is.factor(d[[2]]) && is.numeric(d[[1]])) {
+    # long format of two samples
+    if (paired) {
+      by_sample <- split(d[[1]], d[[2]])
+      if (length(by_sample) == 2L && lengths(by_sample)[1] == lengths(by_sample)[2]) {
+        return(sum(stats::complete.cases(by_sample[[1]], by_sample[[2]])))
+      }
+      return(NA_real_)
+    }
+    return(sum(!is.na(d[[1]])))
+  }
+  sum(stats::complete.cases(d))
 }
 
 

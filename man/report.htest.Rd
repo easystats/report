@@ -44,6 +44,20 @@ An object of class \code{\link[=report]{report()}}.
 Create reports for \code{htest} objects (\code{t.test()}, \code{cor.test()},
 etc.).
 }
+\details{
+\code{report_table()} adds an \code{n_Obs} column with the number of observations
+the test used (missing values excluded). For one-sample t-tests, t-tests
+with equal variances, Pearson correlation tests and chi-squared tests, it
+follows from the test object. For the other tests, it is counted in the
+data that \code{insight::get_data()} retrieves or in the \code{data} argument. The
+column is omitted when no data is found. Paired tests count pairs and
+Friedman tests count blocks.
+
+For chi-squared and Fisher's exact tests, \code{report_table()} stores the
+observed counts in the \code{"observed"} attribute and, for chi-squared tests,
+the expected counts in the \code{"expected"} attribute. The printed table is
+unchanged.
+}
 \examples{
 # t-tests
 report(t.test(iris$Sepal.Width, iris$Sepal.Length))
