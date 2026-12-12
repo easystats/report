@@ -26,6 +26,8 @@ get_model_type_prefix <- function(info) {
         "probit "
       }
     )
+  } else if (info$is_beta) {
+    "beta "
   } else if (info$is_logit) {
     "logistic "
   } else if (info$is_probit) {
@@ -70,7 +72,7 @@ format_model.default <- function(x) {
   # Use helper function to get model type prefix
   type <- paste0(type, get_model_type_prefix(info))
 
-  if (info$is_mixed) {
+  if (info$is_mixed && !inherits(x, "geeglm")) {
     type <- paste0(type, "mixed ")
   }
 
