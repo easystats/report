@@ -133,6 +133,7 @@ Collate:
     'report.lavaan.R'
     'report.lme.R'
     'report.numeric.R'
+    'report.parameters_pca.R'
     'report.sessionInfo.R'
     'report.survreg.R'
     'report.test_performance.R'
