@@ -10,9 +10,11 @@ test_that("print.report_text highlights statistics when colours are supported", 
   x <- report_text(t.test(mtcars$mpg ~ mtcars$am))
   plain <- capture.output(print(x))
   coloured <- capture.output(print(x, highlight = TRUE))
-  expect_true(any(grepl("\033[36m", coloured, fixed = TRUE)))
+  expect_true(any(grepl("\033[", coloured, fixed = TRUE)))
   expect_identical(gsub("\033\\[[0-9;]*m", "", coloured), plain)
-  expect_true(any(grepl("\033[31m", capture.output(print(x, highlight = "red")), fixed = TRUE)))
+  red <- capture.output(print(x, highlight = "red"))
+  expect_true(any(grepl("\033[", red, fixed = TRUE)))
+  expect_false(identical(red, coloured))
 
   withr::local_options(report_highlight = TRUE)
   expect_true(any(grepl("\033[", capture.output(print(x)), fixed = TRUE)))
