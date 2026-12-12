@@ -49,5 +49,5 @@ test_that("report.rq (#412, #157)", {
   tab <- suppressWarnings(report_table(model))
   expect_s3_class(tab, "report_table")
   expect_false(any(c("RMSE", "Sigma") %in% tab$Parameter))
-  expect_equal(tab$Fit[tab$Parameter == "AIC" & !is.na(tab$Parameter)], as.numeric(stats::AIC(model)))
+  expect_equal(tab$Fit[tab$Parameter == "AIC" & !is.na(tab$Parameter)], as.numeric(stats::AIC(model)), tolerance = 1e-8)
 })
