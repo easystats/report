@@ -3,7 +3,7 @@
     Code
       suppressWarnings(report(anova(lm(Sepal.Width ~ Species, data = iris))))
     Output
-      The ANOVA suggests that:
+      The Type I ANOVA suggests that:
       
         - The main effect of Species is statistically significant and large (F(2, 147)
       = 49.16, p < .001; Eta2 = 0.40, 95% CI [0.30, 1.00])
@@ -15,7 +15,7 @@
     Code
       suppressWarnings(report(anova(lm(wt ~ as.factor(am) * as.factor(cyl), data = mtcars))))
     Output
-      The ANOVA suggests that:
+      The Type I ANOVA suggests that:
       
         - The main effect of as.factor(am) is statistically significant and large (F(1,
       26) = 45.39, p < .001; Eta2 (partial) = 0.64, 95% CI [0.43, 1.00])
@@ -32,7 +32,8 @@
     Code
       suppressWarnings(report(aov(wt ~ cyl + Error(gear), data = mtcars)))
     Output
-      The repeated-measures ANOVA (formula: wt ~ cyl + Error(gear)) suggests that:
+      The Type I repeated-measures ANOVA (formula: wt ~ cyl + Error(gear)) suggests
+      that:
       
         - The main effect of cyl is statistically significant and large (F(1, 29) =
       27.94, p < .001; Eta2 (partial) = 1.00, 95% CI [, 1.00])
