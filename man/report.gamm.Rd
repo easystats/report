@@ -43,7 +43,12 @@ The result of the corresponding method for the \code{gam} element.
 }
 \description{
 Models fitted with \code{\link[mgcv:gamm]{mgcv::gamm()}} are lists with the elements \code{gam} and
-\code{lme}. The methods report the \code{gam} element.
+\code{lme}. The methods report the \code{gam} element. The \code{gam} element is
+modified internally: it receives the \code{glm} and \code{lm} classes that the report
+methods dispatch on, and a \code{mgcv::gam()} call with the model formula and
+data. Standardized parameters refit the model from this call, so they are
+based on a \code{mgcv::gam()} fit and can differ slightly from the original
+\code{gamm()} fit. The input object is not changed.
 }
 \examples{
 \dontshow{if (requireNamespace("mgcv", quietly = TRUE)) withAutoprint(\{ # examplesIf}
