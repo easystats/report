@@ -7,7 +7,7 @@ test_that("report() of lm does not interpret the magnitude of standardized betas
 test_that("report() of lm names factor terms created in the formula in interactions (#166)", {
   skip_if_not_installed("parameters", minimum_version = "0.31.0.7")
   r <- as.character(report(lm(wt ~ as.factor(am) * as.factor(cyl), data = mtcars)))
-  expect_match(r, "am [1] × cyl [6]", fixed = TRUE)
+  expect_match(r, "am [1] \u00d7 cyl [6]", fixed = TRUE)
 })
 
 test_that("display() works for report_table objects (#289)", {
