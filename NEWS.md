@@ -12,7 +12,7 @@ Bug fixes
 
 * `report()` for `mcnemar.test()`, `binom.test()`, `fligner.test()` and `mantelhaen.test()` results now stops with an error naming the unsupported test instead of failing with "object 'out' not found".
 
-* `report()` labels exponentiated coefficients as `OR`, `RR` or `IRR` also if the `Component` column of the parameters table contains only `NA`. Before, these rows were labelled `beta`.
+* `report()` labels exponentiated coefficients as `OR`, `RR` or `IRR` also if the `Component` column of the parameters table contains only `NA`. Before, these rows were labeled `beta`.
 
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
 
