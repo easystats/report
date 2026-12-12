@@ -1,7 +1,12 @@
 #' Reporting `gamm` models
 #'
 #' Models fitted with [mgcv::gamm()] are lists with the elements `gam` and
-#' `lme`. The methods report the `gam` element.
+#' `lme`. The methods report the `gam` element. The `gam` element is
+#' modified internally: it receives the `glm` and `lm` classes that the report
+#' methods dispatch on, and a `mgcv::gam()` call with the model formula and
+#' data. Standardized parameters refit the model from this call, so they are
+#' based on a `mgcv::gam()` fit and can differ slightly from the original
+#' `gamm()` fit. The input object is not changed.
 #'
 #' @param x A `gamm` object from [mgcv::gamm()].
 #' @param ... Arguments passed to the methods for the `gam` element.
