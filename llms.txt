@@ -538,6 +538,9 @@ Functions for generating AI-optimized reports
 
 Helper functions for reporting of statistical objects
 
+- [`report(`*`<afex_aov>`*`)`](https://easystats.github.io/report/reference/report.afex_aov.md)
+  : Report afex ANOVA models
+
 - [`report(`*`<aov>`*`)`](https://easystats.github.io/report/reference/report.aov.md)
   [`report_effectsize(`*`<aov>`*`)`](https://easystats.github.io/report/reference/report.aov.md)
   [`report_table(`*`<aov>`*`)`](https://easystats.github.io/report/reference/report.aov.md)
@@ -547,6 +550,9 @@ Helper functions for reporting of statistical objects
   [`report_info(`*`<aov>`*`)`](https://easystats.github.io/report/reference/report.aov.md)
   [`report_text(`*`<aov>`*`)`](https://easystats.github.io/report/reference/report.aov.md)
   : Reporting ANOVAs
+
+- [`report(`*`<art>`*`)`](https://easystats.github.io/report/reference/report.art.md)
+  : Report aligned rank transform models
 
 - [`report(`*`<bayesfactor_models>`*`)`](https://easystats.github.io/report/reference/report.bayesfactor_models.md)
   [`report(`*`<bayesfactor_inclusion>`*`)`](https://easystats.github.io/report/reference/report.bayesfactor_models.md)
@@ -591,6 +597,11 @@ Helper functions for reporting of statistical objects
   [`report_text(`*`<lm>`*`)`](https://easystats.github.io/report/reference/report.lm.md)
   [`report_random(`*`<merMod>`*`)`](https://easystats.github.io/report/reference/report.lm.md)
   : Reporting (General) Linear Models
+
+- [`report(`*`<mediate>`*`)`](https://easystats.github.io/report/reference/report.mediate.md)
+  [`report_table(`*`<mediate>`*`)`](https://easystats.github.io/report/reference/report.mediate.md)
+  [`report_text(`*`<mediate>`*`)`](https://easystats.github.io/report/reference/report.mediate.md)
+  : Report causal mediation analyses
 
 - [`report(`*`<stanreg>`*`)`](https://easystats.github.io/report/reference/report.stanreg.md)
   : Reporting Bayesian Models

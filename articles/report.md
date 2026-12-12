@@ -166,7 +166,7 @@ And its close cousin ANOVA is also covered by `report`:
 `model`` ``<-`` `[`aov`](https://rdrr.io/r/stats/aov.html)`(``wt`` ``~`` ``am`` ``+`` ``mpg``, data ``=`` ``mtcars``)`\
 \
 [`report`](https://easystats.github.io/report/reference/report.md)`(``model``)`\
-`# The ANOVA (formula: wt ~ am + mpg) suggests that:`\
+`# The Type I ANOVA (formula: wt ~ am + mpg) suggests that:`\
 `# `\
 `#   - The main effect of am is statistically significant and`\
 `# large (F(1, 29) = 69.21, p < .001; Eta2 (partial) = 0.70,`\

@@ -43,7 +43,7 @@ report_model(t.test(iris$Sepal.Width, iris$Sepal.Length))
 
 # ANOVA
 report_model(aov(Sepal.Length ~ Species, data = iris))
-#> ANOVA (formula: Sepal.Length ~ Species)
+#> Type I ANOVA (formula: Sepal.Length ~ Species)
 
 # GLMs
 report_model(lm(Sepal.Length ~ Petal.Length * Species, data = iris))

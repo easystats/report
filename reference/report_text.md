@@ -43,13 +43,17 @@ r
 #> Team, 2026) on Ubuntu 26.04.1 LTS, using the packages Matrix (version 1.7.6;
 #> Bates D et al., 2026), lme4 (version 2.1.0; Bates D et al., 2015), brms
 #> (version 2.24.1; Bürkner P, 2017), Rcpp (version 1.1.2; Eddelbuettel D et al.,
-#> 2026), rstanarm (version 2.32.2; Goodrich B et al., 2025), performance (version
-#> 0.20.0; Lüdecke D et al., 2021), bayestestR (version 0.20.0; Makowski D et al.,
-#> 2019), modelbased (version 0.19.0; Makowski D et al., 2025), report (version
-#> 0.6.4.24; Makowski D et al., 2023), BayesFactor (version 0.9.12.4.8; Morey R,
-#> Rouder J, 2026), coda (version 0.19.4.1; Plummer M et al., 2006), lavaan
-#> (version 0.7.4; Rosseel Y et al., 2026) and dplyr (version 1.2.1; Wickham H et
-#> al., 2026).
+#> 2026), mvtnorm (version 1.5.0; Genz A, Bretz F, 2009), rstanarm (version
+#> 2.32.2; Goodrich B et al., 2025), ARTool (version 0.11.2; Kay M et al., 2025),
+#> performance (version 0.20.0; Lüdecke D et al., 2021), bayestestR (version
+#> 0.20.0; Makowski D et al., 2019), modelbased (version 0.19.0; Makowski D et
+#> al., 2025), report (version 0.6.4.25; Makowski D et al., 2023), BayesFactor
+#> (version 0.9.12.4.8; Morey R, Rouder J, 2026), coda (version 0.19.4.1; Plummer
+#> M et al., 2006), MASS (version 7.3.66; Ripley BD, Venables WN, 2002), lavaan
+#> (version 0.7.4; Rosseel Y et al., 2026), afex (version 1.5.1; Singmann H et
+#> al., 2025), mediation (version 4.5.1; Tingley D et al., 2014), dplyr (version
+#> 1.2.1; Wickham H et al., 2026) and sandwich (version 3.1.3; Zeileis A et al.,
+#> 2020).
 #> 
 #> References
 #> ----------
@@ -81,12 +85,28 @@ r
 #> to Rcpp.” _The American Statistician_, *72*(1), 28-36.
 #> doi:10.1080/00031305.2017.1375990
 #> <https://doi.org/10.1080/00031305.2017.1375990>.
+#>   - Genz A, Bretz F (2009). _Computation of Multivariate Normal and t
+#> Probabilities_, Lecture Notes in Statistics. Springer-Verlag, Heidelberg. ISBN
+#> 978-3-642-01688-2.
 #>   - Goodrich B, Gabry J, Ali I, Brilleman S (2025). “rstanarm: Bayesian applied
 #> regression modeling via Stan.” R package version 2.32.2,
 #> <https://mc-stan.org/rstanarm/>. Brilleman S, Crowther M, Moreno-Betancur M,
 #> Buros Novik J, Wolfe R (2018). “Joint longitudinal and time-to-event models via
 #> Stan.” StanCon 2018. 10-12 Jan 2018. Pacific Grove, CA, USA.,
 #> <https://github.com/stan-dev/stancon_talks/>.
+#>   - Kay M, Elkin L, Higgins J, Wobbrock J (2025). _ARTool: Aligned Rank Transform
+#> for Nonparametric Factorial ANOVAs_. doi:10.5281/zenodo.594511
+#> <https://doi.org/10.5281/zenodo.594511>. R package version 0.11.2,
+#> <https://github.com/mjskay/ARTool>. Wobbrock J, Findlater L, Gergle D, Higgins
+#> J (2011). “The Aligned Rank Transform for Nonparametric Factorial Analyses
+#> Using Only ANOVA Procedures.” In _Proceedings of the ACM Conference on Human
+#> Factors in Computing Systems (CHI '11)_, 143-146. doi:10.1145/1978942.1978963
+#> <https://doi.org/10.1145/1978942.1978963>.
+#> <https://depts.washington.edu/acelab/proj/art/>. Elkin L, Kay M, Higgins J,
+#> Wobbrock J (2021). “An Aligned Rank Transform Procedure for Multifactor
+#> Contrast Tests.” In _Proceedings of the ACM Symposium on User Interface
+#> Software and Technology (UIST '21)_, 754-768. doi:10.1145/3472749.3474784
+#> <https://doi.org/10.1145/3472749.3474784>.
 #>   - Lüdecke D, Ben-Shachar M, Patil I, Waggoner P, Makowski D (2021).
 #> “performance: An R Package for Assessment, Comparison and Testing of
 #> Statistical Models.” _Journal of Open Source Software_, *6*(60), 3139.
@@ -118,6 +138,9 @@ r
 #> Computing_. R Foundation for Statistical Computing, Vienna, Austria.
 #> doi:10.32614/R.manuals <https://doi.org/10.32614/R.manuals>.
 #> <https://www.R-project.org/>.
+#>   - Ripley BD, Venables WN (2002). _Modern Applied Statistics with S_, Fourth
+#> edition. Springer, New York. ISBN 0-387-95457-0,
+#> <https://www.stats.ox.ac.uk/pub/MASS4/>.
 #>   - Rosseel Y, Jorgensen T, De Wilde L (2026). _lavaan: Latent Variable
 #> Analysis_. doi:10.32614/CRAN.package.lavaan
 #> <https://doi.org/10.32614/CRAN.package.lavaan>. R package version 0.7-3,
@@ -125,14 +148,48 @@ r
 #> Package for Structural Equation Modeling.” _Journal of Statistical Software_,
 #> *48*(2), 1-36. doi:10.18637/jss.v048.i02
 #> <https://doi.org/10.18637/jss.v048.i02>.
+#>   - Singmann H, Bolker B, Westfall J, Aust F, Ben-Shachar M (2025). _afex:
+#> Analysis of Factorial Experiments_. R package version 1.5-1,
+#> <https://afex.singmann.science/>.
+#>   - Tingley D, Yamamoto T, Hirose K, Keele L, Imai K (2014). “mediation: R
+#> Package for Causal Mediation Analysis.” _Journal of Statistical Software_,
+#> *59*(5), 1-38. <https://www.jstatsoft.org/v59/i05/>. Imai K, Keele L, Yamamoto
+#> T (2010). “Identification, Inference, and Sensitivity Analysis for Causal
+#> Mediation Effects.” _Statistical Science_, *25*(1), 51-71.
+#> <https://imai.fas.harvard.edu/research/mediation.html>. Imai K, Keele L,
+#> Tingley D (2010). “A General Approach to Causal Mediation Analysis.”
+#> _Psychological Methods_, *15*(4), 309-334.
+#> <https://imai.fas.harvard.edu/research/BaronKenny.html>. Imai K, Keele L,
+#> Tingley D, Yamamoto T (2011). “Unpacking the Black Box of Causality: Learning
+#> about Causal Mechanisms from Experimental and Observational Studies.” _American
+#> Political Science Review_, *105*(4), 765-789.
+#> <https://imai.fas.harvard.edu/research/mediationP.html>. Imai K, Yamamoto T
+#> (2013). “Identification and Sensitivity Analysis for Multiple Causal
+#> Mechanisms: Revisiting Evidence from Framing Experiments.” _Political
+#> Analysis_, *21*(2), 141-171.
+#> <https://imai.fas.harvard.edu/research/medsens.html>. Imai K, Keele L, Tingley
+#> D, Yamamoto T (2010). “Causal Mediation Analysis Using R.” In Vinod HD (ed.),
+#> _Advances in Social Science Research Using R_. Springer-Verlag, New York.
 #>   - Wickham H, François R, Henry L, Müller K, Vaughan D (2026). _dplyr: A Grammar
 #> of Data Manipulation_. R package version 1.2.1, <https://dplyr.tidyverse.org>.
+#>   - Zeileis A, Köll S, Graham N (2020). “Various Versatile Variances: An
+#> Object-Oriented Implementation of Clustered Covariances in R.” _Journal of
+#> Statistical Software_, *95*(1), 1-36. doi:10.18637/jss.v095.i01
+#> <https://doi.org/10.18637/jss.v095.i01>. Zeileis A (2004). “Econometric
+#> Computing with HC and HAC Covariance Matrix Estimators.” _Journal of
+#> Statistical Software_, *11*(10), 1-17. doi:10.18637/jss.v011.i10
+#> <https://doi.org/10.18637/jss.v011.i10>. Zeileis A (2006). “Object-Oriented
+#> Computation of Sandwich Estimators.” _Journal of Statistical Software_,
+#> *16*(9), 1-16. doi:10.18637/jss.v016.i09
+#> <https://doi.org/10.18637/jss.v016.i09>.
 summary(r)
 #> The analysis was done using the R Statistical language (v4.6.2; R Core Team,
 #> 2026) on Ubuntu 26.04.1 LTS, using the packages Matrix (v1.7.6), lme4 (v2.1.0),
-#> brms (v2.24.1), Rcpp (v1.1.2), rstanarm (v2.32.2), performance (v0.20.0),
-#> bayestestR (v0.20.0), modelbased (v0.19.0), report (v0.6.4.24), BayesFactor
-#> (v0.9.12.4.8), coda (v0.19.4.1), lavaan (v0.7.4) and dplyr (v1.2.1).
+#> brms (v2.24.1), Rcpp (v1.1.2), mvtnorm (v1.5.0), rstanarm (v2.32.2), ARTool
+#> (v0.11.2), performance (v0.20.0), bayestestR (v0.20.0), modelbased (v0.19.0),
+#> report (v0.6.4.25), BayesFactor (v0.9.12.4.8), coda (v0.19.4.1), MASS
+#> (v7.3.66), lavaan (v0.7.4), afex (v1.5.1), mediation (v4.5.1), dplyr (v1.2.1)
+#> and sandwich (v3.1.3).
 
 # Data
 report_text(iris$Sepal.Length)
@@ -171,14 +228,14 @@ report_text(t.test(iris$Sepal.Width, iris$Sepal.Length))
 # ANOVA
 r <- report_text(aov(Sepal.Length ~ Species, data = iris))
 r
-#> The ANOVA (formula: Sepal.Length ~ Species) suggests that:
+#> The Type I ANOVA (formula: Sepal.Length ~ Species) suggests that:
 #> 
 #>   - The main effect of Species is statistically significant and large (F(2, 147)
 #> = 119.26, p < .001; Eta2 = 0.62, 95% CI [0.54, 1.00])
 #> 
 #> Effect sizes were labelled following Field's (2013) recommendations.
 summary(r)
-#> The ANOVA suggests that:
+#> The Type I ANOVA suggests that:
 #> 
 #>   - The main effect of Species is statistically significant and large (F(2, 147)
 #> = 119.26, p < .001, Eta2 = 0.62)

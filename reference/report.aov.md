@@ -115,7 +115,7 @@ data$Cat1 <- rep(c("A", "B"), length.out = nrow(data))
 model <- aov(Sepal.Length ~ Species * Cat1, data = data)
 r <- report(model)
 r
-#> The ANOVA (formula: Sepal.Length ~ Species * Cat1) suggests that:
+#> The Type I ANOVA (formula: Sepal.Length ~ Species * Cat1) suggests that:
 #> 
 #>   - The main effect of Species is statistically significant and large (F(2, 144)
 #> = 118.43, p < .001; Eta2 (partial) = 0.62, 95% CI [0.54, 1.00])
@@ -126,7 +126,7 @@ r
 #> 
 #> Effect sizes were labelled following Field's (2013) recommendations.
 summary(r)
-#> The ANOVA suggests that:
+#> The Type I ANOVA suggests that:
 #> 
 #>   - The main effect of Species is statistically significant and large (F(2, 144)
 #> = 118.43, p < .001, Eta2 (partial) = 0.62)
