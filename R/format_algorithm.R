@@ -11,6 +11,11 @@
 #' @return A character string.
 #' @export
 format_algorithm <- function(x) {
+  # geeglm inherits from glm, but GEE models are not fitted by maximum likelihood
+  if (inherits(x, "geeglm")) {
+    return("generalized estimating equations")
+  }
+
   algorithm <- suppressWarnings(insight::find_algorithm(x))
 
   result <- ""
