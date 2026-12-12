@@ -250,3 +250,12 @@ test_that("report.aov names the sums of squares type", {
     "^Type III ANOVA"
   )
 })
+
+test_that("ci = NULL omits confidence intervals for aov (easystats/easystats#328)", {
+  model <- aov(mpg ~ factor(cyl), data = mtcars)
+  tab <- report_table(model, ci = NULL)
+  expect_false(any(grepl("CI", names(tab), fixed = TRUE)))
+  txt <- as.character(report(model, ci = NULL))
+  expect_false(grepl("CI", txt, fixed = TRUE))
+  expect_match(txt, "Eta2 = ", fixed = TRUE)
+})

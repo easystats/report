@@ -110,31 +110,35 @@ report_effectsize.lm <- function(x, effectsize_method = "refit", ...) {
   )
 
   ci <- effect_table$CI
-  names(ci) <- paste0("ci_", estimate)
-
-  statistics <- paste0(
-    main,
-    ", ",
-    insight::format_ci(effect_table$CI_low, effect_table$CI_high, ci)
-  )
+  if (is.null(ci)) {
+    # `ci = NULL`: no confidence intervals
+    statistics <- main
+  } else {
+    names(ci) <- paste0("ci_", estimate)
+    statistics <- paste0(
+      main,
+      ", ",
+      insight::format_ci(effect_table$CI_low, effect_table$CI_high, ci)
+    )
+  }
 
   if ("Component" %in% colnames(effect_table)) {
     merge_by <- c("Parameter", "Component")
-    start_col <- 4L
   } else {
     merge_by <- "Parameter"
-    start_col <- 3L
   }
 
+  # `ci = NULL` returns a table without CI columns
+  ci_cols <- intersect(c("CI_low", "CI_high"), colnames(effect_table))
   effect_table <- as.data.frame(effect_table)[c(
     merge_by,
     estimate,
-    "CI_low",
-    "CI_high"
+    ci_cols
   )]
-  names(effect_table)[start_col:ncol(effect_table)] <- c(
-    paste0(estimate, "_CI_low"),
-    paste0(estimate, "_CI_high")
+  names(effect_table)[length(merge_by) + 1L + seq_along(ci_cols)] <- paste0(
+    estimate,
+    "_",
+    ci_cols
   )
 
   rules <- .text_effectsize(attr(attr(interpret, "rules"), "rule_name"))
@@ -593,15 +597,23 @@ report_intercept.lm <- function(x, table = NULL, ...) {
 
   intercept_text <- paste0(
     "The model's intercept is at ",
-    insight::format_value(is_at),
-    " (",
-    insight::format_ci(
-      intercept$CI_low,
-      intercept$CI_high,
-      attributes(intercept)$ci
-    ),
-    ")."
+    insight::format_value(is_at)
   )
+  if (is.null(intercept$CI_low)) {
+    # `ci = NULL`: no confidence intervals
+    intercept_text <- paste0(intercept_text, ".")
+  } else {
+    intercept_text <- paste0(
+      intercept_text,
+      " (",
+      insight::format_ci(
+        intercept$CI_low,
+        intercept$CI_high,
+        attributes(intercept)$ci
+      ),
+      ")."
+    )
+  }
   text_full <- paste0(
     "The model's intercept",
     .find_intercept(x),
@@ -764,7 +776,7 @@ report_info.lm <- function(
       info_text,
       ifelse(nzchar(info_text), " ", ""),
       .info_df(
-        ci = att$ci,
+        ci = att[["ci"]],
         ci_method = att$ci_method,
         test_statistic = att$test_statistic,
         bootstrap = att$bootstrap

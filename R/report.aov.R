@@ -101,22 +101,29 @@ report_effectsize.aov <- function(x, include_intercept = FALSE, ...) {
     )
   )
 
-  ci <- results_table$CI
-  statistics <- paste0(
-    main,
-    ", ",
-    insight::format_ci(results_table$CI_low, results_table$CI_high, ci)
-  )
+  ci <- results_table[["CI"]]
+  if (is.null(ci)) {
+    # `ci = NULL`: no confidence intervals
+    statistics <- main
+  } else {
+    statistics <- paste0(
+      main,
+      ", ",
+      insight::format_ci(results_table$CI_low, results_table$CI_high, ci)
+    )
+  }
 
+  # `ci = NULL` returns a table without CI columns
+  ci_cols <- intersect(c("CI_low", "CI_high"), colnames(results_table))
   effsize_table <- as.data.frame(results_table)[c(
     "Parameter",
     estimate,
-    "CI_low",
-    "CI_high"
+    ci_cols
   )]
-  names(effsize_table)[3:ncol(effsize_table)] <- c(
-    paste0(estimate, "_CI_low"),
-    paste0(estimate, "_CI_high")
+  names(effsize_table)[2L + seq_along(ci_cols)] <- paste0(
+    estimate,
+    "_",
+    ci_cols
   )
 
   rules <- .text_effectsize(attr(attr(interpret, "rules"), "rule_name"))
