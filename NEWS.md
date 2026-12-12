@@ -58,6 +58,8 @@
 
 ## Changes
 
+* `report_table()` for `lm`, `glm` and mixed models returns the standard error of the standardized coefficients in the column `Std_Coefficient_SE` (`Std_Odds_Ratio_SE` etc. for exponentiated estimates), taken from `effectsize::standardize_parameters()`. It matches the `effectsize_method` in use. The column is absent where effectsize returns no standard error, e.g. for Bayesian models. Intervals that account for the uncertainty of the standard deviations used for standardization are not available yet (#94).
+
 * New `print_md()` and `print_html()` methods for the objects returned by
   `report()`, `report_text()`, `report_parameters()` and other text elements.
   They return Markdown or HTML for use in R Markdown and Quarto documents (#91).
