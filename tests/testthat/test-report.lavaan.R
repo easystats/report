@@ -73,7 +73,7 @@ test_that("report_modification_indices", {
 
   r <- report_modification_indices(m, threshold = 5)
   expect_s3_class(r, "report_text")
-  expect_equal(nrow(attributes(r)$table), sum(mi$mi >= 5))
+  expect_shape(attributes(r)$table, nrow = sum(mi$mi >= 5))
   expect_match(as.character(r), "3 modification indices are larger than 5", fixed = TRUE)
   expect_match(as.character(r), "y1 ~~ y3 (MI = 9.99", fixed = TRUE)
   expect_match(as.character(summary(r)), "y1 ~~ y3 (MI = 9.99", fixed = TRUE)
