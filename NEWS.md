@@ -61,6 +61,8 @@ Bug fixes
 * Fixed duplicated report text for data frames grouped by multiple variables.
 New features
 
+* `report()` for `performance::compare_performance()` objects names the models by their `Name` column instead of their class. For ranked comparisons (`rank = TRUE`), the text names the model with the best performance score, the number of indices on which it performs best, and the differences of the other models to it. `report_statistics()` includes the information criterion weights of ranked comparisons (#21).
+
 * `report()` supports `betareg` models and labels their pseudo R2 as Ferrari's R2. `report()` and `format_model()` describe beta regression models, including `glmmTMB` models with a beta family, as beta models instead of logistic models (#386).
 
 * `report()` names the type of sums of squares in ANOVA reports, for example "The Type III ANOVA suggests that:", using the type returned by `parameters::model_parameters()` (#159).
