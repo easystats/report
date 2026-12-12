@@ -148,6 +148,14 @@ test_that(".estimate_label() ignores a Component column that is all NA (#182)", 
     c("OR", "OR")
   )
   expect_identical(
+    report:::.estimate_label("Risk Ratio", "log", c(NA_character_, NA_character_)),
+    c("RR", "RR")
+  )
+  expect_identical(
+    report:::.estimate_label("IRR", "log", c(NA_character_, NA_character_)),
+    c("IRR", "IRR")
+  )
+  expect_identical(
     report:::.estimate_label("IRR", "log", c("conditional", "zero_inflated", NA)),
     c("IRR", "beta", "beta")
   )
@@ -159,6 +167,17 @@ test_that(".estimate_label() ignores a Component column that is all NA (#182)", 
     report:::.estimate_label("Odds Ratio", "logit", character(0)),
     character(0)
   )
+})
+
+test_that("report_statistics labels odds ratios with only missing components (#182)", {
+  model <- glm(vs ~ wt, data = mtcars, family = binomial())
+  table <- report_table(model, exponentiate = TRUE)
+  table$Component <- NA_character_
+
+  result <- as.character(report_statistics(model, table = table, exponentiate = TRUE))
+  expect_length(result, length(stats::coef(model)))
+  expect_true(all(startsWith(result, "OR = ")))
+  expect_true(all(grepl("Std. OR = ", result, fixed = TRUE)))
 })
 
 test_that("report_statistics labels only conditional components (#182)", {

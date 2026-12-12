@@ -871,9 +871,8 @@ report_text.lm <- function(x, table = NULL, ...) {
 # Label of the regression coefficient, depending on the coefficient name
 # stored by `parameters::model_parameters()` (e.g. "Odds Ratio" when
 # `exponentiate = TRUE`). OR requires a logit link, RR and IRR a log link.
-# Rows of other model components (e.g. zero-inflation) keep "beta". A
-# `Component` column without any value (all `NA`) does not identify other
-# components, so the label is not changed.
+# Rows of other model components (e.g. zero-inflation) keep "beta".
+# When every component is missing, apply the coefficient label to all rows.
 #' @keywords internal
 .estimate_label <- function(coefficient_name, link_function, component = NULL) {
   lbls <- c("Odds Ratio" = "OR", "Risk Ratio" = "RR", IRR = "IRR")
