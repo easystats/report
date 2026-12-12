@@ -1,0 +1,11 @@
+---
+title: "Formatted correlation output with effect sizes"
+author: "Makowski, D. and Lüdecke, D."
+date: "2019-03-25"
+---
+
+This post was first published on the easystats blog on 2019-03-25. Code and output show the package versions of that time; see the current documentation for today's syntax.
+
+The post introduces the first version of report. It motivates automated reporting with the error-prone copying of values from R output into manuscripts, and shows how report() turns a cor.test() result on the iris data into a formatted sentence with direction, effect size and confidence interval.
+
+The release history of the package is in the [NEWS](https://easystats.github.io/report/news/index.html).

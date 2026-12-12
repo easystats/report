@@ -33,3 +33,4 @@ GEMINI\.md
 ^[.]?air[.]toml$
 ^\.positai$
 ^\.claude$
+^vignettes/articles$
