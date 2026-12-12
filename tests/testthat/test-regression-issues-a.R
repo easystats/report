@@ -31,7 +31,7 @@ test_that("report() works with the data argument instead of `$`, #379", {
     fixed = TRUE
   )
   # the recommended form runs without warnings or errors
-  expect_no_warning(out <- report(lm(group0 - group1 ~ 1, data = d_wide)))
+  out <- expect_no_warning(report(lm(group0 - group1 ~ 1, data = d_wide)))
   expect_s3_class(out, "report")
   expect_match(as.character(out), "intercept is at -1.58", fixed = TRUE)
 })
