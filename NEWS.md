@@ -12,6 +12,8 @@ Bug fixes
 
 * `report()` for `mcnemar.test()`, `binom.test()`, `fligner.test()` and `mantelhaen.test()` results now stops with an error naming the unsupported test instead of failing with "object 'out' not found".
 
+* `report_table()` for linear models matches the standardized coefficients of terms such as `factor(cyl)` to their parameters, so they are no longer printed in separate rows without a parameter name (#4).
+
 * `report()` adds `(approximate)` to the label of the effect size of a t-test when *effectsize* computed it from the test statistic because the data of the test could not be retrieved, for example for a formula test that is called inside a function (#184). `report_effectsize()` stores this in the `approximate` attribute. The documentation of `report.htest()` describes how to obtain the exact effect size.
 
 * `report()` keeps `OR`, `RR`, and `IRR` labels when the parameter table's
