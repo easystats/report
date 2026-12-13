@@ -21,7 +21,8 @@
 #'
 #' @export
 report.BFBayesFactor <- function(x, h0 = "H0", h1 = "H1", ...) {
-  if (inherits(x@numerator[[1]], "BFlinearModel")) {
+  # BayesFactor t-test classes inherit from BFlinearModel.
+  if ("BFlinearModel" %in% class(x@numerator[[1]])) {
     return(report(bayestestR::bayesfactor_models(x), ...))
   }
 

@@ -65,3 +65,11 @@ test_that("report.BFBayesFactor - linear models (#410)", {
   expect_match(r, "evidence", fixed = TRUE)
   expect_match(r, "cond model", fixed = TRUE)
 })
+
+test_that("report.BFBayesFactor - one-sample t-tests keep hypothesis labels", {
+  rez <- BayesFactor::ttestBF(mtcars$mpg, mu = 20)
+  result <- report(rez, h0 = "baseline mean", h1 = "alternative mean")
+  expect_match(result, "There is", fixed = TRUE)
+  expect_match(result, "baseline mean", fixed = TRUE)
+  expect_match(result, "alternative mean", fixed = TRUE)
+})
