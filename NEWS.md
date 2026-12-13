@@ -12,6 +12,8 @@ Bug fixes
 
 * `report()` for `mcnemar.test()`, `binom.test()`, `fligner.test()` and `mantelhaen.test()` results now stops with an error naming the unsupported test instead of failing with "object 'out' not found".
 
+* `report()` for `BFBayesFactor` objects with linear models, such as `BayesFactor::lmBF()` and `anovaBF()`, no longer fails with the error `the condition has length > 1`. `report()` reports the model comparison (#410).
+
 * `report()` for linear models and `estimate_contrasts` objects writes "not statistically significant" instead of "statistically non-significant" (#158).
 
 * `report()` for ANOVA models obtains effect sizes from `parameters::model_parameters()` and gains the argument `es_type` (`"eta"`, `"omega"` or `"epsilon"`). Non-partial omega squared was labeled "Epsilon2" and is now labeled "Omega2" (#108).
