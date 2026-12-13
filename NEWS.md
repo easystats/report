@@ -14,8 +14,18 @@ Bug fixes
 
 * `report()` for `BFBayesFactor` objects with linear models, such as `BayesFactor::lmBF()` and `anovaBF()`, no longer fails with the error `the condition has length > 1`. `report()` reports the model comparison (#410).
 
+* `report()` for linear models and `estimate_contrasts` objects writes "not statistically significant" instead of "statistically non-significant" (#158).
+
+* `report()` for ANOVA models obtains effect sizes from `parameters::model_parameters()` and gains the argument `es_type` (`"eta"`, `"omega"` or `"epsilon"`). Non-partial omega squared was labeled "Epsilon2" and is now labeled "Omega2" (#108).
+
+* `report_table()` for linear models matches the standardized coefficients of terms such as `factor(cyl)` to their parameters, so they are no longer printed in separate rows without a parameter name (#4).
+
+* `report()` adds `(approximate)` to the label of the effect size of a t-test when *effectsize* computed it from the test statistic because the data of the test could not be retrieved, for example for a formula test that is called inside a function (#184). `report_effectsize()` stores this in the `approximate` attribute. The documentation of `report.htest()` describes how to obtain the exact effect size.
+
 * `report()` keeps `OR`, `RR`, and `IRR` labels when the parameter table's
   `Component` column is entirely `NA` (#182).
+
+* `report()` supports `survey::svyglm()` models (#173). Standardized parameters use the `"basic"` method with design-weighted SDs. The text lists the model predictors and names the survey-weighted estimating equations. The table reports the design-based AIC and omits AICc, BIC, sigma and adjusted R2.
 
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
 

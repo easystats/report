@@ -16,6 +16,10 @@ format_algorithm <- function(x) {
     return("generalized estimating equations")
   }
 
+  if (inherits(x, "svyglm")) {
+    return("survey-weighted estimating equations")
+  }
+
   algorithm <- suppressWarnings(insight::find_algorithm(x))
 
   result <- ""
