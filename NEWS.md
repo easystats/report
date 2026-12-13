@@ -12,6 +12,8 @@ Bug fixes
 
 * `report()` for `mcnemar.test()`, `binom.test()`, `fligner.test()` and `mantelhaen.test()` results now stops with an error naming the unsupported test instead of failing with "object 'out' not found".
 
+* `report()` for linear models and `estimate_contrasts` objects writes "not statistically significant" instead of "statistically non-significant" (#158).
+
 * `report()` for ANOVA models obtains effect sizes from `parameters::model_parameters()` and gains the argument `es_type` (`"eta"`, `"omega"` or `"epsilon"`). Non-partial omega squared was labeled "Epsilon2" and is now labeled "Omega2" (#108).
 
 * `report_table()` for linear models matches the standardized coefficients of terms such as `factor(cyl)` to their parameters, so they are no longer printed in separate rows without a parameter name (#4).
