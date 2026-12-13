@@ -117,7 +117,11 @@ test_that("svyglm reports use design-based statistics only", {
   expect_match(txt, "to predict api00 with ell and meals (", fixed = TRUE)
   expect_false(grepl("fpc", txt, fixed = TRUE))
   # wording of the estimation method
-  expect_match(txt, "estimated using survey-weighted pseudo-ML", fixed = TRUE)
+  expect_match(
+    txt,
+    "estimated using survey-weighted estimating equations",
+    fixed = TRUE
+  )
   expect_false(grepl("estimated using ML", txt, fixed = TRUE))
   # indices that are wrong for survey designs are omitted, with a note
   expect_false(grepl("adj. R2", txt, fixed = TRUE))
@@ -148,4 +152,42 @@ test_that("svyglm reports use design-based statistics only", {
   std <- report_effectsize(model)
   est <- attributes(std)$table$Std_Coefficient[-1]
   expect_equal(unname(est), unname(expected), tolerance = 1e-6)
+})
+
+test_that("quasi survey models name their weighted estimating equations", {
+  skip_if_not_installed("survey")
+  api <- new.env()
+  data("api", package = "survey", envir = api)
+  design <- survey::svydesign(
+    id = ~1,
+    strata = ~stype,
+    weights = ~pw,
+    data = api$apistrat
+  )
+
+  binomial <- survey::svyglm(
+    sch.wide ~ ell + meals,
+    design = design,
+    family = quasibinomial()
+  )
+  poisson <- survey::svyglm(
+    enroll ~ ell + meals,
+    design = design,
+    family = quasipoisson()
+  )
+
+  expect_identical(format_algorithm(binomial), "survey-weighted estimating equations")
+  expect_identical(format_algorithm(poisson), "survey-weighted estimating equations")
+})
+
+test_that("non-survey predictor methods keep their component defaults", {
+  model <- lm(mpg ~ wt, data = mtcars)
+  local_mocked_bindings(
+    find_predictors = function(x, effects, component = "conditional", flatten) {
+      if (component == "conditional") "wt" else c("wt", "group_id")
+    },
+    .package = "insight"
+  )
+
+  expect_identical(.find_predictors(model), "wt")
 })

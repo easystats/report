@@ -12,10 +12,10 @@ Bug fixes
 
 * `report()` for `mcnemar.test()`, `binom.test()`, `fligner.test()` and `mantelhaen.test()` results now stops with an error naming the unsupported test instead of failing with "object 'out' not found".
 
-* `report()` supports `survey::svyglm()` models (#173). Standardized parameters use the `"basic"` method with design-weighted SDs, because refitting a survey model on standardized data fails. The text lists only the predictors, not the design variables, and names the estimation as survey-weighted pseudo-ML. The table reports the design-based AIC of the survey package. AICc, BIC, sigma and adjusted R2 are omitted for survey models, because their values are wrong for survey designs.
-
 * `report()` keeps `OR`, `RR`, and `IRR` labels when the parameter table's
   `Component` column is entirely `NA` (#182).
+
+* `report()` supports `survey::svyglm()` models (#173). Standardized parameters use the `"basic"` method with design-weighted SDs. The text lists the model predictors and names the survey-weighted estimating equations. The table reports the design-based AIC and omits AICc, BIC, sigma and adjusted R2.
 
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
 

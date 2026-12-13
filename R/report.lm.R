@@ -800,13 +800,16 @@ report_info.lm <- function(
 # Predictors of the model. The design variables of survey models (cluster
 # ids, strata, finite population correction) are not predictors.
 .find_predictors <- function(x) {
-  component <- if (inherits(x, "svyglm")) "conditional" else "all"
-  insight::find_predictors(
-    x,
-    effects = "fixed",
-    component = component,
-    flatten = TRUE
-  )
+  if (inherits(x, "svyglm")) {
+    return(insight::find_predictors(
+      x,
+      effects = "fixed",
+      component = "conditional",
+      flatten = TRUE
+    ))
+  }
+
+  insight::find_predictors(x, effects = "fixed", flatten = TRUE)
 }
 
 .skip_intercept_only_refit <- function(x, effectsize_method = "refit", ...) {

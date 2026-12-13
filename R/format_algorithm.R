@@ -16,6 +16,10 @@ format_algorithm <- function(x) {
     return("generalized estimating equations")
   }
 
+  if (inherits(x, "svyglm")) {
+    return("survey-weighted estimating equations")
+  }
+
   algorithm <- suppressWarnings(insight::find_algorithm(x))
 
   result <- ""
@@ -26,10 +30,6 @@ format_algorithm <- function(x) {
 
   # Name
   result <- algorithm$algorithm
-  if (inherits(x, "svyglm") && identical(result, "ML")) {
-    # survey models maximize a weighted (pseudo) likelihood
-    return("survey-weighted pseudo-ML")
-  }
   if (result == "sampling") {
     result <- "MCMC sampling"
   }
