@@ -12,6 +12,8 @@ Bug fixes
 
 * `report()` for `mcnemar.test()`, `binom.test()`, `fligner.test()` and `mantelhaen.test()` results now stops with an error naming the unsupported test instead of failing with "object 'out' not found".
 
+* `report()` works for `anova()` tables of model comparisons (`lm`, `glm`), sequential analyses of deviance (`glm`) and `anova()` of `lmer` models (#53), and for `car::leveneTest()` (#53, #257). Comparisons report the F or chi-squared test of each model against the previous one. For `lmer` models, denominator degrees of freedom and p-values are reported only if available, which requires lmerTest.
+
 * `report()` for `BFBayesFactor` objects with linear models, such as `BayesFactor::lmBF()` and `anovaBF()`, no longer fails with the error `the condition has length > 1`. `report()` reports the model comparison (#410).
 
 * `report()` for linear models and `estimate_contrasts` objects writes "not statistically significant" instead of "statistically non-significant" (#158).
