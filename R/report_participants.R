@@ -28,13 +28,14 @@
 #' @inheritParams report.numeric
 #' @param output Character, either `"text"` (default) or `"table"`. With
 #'   `"text"`, the function returns the description as a single character
-#'   string. With `"table"`, it returns the same information as a data frame
-#'   in long format (see 'Value').
+#'   string. With `"table"`, it returns a `report` object that holds the text
+#'   and the same information as a data frame in long format (see 'Value').
 #' @param group Deprecated. Use `by` instead.
 #'
 #' @return For `output = "text"`, a character vector with description of the
 #'   "participants", based on the information provided in `data`. For
-#'   `output = "table"`, a data frame with the columns `Variable`, `Level` and
+#'   `output = "table"`, an object of class `report`. [print()] shows the text and
+#'   [as.data.frame()] returns a data frame with the columns `Variable`, `Level` and
 #'   `Summary`, and one row for the number of participants and for each
 #'   statistic or category of the variables found in `data`. Counts are shown
 #'   as `n (percent)`. Missing values are shown in the `"missing"` category.
@@ -191,42 +192,39 @@ report_participants <- function(
     race <- .find_race_in_data(data)
   }
 
-  if (is.null(by)) {
-    final_text <- .report_participants(
-      data,
-      age = age,
-      sex = sex,
-      gender = gender,
-      education = education,
-      country = country,
-      race = race,
-      participants = participants,
-      spell_n = spell_n,
-      digits = digits,
-      threshold = threshold,
-      output = output,
-      ...
+  # arguments shared by all calls of the helper
+  shared_args <- list(
+    age = age,
+    sex = sex,
+    gender = gender,
+    education = education,
+    country = country,
+    race = race,
+    participants = participants,
+    spell_n = spell_n,
+    digits = digits,
+    threshold = threshold
+  )
+  describe <- function(d, output) {
+    do.call(
+      .report_participants,
+      c(list(d), shared_args, list(output = output))
     )
+  }
+
+  if (is.null(by)) {
+    final_text <- do.call(
+      .report_participants,
+      c(list(data), shared_args, list(output = "text", ...))
+    )
+    if (output == "table") {
+      final_table <- describe(data, "table")
+    }
   } else {
     final_text <- NULL
     final_table <- NULL
     data[[by]] <- as.character(data[[by]])
     for (i in split(data, data[by])) {
-      current_text <- .report_participants(
-        i,
-        age = age,
-        sex = sex,
-        gender = gender,
-        education = education,
-        country = country,
-        race = race,
-        participants = participants,
-        spell_n = spell_n,
-        digits = digits,
-        threshold = threshold,
-        output = output
-      )
-
       group_label <- paste0(
         names(i[by]),
         " - ",
@@ -234,25 +232,20 @@ report_participants <- function(
         collapse = " and "
       )
 
+      final_text <- c(
+        final_text,
+        paste0("the '", group_label, "' group: ", describe(i, "text"))
+      )
       if (output == "table") {
         final_table <- rbind(
           final_table,
           data.frame(
             Group = group_label,
-            current_text,
+            describe(i, "table"),
             stringsAsFactors = FALSE
           )
         )
-        next
       }
-
-      pre_text <- paste0("the '", group_label, "' group: ")
-
-      final_text <- c(final_text, paste0(pre_text, current_text))
-    }
-    if (output == "table") {
-      rownames(final_table) <- NULL
-      return(final_table)
     }
     final_text <- paste(
       "For",
@@ -262,6 +255,11 @@ report_participants <- function(
         last = " and for "
       )
     )
+  }
+
+  if (output == "table") {
+    rownames(final_table) <- NULL
+    return(as.report(final_text, table = final_table))
   }
   final_text
 }

@@ -211,7 +211,11 @@ test_that("report_participants, table output", {
   expect_length(report_participants(data), 1L)
   expect_null(attributes(report_participants(data)))
 
-  out <- report_participants(data, output = "table")
+  rep <- report_participants(data, output = "table")
+  expect_s3_class(rep, "report")
+  # the text is the same as for the default output
+  expect_identical(as.character(rep), report_participants(data))
+  out <- as.data.frame(rep)
   expect_s3_class(out, "data.frame")
   expect_named(out, c("Variable", "Level", "Summary"))
   expect_identical(out$Summary[out$Variable == "Participants"], "6")
@@ -240,12 +244,17 @@ test_that("report_participants, table output", {
     c("USA", "Canada", "India")
   )
   # rare countries are combined
-  out2 <- report_participants(data, threshold = 20, output = "table")
+  out2 <- as.data.frame(
+    report_participants(data, threshold = 20, output = "table")
+  )
   expect_identical(
     out2$Level[out2$Variable == "Country"],
     c("USA", "other")
   )
-  expect_identical(out2$Summary[out2$Level == "other" & out2$Variable == "Country"], "2 (33.3%)")
+  expect_identical(
+    out2$Summary[out2$Level == "other" & out2$Variable == "Country"],
+    "2 (33.3%)"
+  )
 })
 
 test_that("report_participants, table output with by and participants", {
@@ -256,12 +265,18 @@ test_that("report_participants, table output with by and participants", {
     Condition = c("A", "A", "A", "A", "B", "B", "B", "B"),
     stringsAsFactors = FALSE
   )
-  out <- report_participants(
+  rep <- report_participants(
     data,
     participants = "Participant",
     by = "Condition",
     output = "table"
   )
+  expect_s3_class(rep, "report")
+  expect_identical(
+    as.character(rep),
+    report_participants(data, participants = "Participant", by = "Condition")
+  )
+  out <- as.data.frame(rep)
   expect_named(out, c("Group", "Variable", "Level", "Summary"))
   expect_identical(unique(out$Group), c("Condition - A", "Condition - B"))
   expect_identical(
@@ -273,4 +288,21 @@ test_that("report_participants, table output with by and participants", {
     c("38.0 (22.6)", "25.0 (24.0)")
   )
   expect_error(report_participants(data, output = "html"))
+})
+
+test_that("report_participants, table output keeps missing values", {
+  data <- data.frame(
+    Age = c(22, NA, 54, NA),
+    Sex = c("F", NA, "M", "M"),
+    stringsAsFactors = FALSE
+  )
+  out <- as.data.frame(report_participants(data, output = "table"))
+  expect_identical(
+    out$Summary[out$Variable == "Age" & out$Level == "missing"],
+    "2 (50.0%)"
+  )
+  expect_identical(
+    out$Summary[out$Variable == "Sex" & out$Level == "missing"],
+    "1 (25.0%)"
+  )
 })

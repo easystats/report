@@ -61,7 +61,7 @@ Bug fixes
 * Fixed duplicated report text for data frames grouped by multiple variables.
 New features
 
-* `report_participants()` gains the argument `output`. With `output = "table"`, it returns the participant summary as a data frame with the columns `Variable`, `Level` and `Summary`, and an additional `Group` column when `by` is set. The default `output = "text"` returns the unchanged text (#61).
+* `report_participants()` gains the argument `output`. With `output = "table"`, it returns a `report` object. `print()` shows the text and `as.data.frame()` returns the participant summary with the columns `Variable`, `Level` and `Summary`, and an additional `Group` column when `by` is set. The default `output = "text"` returns the unchanged text (#61).
 
 * `report()` supports `betareg` models and labels their pseudo R2 as Ferrari's R2. `report()` and `format_model()` describe beta regression models, including `glmmTMB` models with a beta family, as beta models instead of logistic models (#386).
 

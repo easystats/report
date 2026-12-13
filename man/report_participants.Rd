@@ -59,8 +59,8 @@ so countries that represent less than 10\% will be combined in the "other" categ
 
 \item{output}{Character, either \code{"text"} (default) or \code{"table"}. With
 \code{"text"}, the function returns the description as a single character
-string. With \code{"table"}, it returns the same information as a data frame
-in long format (see 'Value').}
+string. With \code{"table"}, it returns a \code{report} object that holds the text
+and the same information as a data frame in long format (see 'Value').}
 
 \item{group}{Deprecated. Use \code{by} instead.}
 
@@ -69,7 +69,8 @@ in long format (see 'Value').}
 \value{
 For \code{output = "text"}, a character vector with description of the
 "participants", based on the information provided in \code{data}. For
-\code{output = "table"}, a data frame with the columns \code{Variable}, \code{Level} and
+\code{output = "table"}, an object of class \code{report}. \code{\link[=print]{print()}} shows the text and
+\code{\link[=as.data.frame]{as.data.frame()}} returns a data frame with the columns \code{Variable}, \code{Level} and
 \code{Summary}, and one row for the number of participants and for each
 statistic or category of the variables found in \code{data}. Counts are shown
 as \code{n (percent)}. Missing values are shown in the \code{"missing"} category.
