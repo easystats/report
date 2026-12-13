@@ -19,6 +19,7 @@
 #' report(t.test(mtcars$mpg ~ mtcars$vs))
 #' report(t.test(mtcars$mpg, mtcars$vs, paired = TRUE), verbose = FALSE)
 #' report(t.test(iris$Sepal.Width, mu = 1))
+#' report_statistics(t.test(iris$Sepal.Width, mu = 1), style = "apa")
 #'
 #' # Correlations
 #' report(cor.test(iris$Sepal.Width, iris$Sepal.Length))
@@ -245,11 +246,39 @@ report_table.htest <- function(x, ...) {
 }
 
 
+.report_statistics_apa <- function(x) {
+  p_value <- insight::format_p(x$p.value, digits = "apa", missing = "p = NA")
+  p_value <- sub("^p = 0([.,])", "p = \\1", p_value)
+  if (!length(x$statistic)) {
+    return(as.report_statistics(p_value))
+  }
+
+  label <- names(x$statistic)
+  if (is.null(label)) {
+    label <- "Statistic"
+  }
+  degrees <- x$parameter[names(x$parameter) %in% c("df", "num df", "denom df")]
+  if (length(degrees) && !anyNA(degrees)) {
+    label <- paste0(label, "(", toString(insight::format_value(degrees, protect_integers = TRUE)), ")")
+  }
+  value <- insight::format_value(x$statistic, protect_integers = TRUE, missing = "NA")
+  statistic <- paste(label, "=", value)
+  as.report_statistics(toString(c(statistic, p_value)))
+}
+
+
 # report_statistics ------------------------------------------------------------
 
 #' @rdname report.htest
+#' @param style For `report_statistics()`, `"full"` (default) produces the usual
+#'   statistics report. Use `"apa"` for a compact result with the stored test
+#'   statistic, degrees of freedom when available, and p-value.
 #' @export
-report_statistics.htest <- function(x, table = NULL, ...) {
+report_statistics.htest <- function(x, table = NULL, ..., style = c("full", "apa")) {
+  if (match.arg(style) == "apa") {
+    return(.report_statistics_apa(x))
+  }
+
   model_info <- list(...)$model_info
   if (is.null(model_info)) {
     model_info <- suppressWarnings(insight::model_info(x, verbose = FALSE))
@@ -427,6 +456,7 @@ report_parameters.htest <- function(x, table = NULL, ...) {
   # remove arg, so dots can be passed to other methods
   dot_args[["model_info"]] <- NULL
 
+  dot_args[["style"]] <- NULL
   call_args <- c(list(x, table = table, model_info = model_info), dot_args)
   stats <- do.call(report_statistics, call_args)
   table <- attributes(stats)$table
