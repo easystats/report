@@ -15,6 +15,8 @@ Bug fixes
 * `report()` keeps `OR`, `RR`, and `IRR` labels when the parameter table's
   `Component` column is entirely `NA` (#182).
 
+* `report()` supports `survey::svyglm()` models (#173). Standardized parameters use the `"basic"` method with design-weighted SDs. The text lists the model predictors and names the survey-weighted estimating equations. The table reports the design-based AIC and omits AICc, BIC, sigma and adjusted R2.
+
 * `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
 
 * `report()` labels exponentiated coefficients as `OR` (logit link), `RR` or `IRR` (log link), and their standardized versions as `Std. OR`, `Std. RR` or `Std. IRR`, instead of `beta` when `exponentiate = TRUE` (#182).
