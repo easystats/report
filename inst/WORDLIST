@@ -1,4 +1,5 @@
 ADE
+AICc
 APA
 ARTool
 Args
@@ -23,6 +24,7 @@ ORCID
 RMarkdown
 Rhat
 rstatix
+SDs
 SEXIT
 Shachar
 Sivula
@@ -43,6 +45,7 @@ github
 glmmTMB
 htest
 ivreg
+lmerTest
 participants’
 pre
 rstanarm
