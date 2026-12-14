@@ -206,6 +206,16 @@ Bug fixes
 
 * Fixed duplicated report text for data frames grouped by multiple variables.
 
+New features
+
+* `report()` supports `t_test()`, `wilcox_test()` and the pairwise tests of the rstatix package (#111).
+
+* `report()` supports `betareg` models and labels their pseudo R2 as Ferrari's R2. `report()` and `format_model()` describe beta regression models, including `glmmTMB` models with a beta family, as beta models instead of logistic models (#386).
+
+* `report()` names the type of sums of squares in ANOVA reports, for example "The Type III ANOVA suggests that:", using the type returned by `parameters::model_parameters()` (#159).
+
+* `report()` supports `TukeyHSD()` results, including mean differences, simultaneous confidence intervals, and Tukey-adjusted p-values (#259).
+
 # report 0.6.4
 
 ## New features
