@@ -26,6 +26,10 @@ get_model_type_prefix <- function(info) {
         "probit "
       }
     )
+  } else if (info$is_survival) {
+    "survival "
+  } else if (info$is_beta) {
+    "beta "
   } else if (info$is_logit) {
     "logistic "
   } else if (info$is_probit) {
@@ -36,8 +40,6 @@ get_model_type_prefix <- function(info) {
     "poisson "
   } else if (info$is_negbin) {
     "negative-binomial "
-  } else if (info$is_survival) {
-    "survival "
   } else {
     "general linear "
   }
@@ -57,6 +59,15 @@ format_model.default <- function(x) {
     return("Gaussian finite mixture fitted by EM algorithm")
   }
 
+  # clogit() fits conditional logistic models with coxph()
+  if (inherits(x, "clogit")) {
+    return("conditional logistic model")
+  }
+
+  if (inherits(x, "coxph")) {
+    return("Cox proportional hazards model")
+  }
+
   if (info$is_bayesian) {
     type <- paste0(type, "Bayesian ")
   }
@@ -70,7 +81,7 @@ format_model.default <- function(x) {
   # Use helper function to get model type prefix
   type <- paste0(type, get_model_type_prefix(info))
 
-  if (info$is_mixed) {
+  if (info$is_mixed && !inherits(x, "geeglm")) {
     type <- paste0(type, "mixed ")
   }
 
