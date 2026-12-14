@@ -1,43 +1,16 @@
 # report (devel)
 
-New features
-
-* `report_sample()` gains the argument `test` (default `FALSE`). With `by`, `test = TRUE` adds a column `p` with the p-value of a group test per variable: Welch t-test or Welch one-way ANOVA for numeric variables with `centrality = "mean"`, Wilcoxon rank-sum or Kruskal-Wallis test with `centrality = "median"`, and the chi-squared test for categorical variables, or Fisher's exact test for 2x2 tables with any expected count below 5. Tests are not available with `weights` (#72).
-
-* `report()` and the other `report_*()` functions support cumulative link models from `ordinal::clm()` and `ordinal::clmm()` (#267).
-
-Bug fixes
-
-* `report()` now supports `survival::survfit()` objects. The text reports the number of observations, the number of events and the median survival time with its confidence interval for the whole sample or each stratum. `report_table()` returns the same values as a table. Together with the Cox, conditional logistic and parametric survival model descriptions, this closes the survival model support request (#150).
-
-* `report()` now supports `afex_aov` models from the afex package. It reports the ANOVA table stored in the model, which `print()` shows, and names its sphericity correction. ANOVA reports include the denominator degrees of freedom when the table stores them as `df_error`, e.g. for `afex` and `lmerTest` tables (#147, #425).
-
-* `report()` now supports `ARTool::art()` models and reports the ANOVA of the aligned rank transformed data. Reports of ARTool `anova()` tables name the aligned rank transform, include the residual degrees of freedom, and use the term names for models with `Error()` terms. Terms listed more than once, in several error strata or with `anova(all.rows = TRUE)`, get the stratum or the aligned term in their name (#337).
-
-* `report()` now supports `mediation::mediate()` objects. The text reports the ACME, the ADE, the total effect and the proportion mediated with intervals at the confidence level of the model. For nonlinear outcome models and treatment-mediator interactions, it reports the averages over the control and treated conditions (#485).
-
-* `report()` now supports `geepack::geeglm()` models. The text names generalized estimating equations as the estimation method, the clustering variable and the working correlation structure, and no longer calls the model a mixed model (#233).
-
-* `report()` for `mcnemar.test()`, `binom.test()`, `fligner.test()` and `mantelhaen.test()` results now stops with an error naming the unsupported test instead of failing with "object 'out' not found".
-
-* `report()` and `format_model()` describe `coxph` models as Cox proportional hazards models and `clogit` models as conditional logistic models, instead of logistic models. All `survreg` models are described as survival models, instead of logistic or linear models for some distributions (#150).
-
-* `report()` keeps `OR`, `RR`, and `IRR` labels when the parameter table's
-  `Component` column is entirely `NA` (#182).
-
-* `report()` names the reference level in the intercept sentence for factors created in the formula, e.g. `as.factor(cyl)`, instead of reporting `cyl = 0`.
-
-* `report()` labels exponentiated coefficients as `OR` (logit link), `RR` or `IRR` (log link), and their standardized versions as `Std. OR`, `Std. RR` or `Std. IRR`, instead of `beta` when `exponentiate = TRUE` (#182).
-
-* `report()` with `exponentiate = TRUE` or `exponentiate = "nongaussian"` uses 1 as the null value for the direction of exponentiated estimates, such as odds ratios, so an estimate below 1 is described as negative. `report_effectsize()` interprets exponentiated standardized estimates on the log scale, so its effect size labels no longer change with `exponentiate`.
-
-* `report_table()` for `bayesfactor_models` objects no longer fails when printed, because the table no longer contains an unnamed `log_BF` column (#323).
-
-* Linear model reports handle models without an intercept and omit reference-level wording when contrasts have no unique reference level (#156).
-
-* `report()` now reports intercept-only linear models with composite responses without refitting them to obtain standardized coefficients (#296).
-
 ## New supported model classes
+
+* `report()` and the other `report_*()` functions support cumulative link
+  models from `ordinal::clm()` and `ordinal::clmm()` (#267).
+
+* `report()` now supports `survival::survfit()` objects. The text reports the
+  number of observations, the number of events and the median survival time
+  with its confidence interval for the whole sample or each stratum.
+  `report_table()` returns the same values as a table. Together with the Cox,
+  conditional logistic and parametric survival model descriptions, this closes
+  the survival model support request (#150).
 
 * `report()` supports `survey::svyglm()` models (#173). Standardized parameters
   use the `"basic"` method with design-weighted SDs. The text lists the model
@@ -71,16 +44,27 @@ Bug fixes
   treatment-mediator interactions, it reports the averages over the control and
   treated conditions (#485).
 
-* `report()` now supports `geepack::geeglm()` models. The text names generalized
-  estimating equations as the estimation method, the clustering variable and the
-  working correlation structure, and no longer calls the model a mixed model
-  (#233).
+* `report()` now supports `geepack::geeglm()` models. The text names
+  generalized estimating equations as the estimation method, the clustering
+  variable and the working correlation structure, and no longer calls the model
+  a mixed model (#233).
 
 * `report()` handles `var.test()` results and reports the F statistic with both
   degrees of freedom, the p-value, and the variance ratio with its confidence
   interval (#238).
 
+* `report()` supports `t_test()`, `wilcox_test()` and the pairwise tests of
+  the rstatix package (#111).
+
 ## Changes
+
+* `report_sample()` gains the argument `test` (default `FALSE`). With `by`,
+  `test = TRUE` adds a column `p` with the p-value of a group test per
+  variable: Welch t-test or Welch one-way ANOVA for numeric variables with
+  `centrality = "mean"`, Wilcoxon rank-sum or Kruskal-Wallis test with
+  `centrality = "median"`, and the chi-squared test for categorical variables,
+  or Fisher's exact test for 2x2 tables with any expected count below 5. Tests
+  are not available with `weights` (#72).
 
 * `report()` names the type of sums of squares in ANOVA reports, for example
   "The Type III ANOVA suggests that:", using the type returned by
@@ -120,7 +104,17 @@ Bug fixes
   "ordinal probit" models, instead of "logistic" or "probit" models (@jmgirard,
   #616).
 
+* Hypothesis-test reports now label one-sided confidence intervals (#205, #199).
+
+* `report()` now includes the instruments in the formula it prints for `ivreg`
+  models (#281).
+
 ## Bug fixes
+
+* `report()` and `format_model()` describe `coxph` models as Cox proportional
+  hazards models and `clogit` models as conditional logistic models, instead
+  of logistic models. All `survreg` models are described as survival models,
+  instead of logistic or linear models for some distributions (#150).
 
 * `report()` for `mcnemar.test()`, `binom.test()`, `fligner.test()` and
   `mantelhaen.test()` results now stops with an error naming the unsupported
@@ -156,8 +150,6 @@ Bug fixes
 * `report()` now reports intercept-only linear models with composite responses
   without refitting them to obtain standardized coefficients (#296).
 
-* Hypothesis-test reports now label one-sided confidence intervals (#205, #199).
-
 * Fixed `report()` for survey logistic models by retaining t-test degrees of
   freedom, and removed partial matching of degrees-of-freedom columns in
   linear-model statistics (#613, #228). Supplied performance tables are now
@@ -169,9 +161,6 @@ Bug fixes
 
 * Fixed confidence interval headers in `report_table()` for hypothesis tests
   using a non-default confidence level (#408).
-
-* `report()` now includes the instruments in the formula it prints for `ivreg`
-  models (#281).
 
 * Fixed an issue in `report()` where the reference level for logical predictors
   was incorrectly displayed as `[?]` instead of `FALSE` for the intercept
@@ -207,16 +196,6 @@ Bug fixes
   parameter and support bulk effective sample size columns.
 
 * Fixed duplicated report text for data frames grouped by multiple variables.
-
-New features
-
-* `report()` supports `t_test()`, `wilcox_test()` and the pairwise tests of the rstatix package (#111).
-
-* `report()` supports `betareg` models and labels their pseudo R2 as Ferrari's R2. `report()` and `format_model()` describe beta regression models, including `glmmTMB` models with a beta family, as beta models instead of logistic models (#386).
-
-* `report()` names the type of sums of squares in ANOVA reports, for example "The Type III ANOVA suggests that:", using the type returned by `parameters::model_parameters()` (#159).
-
-* `report()` supports `TukeyHSD()` results, including mean differences, simultaneous confidence intervals, and Tukey-adjusted p-values (#259).
 
 # report 0.6.4
 
@@ -344,7 +323,7 @@ Hotfix for CRAN reverse dependency compatibility.
 
 ## Breaking Changes
 
-- The minimum needed R version has been bumped to `3.6`.
+* The minimum needed R version has been bumped to `3.6`.
 
 ## Minor changes
 
@@ -390,33 +369,33 @@ Hotfix for CRAN reverse dependency compatibility.
 
 Data wrangling helpers:
 
-- `data_addprefix()`
+* `data_addprefix()`
 
-- `data_addsuffix()`
+* `data_addsuffix()`
 
-- `data_findcols()`
+* `data_findcols()`
 
-- `data_remove()`
+* `data_remove()`
 
-- `data_rename()`
+* `data_rename()`
 
-- `data_reorder()`
+* `data_reorder()`
 
 Text formatting helpers:
 
-- `format_text()`
+* `format_text()`
 
-- `text_fullstop()`
+* `text_fullstop()`
 
-- `text_lastchar()`
+* `text_lastchar()`
 
-- `text_concatenate()`
+* `text_concatenate()`
 
-- `text_paste()`
+* `text_paste()`
 
-- `text_remove()`
+* `text_remove()`
 
-- `text_wrap()`
+* `text_wrap()`
 
 ## Major Changes
 
