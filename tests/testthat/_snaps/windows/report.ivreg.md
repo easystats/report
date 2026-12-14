@@ -15,7 +15,7 @@
         - The effect of rprice [log] is statistically significant and negative (beta =
       -1.14, 95% CI [-1.87, -0.42], t(45) = -3.18, p = 0.003; Std. beta = -0.53, 95%
       CI [-0.86, -0.20])
-        - The effect of rincome [log] is statistically non-significant and positive
+        - The effect of rincome [log] is not statistically significant and positive
       (beta = 0.21, 95% CI [-0.33, 0.76], t(45) = 0.80, p = 0.429; Std. beta = 0.12,
       95% CI [-0.14, 0.39])
       
