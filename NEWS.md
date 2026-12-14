@@ -58,7 +58,9 @@
 
 ## Changes
 
-* New `print_md()` and `print_html()` methods for the objects returned by `report()`, `report_text()`, `report_parameters()` and other text elements. They return Markdown or HTML for use in R Markdown and Quarto documents (#91).
+* New `print_md()` and `print_html()` methods for the objects returned by
+  `report()`, `report_text()`, `report_parameters()` and other text elements.
+  They return Markdown or HTML for use in R Markdown and Quarto documents (#91).
 
 * `report_sample()` gains the argument `test` (default `FALSE`). With `by`,
   `test = TRUE` adds a column `p` with the p-value of a group test per
