@@ -3,14 +3,19 @@ AICc
 APA
 ARTool
 Args
+BMJ
 BayesFactor
 BibLaTeX
 CMD
 Cronbach's
 CSL
+Devereaux
 ELPD
 ENP
+Egger
+Elbourne
 Gabry
+Gøtzsche
 Hotfix
 IC
 lavaan
@@ -19,6 +24,8 @@ LLM
 LLMs
 Magnusson
 Mattan
+Moher
+Montori
 Newcombe
 ORCID
 RMarkdown
@@ -32,6 +39,8 @@ Stata
 Stata's
 Vehtari
 afex
+al
+Welch
 amongst
 anova
 bayestestR
@@ -41,6 +50,7 @@ eXistence
 easystats
 effectsize
 elpd
+et
 github
 glmmTMB
 htest
@@ -48,6 +58,7 @@ ivreg
 lmerTest
 participants’
 pre
+randomised
 rstanarm
 sIgnificance
 setosa
