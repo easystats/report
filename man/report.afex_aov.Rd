@@ -26,7 +26,10 @@ sphericity correction set with the \code{anova_table} argument of the model. See
 \donttest{
 library(afex)
 data(obk.long, package = "afex")
-model <- aov_ez("id", "value", obk.long, between = "treatment", within = "phase")
+model <- aov_ez(
+  "id", "value", obk.long,
+  between = "treatment", within = "phase", fun_aggregate = mean
+)
 report(model)
 }
 \dontshow{\}) # examplesIf}
