@@ -191,7 +191,7 @@ And its close cousin ANOVA is also covered by `report`:
 `# at 15.97 (95% CI [-2.71, 44.69], p = 0.147). Within this`\
 `# model:`\
 `# `\
-`#   - The effect of mpg is statistically non-significant and`\
+`#   - The effect of mpg is not statistically significant and`\
 `# negative (beta = -0.16, 95% CI [-0.71, 0.34], p = 0.496;`\
 `# Std. beta = -0.98, 95% CI [-4.28, 2.03])`\
 `#   - The effect of cyl is statistically significant and`\

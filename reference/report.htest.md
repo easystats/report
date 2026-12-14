@@ -59,6 +59,17 @@ report_text(x, table = NULL, ...)
 An object of class
 [`report()`](https://easystats.github.io/report/reference/report.md).
 
+## Effect sizes of tests with a formula
+
+Effect sizes of t-tests are computed from the data of the test. If the
+data cannot be retrieved, for example for a test with a formula that is
+called inside a function, *effectsize* returns an approximate effect
+size that is computed from the test statistic. *report* then adds
+`(approximate)` to the label of the effect size, for example
+`Cohen's d (approximate) = 2.03`. To obtain the exact effect size, pass
+the values instead of a formula, e.g. `t.test(x, y)`, or provide the
+data with `report(x, data = data)`.
+
 ## See also
 
 Specific components of reports (especially for stats models):

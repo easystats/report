@@ -107,18 +107,18 @@ r
 #> model's explanatory power is substantial (R2 = 0.81, 95% CI [0.70, 0.88], adj.
 #> R2 = 0.78). Within this model:
 #> 
-#>   - The effect of b Intercept (Median = 19.90, 95% CI [9.42, 30.61]) has a 99.67%
-#> probability of being positive (> 0), 99.67% of being significant (> 0.30), and
-#> 99.67% of being large (> 1.81). The estimation successfully converged (Rhat =
-#> 1.003) but the indices are unreliable (ESS = 428)
-#>   - The effect of b qsec (Median = 0.92, 95% CI [0.37, 1.48]) has a 99.83%
-#> probability of being positive (> 0), 98.83% of being significant (> 0.30), and
-#> 0.33% of being large (> 1.81). The estimation successfully converged (Rhat =
-#> 1.009) but the indices are unreliable (ESS = 455)
-#>   - The effect of b wt (Median = -5.09, 95% CI [-6.14, -4.12]) has a 100.00%
+#>   - The effect of b Intercept (Median = 19.92, 95% CI [8.24, 30.64]) has a
+#> 100.00% probability of being positive (> 0), 100.00% of being significant (>
+#> 0.30), and 99.67% of being large (> 1.81). The estimation successfully
+#> converged (Rhat = 1.006) but the indices are unreliable (ESS = 320)
+#>   - The effect of b qsec (Median = 0.92, 95% CI [0.42, 1.52]) has a 99.83%
+#> probability of being positive (> 0), 99.00% of being significant (> 0.30), and
+#> 0.17% of being large (> 1.81). The estimation successfully converged (Rhat =
+#> 1.009) but the indices are unreliable (ESS = 373)
+#>   - The effect of b wt (Median = -5.07, 95% CI [-6.02, -4.03]) has a 100.00%
 #> probability of being negative (< 0), 100.00% of being significant (< -0.30),
 #> and 100.00% of being large (< -1.81). The estimation successfully converged
-#> (Rhat = 1.008) but the indices are unreliable (ESS = 357)
+#> (Rhat = 1.008) but the indices are unreliable (ESS = 476)
 #> 
 #> Following the Sequential Effect eXistence and sIgnificance Testing (SEXIT)
 #> framework, we report the median of the posterior distribution and its 95% CI
@@ -135,25 +135,25 @@ summary(r)
 #> Student-t⁺(df = 3.00, μ = 0.00, σ = 5.40). The model's explanatory power is
 #> substantial (R2 = 0.81, adj. R2 = 0.78). Within this model:
 #> 
-#>   - The effect of b Intercept (Median = 19.90, 95% CI [9.42, 30.61]) has 99.67%,
-#> 99.67% and 99.67% probability of being positive (> 0), significant (> 0.30) and
-#> large (> 1.81). The estimation successfully converged (Rhat = 1.003) but the
-#> indices are unreliable (ESS = 428)
-#>   - The effect of b qsec (Median = 0.92, 95% CI [0.37, 1.48]) has 99.83%, 98.83%
-#> and 0.33% probability of being positive (> 0), significant (> 0.30) and large
+#>   - The effect of b Intercept (Median = 19.92, 95% CI [8.24, 30.64]) has 100.00%,
+#> 100.00% and 99.67% probability of being positive (> 0), significant (> 0.30)
+#> and large (> 1.81). The estimation successfully converged (Rhat = 1.006) but
+#> the indices are unreliable (ESS = 320)
+#>   - The effect of b qsec (Median = 0.92, 95% CI [0.42, 1.52]) has 99.83%, 99.00%
+#> and 0.17% probability of being positive (> 0), significant (> 0.30) and large
 #> (> 1.81). The estimation successfully converged (Rhat = 1.009) but the indices
-#> are unreliable (ESS = 455)
-#>   - The effect of b wt (Median = -5.09, 95% CI [-6.14, -4.12]) has 100.00%,
+#> are unreliable (ESS = 373)
+#>   - The effect of b wt (Median = -5.07, 95% CI [-6.02, -4.03]) has 100.00%,
 #> 100.00% and 100.00% probability of being negative (< 0), significant (< -0.30)
 #> and large (< -1.81). The estimation successfully converged (Rhat = 1.008) but
-#> the indices are unreliable (ESS = 357)
+#> the indices are unreliable (ESS = 476)
 as.data.frame(r)
 #> Parameter   |   Component | Median |         95% CI |     pd |  Rhat
 #> --------------------------------------------------------------------
-#> (Intercept) | conditional |  19.90 | [ 9.42, 30.61] | 99.67% | 1.003
-#> qsec        | conditional |   0.92 | [ 0.37,  1.48] | 99.83% | 1.009
-#> wt          | conditional |  -5.09 | [-6.14, -4.12] |   100% | 1.008
-#> sigma       |       sigma |   2.66 | [ 2.07,  3.47] |   100% | 1.010
+#> (Intercept) | conditional |  19.92 | [ 8.24, 30.64] |   100% | 1.006
+#> qsec        | conditional |   0.92 | [ 0.42,  1.52] | 99.83% | 1.009
+#> wt          | conditional |  -5.07 | [-6.02, -4.03] |   100% | 1.008
+#> sigma       |       sigma |   2.66 | [ 2.14,  3.46] |   100% | 1.002
 #>             |             |        |                |        |      
 #> ELPD        |             |        |                |        |      
 #> LOOIC       |             |        |                |        |      
@@ -164,24 +164,24 @@ as.data.frame(r)
 #> 
 #> Parameter   | ESS (tail) |    Fit
 #> ---------------------------------
-#> (Intercept) |        428 |       
-#> qsec        |        455 |       
-#> wt          |        357 |       
-#> sigma       |        518 |       
+#> (Intercept) |        320 |       
+#> qsec        |        373 |       
+#> wt          |        476 |       
+#> sigma       |        388 |       
 #>             |            |       
-#> ELPD        |            | -79.19
-#> LOOIC       |            | 158.38
-#> WAIC        |            | 158.13
+#> ELPD        |            | -78.98
+#> LOOIC       |            | 157.97
+#> WAIC        |            | 157.67
 #> R2          |            |   0.81
 #> R2 (adj.)   |            |   0.78
-#> Sigma       |            |   2.69
+#> Sigma       |            |   2.70
 summary(as.data.frame(r))
 #> Parameter   |   Component | Median |         95% CI |     pd |  Rhat
 #> --------------------------------------------------------------------
-#> (Intercept) | conditional |  19.90 | [ 9.42, 30.61] | 99.67% | 1.003
-#> qsec        | conditional |   0.92 | [ 0.37,  1.48] | 99.83% | 1.009
-#> wt          | conditional |  -5.09 | [-6.14, -4.12] |   100% | 1.008
-#> sigma       |       sigma |   2.66 | [ 2.07,  3.47] |   100% | 1.010
+#> (Intercept) | conditional |  19.92 | [ 8.24, 30.64] |   100% | 1.006
+#> qsec        | conditional |   0.92 | [ 0.42,  1.52] | 99.83% | 1.009
+#> wt          | conditional |  -5.07 | [-6.02, -4.03] |   100% | 1.008
+#> sigma       |       sigma |   2.66 | [ 2.14,  3.46] |   100% | 1.002
 #>             |             |        |                |        |      
 #> R2          |             |        |                |        |      
 #> R2 (adj.)   |             |        |                |        |      
@@ -189,13 +189,13 @@ summary(as.data.frame(r))
 #> 
 #> Parameter   | ESS (tail) |  Fit
 #> -------------------------------
-#> (Intercept) |        428 |     
-#> qsec        |        455 |     
-#> wt          |        357 |     
-#> sigma       |        518 |     
+#> (Intercept) |        320 |     
+#> qsec        |        373 |     
+#> wt          |        476 |     
+#> sigma       |        388 |     
 #>             |            |     
 #> R2          |            | 0.81
 #> R2 (adj.)   |            | 0.78
-#> Sigma       |            | 2.69
+#> Sigma       |            | 2.70
 # }
 ```

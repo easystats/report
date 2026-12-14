@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">report</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.4.25</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.4.27</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -72,10 +72,10 @@
 <span><span class="fu"><a href="report.html">report</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'aov'</span></span>
-<span><span class="fu"><a href="report_effectsize.html">report_effectsize</a></span><span class="op">(</span><span class="va">x</span>, include_intercept <span class="op">=</span> <span class="cn">FALSE</span>, <span class="va">...</span><span class="op">)</span></span>
+<span><span class="fu"><a href="report_effectsize.html">report_effectsize</a></span><span class="op">(</span><span class="va">x</span>, include_intercept <span class="op">=</span> <span class="cn">FALSE</span>, es_type <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'aov'</span></span>
-<span><span class="fu"><a href="report_table.html">report_table</a></span><span class="op">(</span><span class="va">x</span>, include_intercept <span class="op">=</span> <span class="cn">FALSE</span>, <span class="va">...</span><span class="op">)</span></span>
+<span><span class="fu"><a href="report_table.html">report_table</a></span><span class="op">(</span><span class="va">x</span>, include_intercept <span class="op">=</span> <span class="cn">FALSE</span>, es_type <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'aov'</span></span>
 <span><span class="fu"><a href="report_statistics.html">report_statistics</a></span><span class="op">(</span><span class="va">x</span>, table <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span>
@@ -107,6 +107,15 @@
 
 <dt id="arg-include-intercept">include_intercept<a class="anchor" aria-label="anchor" href="#arg-include-intercept"></a></dt>
 <dd><p>Set to <code>TRUE</code> to include the intercept (relevant for type-3 ANOVA tables).</p></dd>
+
+
+<dt id="arg-es-type">es_type<a class="anchor" aria-label="anchor" href="#arg-es-type"></a></dt>
+<dd><p>Effect size to report: <code>"eta"</code> (default), <code>"omega"</code> or
+<code>"epsilon"</code>. The effect sizes are obtained from
+<code><a href="https://easystats.github.io/parameters/reference/model_parameters.html" class="external-link">parameters::model_parameters()</a></code>. Further arguments of
+<code><a href="https://easystats.github.io/parameters/reference/model_parameters.html" class="external-link">parameters::model_parameters()</a></code> such as <code>partial</code>, <code>generalized</code> and <code>ci</code>
+are passed on. Effect sizes of <code>aovlist</code> objects are computed with
+<code><a href="https://easystats.github.io/effectsize/reference/effectsize.html" class="external-link">effectsize::effectsize()</a></code>.</p></dd>
 
 
 <dt id="arg-table">table<a class="anchor" aria-label="anchor" href="#arg-table"></a></dt>
@@ -192,6 +201,19 @@ its re-computation.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Cat1         |    1.67e-03 |   1 |    1.67e-03 | 6.25e-03 | 0.937  |       4.34e-05</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Species:Cat1 |        0.52 |   2 |        0.26 |     0.98 | 0.377  |           0.01</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Residuals    |       38.43 | 144 |        0.27 |          |        |               </span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Omega squared instead of eta squared</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="report.html">report</a></span><span class="op">(</span><span class="va">model</span>, es_type <span class="op">=</span> <span class="st">"omega"</span>, partial <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> The Type I ANOVA (formula: Sepal.Length ~ Species * Cat1) suggests that:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - The main effect of Species is statistically significant and large (F(2, 144)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> = 118.43, p &lt; .001; Omega2 = 0.61, 95% CI [0.53, 1.00])</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - The main effect of Cat1 is statistically not significant and very small (F(1,</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 144) = 6.25e-03, p = 0.937; Omega2 = 0.00, 95% CI [0.00, 1.00])</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - The interaction between Species and Cat1 is statistically not significant and</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> very small (F(2, 144) = 0.98, p = 0.377; Omega2 = 0.00, 95% CI [0.00, 1.00])</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Effect sizes were labelled following Field's (2013) recommendations.</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -4,7 +4,7 @@
 
 CRAN release: 2026-05-04
 
-New features
+### New features
 
 - [`report_ai()`](https://easystats.github.io/report/reference/report_ai.md):
   add support for `glm`, `merMod` (`lme4`), and `glmmTMB` model classes.
@@ -33,7 +33,7 @@ New features
   the `audience` argument, and how to convert an entire Quarto document
   with a single option.
 
-Bug fixes
+### Bug fixes
 
 - [`report_participants()`](https://easystats.github.io/report/reference/report_participants.md):
   fix CRAN failure on r-devel due to `row names contain missing values`
@@ -52,7 +52,7 @@ Bug fixes
 
 CRAN release: 2026-01-08
 
-Bug fixes
+### Bug fixes
 
 - Hotfix patch for change in
   [`attr()`](https://rdrr.io/r/base/attr.html) in R-devel
@@ -63,7 +63,7 @@ Bug fixes
 
 CRAN release: 2025-11-03
 
-Bug fixes
+### Bug fixes
 
 - Fixed issue where
   [`report_effectsize.htest()`](https://easystats.github.io/report/reference/report.htest.md)
@@ -87,14 +87,16 @@ Bug fixes
 - Fixed issue with missing effect size for the Intercept term in type 3
   anova tables ([\#451](https://github.com/easystats/report/issues/451))
 
-Minor changes \* Fixed a lot of linting issues across the package. \*
-Increased test coverage across the package.
+### Minor changes
+
+- Fixed a lot of linting issues across the package.
+- Increased test coverage across the package.
 
 ## report 0.6.1
 
 CRAN release: 2025-02-07
 
-Bug fixes
+### Bug fixes
 
 - Fixed CRAN check failures.
 
@@ -102,14 +104,16 @@ Bug fixes
 
 CRAN release: 2025-01-26
 
-Minor changes \* `report_htest_chi2` stops supporting rule “chen2010”
-(following change in `effectsize`).
+### Minor changes
+
+- `report_htest_chi2` stops supporting rule “chen2010” (following change
+  in `effectsize`).
 
 ## report 0.5.9
 
 CRAN release: 2024-07-10
 
-Breaking
+### Breaking
 
 - Arguments named `group`, `at` and `group_by` will be deprecated in
   future releases. of *easystats* packages. Please use `by` instead.
@@ -118,7 +122,7 @@ Breaking
   - [`report_participants()`](https://easystats.github.io/report/reference/report_participants.md)
   - [`report_sample()`](https://easystats.github.io/report/reference/report_sample.md)
 
-Minor changes
+### Minor changes
 
 - `report` now supports reporting of Bayesian model comparison with
   variables of class
@@ -129,7 +133,7 @@ Minor changes
   now suggests valid column names for misspelled columns in the
   `select`, `by`, `weights` and `exclude` arguments.
 
-Bug fixes
+### Bug fixes
 
 - Fixed issues with incorrectly passing additional arguments to
   downstream functions in
@@ -140,18 +144,18 @@ Bug fixes
 
 CRAN release: 2023-12-07
 
-New features
+### New features
 
 - [`report_s()`](https://easystats.github.io/report/reference/report_s.md)
   to report the interpretation of S- and p-values in an
   easy-to-understand language.
 
-Major Changes
+### Major Changes
 
 - This release changes the licensing model of
   [report](https://easystats.github.io/report/) to an MIT license.
 
-Minor changes
+### Minor changes
 
 - `report` now supports variables of class `htest` for the Chi2,
   Friedman test, Fisher’s exact test, and Kruskal-Wallis.
@@ -179,7 +183,7 @@ Minor changes
 - The `print` method for `report_sample` gains a `layout` argument, to
   print tables either in `"horizontal"` or `"vertical"` layout.
 
-Bug fixes
+### Bug fixes
 
 - Fixed issue in `report_participants`, which did not print the
   `"gender"` category for grouped output when that argument was written
@@ -198,11 +202,11 @@ Hotfix for CRAN reverse dependency compatibility.
 
 CRAN release: 2023-02-05
 
-Breaking Changes
+### Breaking Changes
 
 - The minimum needed R version has been bumped to `3.6`.
 
-Minor changes
+### Minor changes
 
 - `report_sample` improvement
   - Gains an `n` argument to also optionally include sample size.
@@ -216,11 +220,11 @@ Minor changes
 
 CRAN release: 2022-08-22
 
-BREAKING CHANGES
+### Breaking CHANGES
 
 - The minimum needed R version is now bumped to 3.5.
 
-Minor changes
+### Minor changes
 
 - `report_participants` improvement
   ([@rempsyc](https://github.com/rempsyc),
@@ -230,7 +234,7 @@ Minor changes
 
   - Adds support for country and race demographic information
 
-BUG FIXES
+### Bug fixes
 
 - Fixed bug with truncated output about confidence interval distribution
   in
@@ -246,7 +250,7 @@ CRAN release: 2022-02-22
 
 CRAN release: 2022-01-30
 
-BREAKING CHANGES
+### Breaking CHANGES
 
 - The following functions have been removed from
   [report](https://easystats.github.io/report/) and now live in
@@ -283,7 +287,7 @@ Text formatting helpers:
 
 - `text_wrap()`
 
-MAJOR CHANGES
+### Major Changes
 
 - Reporting participant’s sex/gender information has improved (thanks to
   [@drfeinberg](https://github.com/drfeinberg),

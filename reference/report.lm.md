@@ -170,7 +170,7 @@ r
 #> intercept, corresponding to Petal.Length = 0 and Species = setosa, is at 4.21
 #> (95% CI [3.41, 5.02], t(144) = 10.34, p < .001). Within this model:
 #> 
-#>   - The effect of Petal Length is statistically non-significant and positive
+#>   - The effect of Petal Length is not statistically significant and positive
 #> (beta = 0.54, 95% CI [-4.76e-03, 1.09], t(144) = 1.96, p = 0.052; Std. beta =
 #> 1.16, 95% CI [-0.01, 2.32])
 #>   - The effect of Species [versicolor] is statistically significant and negative
@@ -179,12 +179,12 @@ r
 #>   - The effect of Species [virginica] is statistically significant and negative
 #> (beta = -3.15, 95% CI [-4.41, -1.90], t(144) = -4.97, p < .001; Std. beta =
 #> -1.75, 95% CI [-3.32, -0.18])
-#>   - The effect of Petal Length × Species [versicolor] is statistically
-#> non-significant and positive (beta = 0.29, 95% CI [-0.30, 0.87], t(144) = 0.97,
-#> p = 0.334; Std. beta = 0.61, 95% CI [-0.63, 1.85])
-#>   - The effect of Petal Length × Species [virginica] is statistically
-#> non-significant and positive (beta = 0.45, 95% CI [-0.12, 1.03], t(144) = 1.56,
-#> p = 0.120; Std. beta = 0.97, 95% CI [-0.26, 2.19])
+#>   - The effect of Petal Length × Species [versicolor] is not statistically
+#> significant and positive (beta = 0.29, 95% CI [-0.30, 0.87], t(144) = 0.97, p =
+#> 0.334; Std. beta = 0.61, 95% CI [-0.63, 1.85])
+#>   - The effect of Petal Length × Species [virginica] is not statistically
+#> significant and positive (beta = 0.45, 95% CI [-0.12, 1.03], t(144) = 1.56, p =
+#> 0.120; Std. beta = 0.97, 95% CI [-0.26, 2.19])
 #> 
 #> Standardized parameters were obtained by fitting the model on a standardized
 #> version of the dataset. 95% Confidence Intervals (CIs) and p-values were
@@ -194,7 +194,7 @@ summary(r)
 #> The model's explanatory power is substantial (R2 = 0.84, adj. R2 = 0.83). The
 #> model's intercept is at 4.21 (95% CI [3.41, 5.02]). Within this model:
 #> 
-#>   - The effect of Petal Length is statistically non-significant and positive
+#>   - The effect of Petal Length is not statistically significant and positive
 #> (beta = 0.54, 95% CI [-4.76e-03, 1.09], t(144) = 1.96, p = 0.052, Std. beta =
 #> 1.16)
 #>   - The effect of Species [versicolor] is statistically significant and negative
@@ -203,12 +203,12 @@ summary(r)
 #>   - The effect of Species [virginica] is statistically significant and negative
 #> (beta = -3.15, 95% CI [-4.41, -1.90], t(144) = -4.97, p < .001, Std. beta =
 #> -1.75)
-#>   - The effect of Petal Length × Species [versicolor] is statistically
-#> non-significant and positive (beta = 0.29, 95% CI [-0.30, 0.87], t(144) = 0.97,
-#> p = 0.334, Std. beta = 0.61)
-#>   - The effect of Petal Length × Species [virginica] is statistically
-#> non-significant and positive (beta = 0.45, 95% CI [-0.12, 1.03], t(144) = 1.56,
-#> p = 0.120, Std. beta = 0.97)
+#>   - The effect of Petal Length × Species [versicolor] is not statistically
+#> significant and positive (beta = 0.29, 95% CI [-0.30, 0.87], t(144) = 0.97, p =
+#> 0.334, Std. beta = 0.61)
+#>   - The effect of Petal Length × Species [virginica] is not statistically
+#> significant and positive (beta = 0.45, 95% CI [-0.12, 1.03], t(144) = 1.56, p =
+#> 0.120, Std. beta = 0.97)
 as.data.frame(r)
 #> Parameter                           | Coefficient |         95% CI | t(144)
 #> ---------------------------------------------------------------------------

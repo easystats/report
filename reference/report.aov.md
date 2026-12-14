@@ -9,10 +9,10 @@ Create reports for ANOVA models.
 report(x, ...)
 
 # S3 method for class 'aov'
-report_effectsize(x, include_intercept = FALSE, ...)
+report_effectsize(x, include_intercept = FALSE, es_type = NULL, ...)
 
 # S3 method for class 'aov'
-report_table(x, include_intercept = FALSE, ...)
+report_table(x, include_intercept = FALSE, es_type = NULL, ...)
 
 # S3 method for class 'aov'
 report_statistics(x, table = NULL, ...)
@@ -44,6 +44,17 @@ report_text(x, table = NULL, ...)
 
   Set to `TRUE` to include the intercept (relevant for type-3 ANOVA
   tables).
+
+- es_type:
+
+  Effect size to report: `"eta"` (default), `"omega"` or `"epsilon"`.
+  The effect sizes are obtained from
+  [`parameters::model_parameters()`](https://easystats.github.io/parameters/reference/model_parameters.html).
+  Further arguments of
+  [`parameters::model_parameters()`](https://easystats.github.io/parameters/reference/model_parameters.html)
+  such as `partial`, `generalized` and `ci` are passed on. Effect sizes
+  of `aovlist` objects are computed with
+  [`effectsize::effectsize()`](https://easystats.github.io/effectsize/reference/effectsize.html).
 
 - table:
 
@@ -155,4 +166,17 @@ summary(as.data.frame(r))
 #> Cat1         |    1.67e-03 |   1 |    1.67e-03 | 6.25e-03 | 0.937  |       4.34e-05
 #> Species:Cat1 |        0.52 |   2 |        0.26 |     0.98 | 0.377  |           0.01
 #> Residuals    |       38.43 | 144 |        0.27 |          |        |               
+
+# Omega squared instead of eta squared
+report(model, es_type = "omega", partial = FALSE)
+#> The Type I ANOVA (formula: Sepal.Length ~ Species * Cat1) suggests that:
+#> 
+#>   - The main effect of Species is statistically significant and large (F(2, 144)
+#> = 118.43, p < .001; Omega2 = 0.61, 95% CI [0.53, 1.00])
+#>   - The main effect of Cat1 is statistically not significant and very small (F(1,
+#> 144) = 6.25e-03, p = 0.937; Omega2 = 0.00, 95% CI [0.00, 1.00])
+#>   - The interaction between Species and Cat1 is statistically not significant and
+#> very small (F(2, 144) = 0.98, p = 0.377; Omega2 = 0.00, 95% CI [0.00, 1.00])
+#> 
+#> Effect sizes were labelled following Field's (2013) recommendations.
 ```

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">report</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.4.25</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.4.27</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -63,24 +63,31 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.6.4" id="report-064">report 0.6.4<a class="anchor" aria-label="anchor" href="#report-064"></a></h2><p class="text-muted">CRAN release: 2026-05-04</p>
-<p>New features</p>
+<div class="section level3">
+<h3 id="new-features-0-6-4">New features<a class="anchor" aria-label="anchor" href="#new-features-0-6-4"></a></h3>
 <ul><li><p><code><a href="../reference/report_ai.html">report_ai()</a></code>: add support for <code>glm</code>, <code>merMod</code> (<code>lme4</code>), and <code>glmmTMB</code> model classes.</p></li>
 <li><p><code><a href="../reference/report_ai.html">report_ai()</a></code>: <code>## Model</code> section now includes a CI / degrees-of-freedom estimation line (e.g., <code>Inference: 95% CI [Satterthwaite df]</code>) when the information is available from <code><a href="https://easystats.github.io/parameters/reference/model_parameters.html" class="external-link">parameters::model_parameters()</a></code>.</p></li>
 <li><p><code>report_ai.default()</code>: instead of stopping with an error, now emits a warning and falls back to the standard <code><a href="../reference/report.html">report()</a></code> output so that documents continue to render for unsupported model classes.</p></li>
 <li><p><code><a href="../reference/report.html">report()</a></code>: new <code>audience</code> argument (<code>"humans"</code> (default) or <code>"ai"</code>). When <code>"ai"</code>, <code><a href="../reference/report.html">report()</a></code> delegates to <code><a href="../reference/report_ai.html">report_ai()</a></code>. The default can be set globally via <code>options(report_audience = "ai")</code>.</p></li>
 <li><p>New vignette: <em>AI-Optimized Reports</em> — explains <code><a href="../reference/report_ai.html">report_ai()</a></code>, the <code>audience</code> argument, and how to convert an entire Quarto document with a single option.</p></li>
-</ul><p>Bug fixes</p>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-0-6-4">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-6-4"></a></h3>
 <ul><li><p><code><a href="../reference/report_participants.html">report_participants()</a></code>: fix CRAN failure on r-devel due to <code>row names contain missing values</code> error by replacing <code><a href="https://easystats.github.io/datawizard/reference/data_tabulate.html" class="external-link">datawizard::data_tabulate()</a></code> with a direct <code><a href="https://rdrr.io/r/base/table.html" class="external-link">table()</a></code> call for country and race frequency tables (<a href="https://github.com/easystats/report/issues/593" class="external-link">#593</a>).</p></li>
 <li><p>Fix <code><a href="../reference/report.html">report()</a></code> crash when character vector has only one unique value (<a href="https://github.com/easystats/report/issues/578" class="external-link">#578</a>).</p></li>
 </ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.6.3" id="report-063">report 0.6.3<a class="anchor" aria-label="anchor" href="#report-063"></a></h2><p class="text-muted">CRAN release: 2026-01-08</p>
-<p>Bug fixes</p>
+<div class="section level3">
+<h3 id="bug-fixes-0-6-3">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-6-3"></a></h3>
 <ul><li>Hotfix patch for change in <code><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr()</a></code> in R-devel (<a href="https://github.com/easystats/report/issues/590" class="external-link">#590</a>) to prevent CRAN removal.</li>
 </ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.6.2" id="report-062">report 0.6.2<a class="anchor" aria-label="anchor" href="#report-062"></a></h2><p class="text-muted">CRAN release: 2025-11-03</p>
-<p>Bug fixes</p>
+<div class="section level3">
+<h3 id="bug-fixes-0-6-2">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-6-2"></a></h3>
 <ul><li>Fixed issue where <code><a href="../reference/report.htest.html">report_effectsize.htest()</a></code> called internal effectsize functions with undefined <code>table</code> parameter (<a href="https://github.com/easystats/report/issues/459" class="external-link">#459</a>)</li>
 <li>
 <code><a href="../reference/report.brmsfit.html">report.brmsfit()</a></code>: significantly improved performance by using faster <code>method = "basic"</code> instead of <code>method = "refit"</code> for effect size calculation, reducing execution time from hours to minutes for large Bayesian models (<a href="https://github.com/easystats/report/issues/568" class="external-link">#568</a>)</li>
@@ -88,43 +95,65 @@
 <code><a href="../reference/report.brmsfit.html">report.brmsfit()</a></code>: fix issue where report text was printed multiple times when different parameters had different priors (<a href="https://github.com/easystats/report/issues/543" class="external-link">#543</a>)</li>
 <li>Fixed duplicated text output in <code><a href="../reference/report.html">report()</a></code> for glmmTMB objects by addressing both regex pattern and redundant CI information concatenation in <code><a href="../reference/report.lm.html">report_info.lm()</a></code> (<a href="https://github.com/easystats/report/issues/481" class="external-link">#481</a>)</li>
 <li>Fixed issue with missing effect size for the Intercept term in type 3 anova tables (<a href="https://github.com/easystats/report/issues/451" class="external-link">#451</a>)</li>
-</ul><p>Minor changes * Fixed a lot of linting issues across the package. * Increased test coverage across the package.</p>
+</ul></div>
+<div class="section level3">
+<h3 id="minor-changes-0-6-2">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-0-6-2"></a></h3>
+<ul><li>Fixed a lot of linting issues across the package.</li>
+<li>Increased test coverage across the package.</li>
+</ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.6.1" id="report-061">report 0.6.1<a class="anchor" aria-label="anchor" href="#report-061"></a></h2><p class="text-muted">CRAN release: 2025-02-07</p>
-<p>Bug fixes</p>
+<div class="section level3">
+<h3 id="bug-fixes-0-6-1">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-6-1"></a></h3>
 <ul><li>Fixed CRAN check failures.</li>
 </ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.6.0" id="report-060">report 0.6.0<a class="anchor" aria-label="anchor" href="#report-060"></a></h2><p class="text-muted">CRAN release: 2025-01-26</p>
-<p>Minor changes * <code>report_htest_chi2</code> stops supporting rule “chen2010” (following change in <code>effectsize</code>).</p>
+<div class="section level3">
+<h3 id="minor-changes-0-6-0">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-0-6-0"></a></h3>
+<ul><li>
+<code>report_htest_chi2</code> stops supporting rule “chen2010” (following change in <code>effectsize</code>).</li>
+</ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.5.9" id="report-059">report 0.5.9<a class="anchor" aria-label="anchor" href="#report-059"></a></h2><p class="text-muted">CRAN release: 2024-07-10</p>
-<p>Breaking</p>
+<div class="section level3">
+<h3 id="breaking-0-5-9">Breaking<a class="anchor" aria-label="anchor" href="#breaking-0-5-9"></a></h3>
 <ul><li>
 <p>Arguments named <code>group</code>, <code>at</code> and <code>group_by</code> will be deprecated in future releases. of <em>easystats</em> packages. Please use <code>by</code> instead. This affects following functions in <em>report</em>:</p>
 <ul><li><code><a href="../reference/report_participants.html">report_participants()</a></code></li>
 <li><code><a href="../reference/report_sample.html">report_sample()</a></code></li>
 </ul></li>
-</ul><p>Minor changes</p>
+</ul></div>
+<div class="section level3">
+<h3 id="minor-changes-0-5-9">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-0-5-9"></a></h3>
 <ul><li>
 <code>report</code> now supports reporting of Bayesian model comparison with variables of class <code><a href="https://mc-stan.org/loo/reference/loo_compare.html" class="external-link">brms::loo_compare</a></code>.</li>
 <li>
 <code>report</code> now supports reporting of BayesFactor objects with variables of class <code>BFBayesFactor</code>.</li>
 <li>
 <code><a href="../reference/report_sample.html">report_sample()</a></code> now suggests valid column names for misspelled columns in the <code>select</code>, <code>by</code>, <code>weights</code> and <code>exclude</code> arguments.</li>
-</ul><p>Bug fixes</p>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-0-5-9">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-5-9"></a></h3>
 <ul><li>Fixed issues with incorrectly passing additional arguments to downstream functions in <code><a href="../reference/report.html">report()</a></code> for <code>htest</code> objects.</li>
 </ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.5.8" id="report-058">report 0.5.8<a class="anchor" aria-label="anchor" href="#report-058"></a></h2><p class="text-muted">CRAN release: 2023-12-07</p>
-<p>New features</p>
+<div class="section level3">
+<h3 id="new-features-0-5-8">New features<a class="anchor" aria-label="anchor" href="#new-features-0-5-8"></a></h3>
 <ul><li>
 <code><a href="../reference/report_s.html">report_s()</a></code> to report the interpretation of S- and p-values in an easy-to-understand language.</li>
-</ul><p>Major Changes</p>
+</ul></div>
+<div class="section level3">
+<h3 id="major-changes-0-5-8">Major Changes<a class="anchor" aria-label="anchor" href="#major-changes-0-5-8"></a></h3>
 <ul><li>This release changes the licensing model of <a href="https://easystats.github.io/report/">report</a> to an MIT license.</li>
-</ul><p>Minor changes</p>
+</ul></div>
+<div class="section level3">
+<h3 id="minor-changes-0-5-8">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-0-5-8"></a></h3>
 <ul><li><p><code>report</code> now supports variables of class <code>htest</code> for the Chi2, Friedman test, Fisher’s exact test, and Kruskal-Wallis.</p></li>
 <li><p><code>report</code> now supports variables of class <code>Date</code>, treating them like factors.</p></li>
 <li><p><code>report</code> now supports objects of class <code>estimate_contrasts</code>, from easystats’ <code><a href="https://easystats.github.io/modelbased/reference/estimate_contrasts.html" class="external-link">modelbased::estimate_contrasts</a></code>, outputting either the results in text form, or as a table.</p></li>
@@ -136,19 +165,25 @@
 <li>can now summarize data based on more than one grouping variable (i.e. <code>group_by</code> is allowed to be longer than 1).</li>
 </ul></li>
 <li><p>The <code>print</code> method for <code>report_sample</code> gains a <code>layout</code> argument, to print tables either in <code>"horizontal"</code> or <code>"vertical"</code> layout.</p></li>
-</ul><p>Bug fixes</p>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-0-5-8">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-5-8"></a></h3>
 <ul><li><p>Fixed issue in <code>report_participants</code>, which did not print the <code>"gender"</code> category for grouped output when that argument was written in lower-case. Gender now also supports more alternate spellings, and age converts the respective column to numeric.</p></li>
 <li><p>Fixed printing issue for intercept-only models.</p></li>
 </ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.5.7" id="report-057">report 0.5.7<a class="anchor" aria-label="anchor" href="#report-057"></a></h2><p class="text-muted">CRAN release: 2023-03-22</p>
 <p>Hotfix for CRAN reverse dependency compatibility.</p>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.5.6" id="report-056">report 0.5.6<a class="anchor" aria-label="anchor" href="#report-056"></a></h2><p class="text-muted">CRAN release: 2023-02-05</p>
-<p>Breaking Changes</p>
+<div class="section level3">
+<h3 id="breaking-changes-0-5-6">Breaking Changes<a class="anchor" aria-label="anchor" href="#breaking-changes-0-5-6"></a></h3>
 <ul><li>The minimum needed R version has been bumped to <code>3.6</code>.</li>
-</ul><p>Minor changes</p>
+</ul></div>
+<div class="section level3">
+<h3 id="minor-changes-0-5-6">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-0-5-6"></a></h3>
 <ul><li>
 <code>report_sample</code> improvement
 <ul><li>Gains an <code>n</code> argument to also optionally include sample size.</li>
@@ -159,26 +194,34 @@
 <ul><li>For <code>t.test</code> (htest) objects, now support the <code>type</code> (one of <code>c("d", "g")</code>) and <code>rules</code> (one of <code>c"cohen1988", "sawilowsky2009", "gignac2016")</code>) arguments.</li>
 </ul></li>
 </ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.5.5" id="report-055">report 0.5.5<a class="anchor" aria-label="anchor" href="#report-055"></a></h2><p class="text-muted">CRAN release: 2022-08-22</p>
-<p>BREAKING CHANGES</p>
+<div class="section level3">
+<h3 id="breaking-changes-0-5-5">Breaking CHANGES<a class="anchor" aria-label="anchor" href="#breaking-changes-0-5-5"></a></h3>
 <ul><li>The minimum needed R version is now bumped to 3.5.</li>
-</ul><p>Minor changes</p>
+</ul></div>
+<div class="section level3">
+<h3 id="minor-changes-0-5-5">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-0-5-5"></a></h3>
 <ul><li>
 <p><code>report_participants</code> improvement (<a href="https://github.com/rempsyc" class="external-link">@rempsyc</a>, <a href="https://github.com/easystats/report/issues/260" class="external-link">#260</a>)</p>
 <ul><li><p>Now correctly reports NA values as % missing</p></li>
 <li><p>Adds support for country and race demographic information</p></li>
 </ul></li>
-</ul><p>BUG FIXES</p>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-0-5-5">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-5-5"></a></h3>
 <ul><li>Fixed bug with truncated output about confidence interval distribution in <code><a href="../reference/report.html">report()</a></code>.</li>
 </ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.5.1" id="report-051">report 0.5.1<a class="anchor" aria-label="anchor" href="#report-051"></a></h2><p class="text-muted">CRAN release: 2022-02-22</p>
 <ul><li>Hotfix release to fix failing tests and to unarchive package on CRAN.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.5.0" id="report-050">report 0.5.0<a class="anchor" aria-label="anchor" href="#report-050"></a></h2><p class="text-muted">CRAN release: 2022-01-30</p>
-<p>BREAKING CHANGES</p>
+<div class="section level3">
+<h3 id="breaking-changes-0-5-0">Breaking CHANGES<a class="anchor" aria-label="anchor" href="#breaking-changes-0-5-0"></a></h3>
 <ul><li>The following functions have been removed from <a href="https://easystats.github.io/report/">report</a> and now live in <a href="https://easystats.github.io/datawizard/reference/index.html" class="external-link"><code>{datawizard}</code></a> package:</li>
 </ul><p>Data wrangling helpers:</p>
 <ul><li><p><code>data_addprefix()</code></p></li>
@@ -195,7 +238,9 @@
 <li><p><code>text_paste()</code></p></li>
 <li><p><code>text_remove()</code></p></li>
 <li><p><code>text_wrap()</code></p></li>
-</ul><p>MAJOR CHANGES</p>
+</ul></div>
+<div class="section level3">
+<h3 id="major-changes-0-5-0">Major Changes<a class="anchor" aria-label="anchor" href="#major-changes-0-5-0"></a></h3>
 <ul><li>
 <p>Reporting participant’s sex/gender information has improved (thanks to <a href="https://github.com/drfeinberg" class="external-link">@drfeinberg</a>, <a href="https://github.com/easystats/report/issues/212" class="external-link">#212</a>)</p>
 <ul><li><p>Separated sex and gender into different searches/columns</p></li>
@@ -204,6 +249,7 @@
 <li><p>Age reports % missing if any cases are missing.</p></li>
 </ul></li>
 </ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.4.0" id="report-040">report 0.4.0<a class="anchor" aria-label="anchor" href="#report-040"></a></h2><p class="text-muted">CRAN release: 2021-09-30</p>
 <ul><li>Maintenance release.</li>
