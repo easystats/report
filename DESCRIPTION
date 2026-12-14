@@ -71,6 +71,7 @@ Suggests:
     brms,
     car,
     collapse,
+    curl,
     GLMMadaptive,
     glmmTMB,
     geepack,
