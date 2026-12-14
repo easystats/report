@@ -115,6 +115,10 @@
 
 ## Bug fixes
 
+* `report_statistics()` now formats mixed model ANOVA statistics, including
+  denominator degrees of freedom when they are available, and supports ANOVA
+  tables for model comparisons, analysis of deviance and `car::leveneTest()`.
+
 * `report()` and `format_model()` describe `coxph` models as Cox proportional
   hazards models and `clogit` models as conditional logistic models, instead
   of logistic models. All `survreg` models are described as survival models,
