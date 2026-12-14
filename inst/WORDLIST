@@ -1,4 +1,5 @@
 ADE
+AICc
 APA
 ARTool
 Args
@@ -6,6 +7,7 @@ BMJ
 BayesFactor
 BibLaTeX
 CMD
+Cronbach's
 CSL
 Devereaux
 ELPD
@@ -16,6 +18,8 @@ Gabry
 Gøtzsche
 Hotfix
 IC
+lavaan
+lfe
 LLM
 LLMs
 Magnusson
@@ -26,9 +30,13 @@ Newcombe
 ORCID
 RMarkdown
 Rhat
+rstatix
+SDs
 SEXIT
 Shachar
 Sivula
+Stata
+Stata's
 Vehtari
 afex
 al
@@ -47,6 +55,7 @@ github
 glmmTMB
 htest
 ivreg
+lmerTest
 participants’
 pre
 randomised
@@ -59,4 +68,6 @@ tidyverse
 unarchive
 versicolor
 virginica
+WAIC
+Welch
 ’s
