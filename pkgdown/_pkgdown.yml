@@ -97,6 +97,7 @@ reference:
           - report.lavaan
           - report.lm
           - report.mediate
+          - report.rstatix_test
           - report.stanreg
           - report.survfit
           - report.test_performance
