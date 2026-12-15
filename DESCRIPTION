@@ -1,7 +1,7 @@
 Package: report
 Type: Package
 Title: Automated Reporting of Results and Statistical Models
-Version: 0.6.4.27
+Version: 0.6.4.30
 Authors@R:
     c(person(given = "Dominique",
              family = "Makowski",
@@ -85,6 +85,7 @@ Suggests:
     dplyr,
     Formula,
     rmarkdown,
+    rstatix,
     rstanarm,
     betareg,
     survey,
@@ -146,6 +147,7 @@ Collate:
     'report.lme.R'
     'report.mediate.R'
     'report.numeric.R'
+    'report.rstatix_test.R'
     'report.sessionInfo.R'
     'report.survfit.R'
     'report.survreg.R'
