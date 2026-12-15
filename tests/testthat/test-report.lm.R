@@ -236,7 +236,7 @@ test_that("report.lm - exponentiated estimates use 1 as null value", {
   expect_identical(interpretation(m, exponentiate = TRUE), interpretation(m))
 })
 
-test_that("report() states that the response of GLMs is not standardized (#403)", {
+test_that("report() describes standardization for Poisson GLMs (#403)", {
   set.seed(123)
   d <- data.frame(
     y = rpois(100, 3),
@@ -244,14 +244,23 @@ test_that("report() states that the response of GLMs is not standardized (#403)"
     x = rnorm(100)
   )
   m <- glm(y ~ w + x, data = d, family = "poisson")
-  txt <- as.character(report(m, effectsize_method = "basic"))
-  expect_match(txt, "The response was not standardized.", fixed = TRUE)
-  expect_no_match(txt, "of the response variable", fixed = TRUE)
-  # gaussian models keep the description of the response
+  for (method in c("basic", "smart", "posthoc")) {
+    txt <- as.character(report(m, effectsize_method = method))
+    expect_match(txt, "The response was not standardized.", fixed = TRUE)
+    expect_no_match(txt, "of the response variable", fixed = TRUE)
+  }
+  # Gaussian models keep the description of the response.
   txt_lm <- as.character(report(lm(mpg ~ wt, mtcars), effectsize_method = "basic"))
   expect_match(txt_lm, "of the response variable", fixed = TRUE)
   m_gauss <- glm(mpg ~ wt, data = mtcars, family = gaussian())
   txt_gauss <- as.character(report(m_gauss, effectsize_method = "basic"))
   expect_match(txt_gauss, "of the response variable", fixed = TRUE)
   expect_no_match(txt_gauss, "The response was not standardized.", fixed = TRUE)
+})
+
+test_that("report.lm writes 'not statistically significant' (#158)", {
+  d <- data.frame(x = 1:10, y = rep(c(1, 2), 5))
+  r <- as.character(report(lm(y ~ x, data = d)))
+  expect_match(r, "is not statistically significant and", fixed = TRUE)
+  expect_no_match(r, "non-significant", fixed = TRUE)
 })

@@ -149,9 +149,7 @@ print.report_effectsize <- function(x, ...) {
       !is.null(model) &&
       isFALSE(insight::model_info(model)$is_linear)
   ) {
-    # The response of non-linear models (e.g., GLMs with a non-identity link or
-    # a non-gaussian distribution) is not standardized, because rescaling it
-    # would be inconsistent with the assumed distribution.
+    # Standardization follows the model classification from insight.
     if (robust) {
       standard_text <- "median and the MAD (a median-based equivalent of the SD) of the predictors"
     } else {
