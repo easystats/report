@@ -132,6 +132,8 @@
   terms such as `factor(cyl)` to their parameters, so they are no longer printed
   in separate rows without a parameter name (#4).
 
+* `report()` states that the response was not standardized for non-linear models (e.g., GLMs with a non-gaussian family) when `effectsize_method` is `"basic"`, `"smart"` or `"posthoc"`, instead of claiming that parameters were scaled by the SD of the response. The documentation of `effectsize_method` explains the standardization of GLMs (#403).
+
 * `report()` keeps `OR`, `RR`, and `IRR` labels when the parameter table's
   `Component` column is entirely `NA` (#182).
 
