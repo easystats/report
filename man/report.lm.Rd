@@ -16,17 +16,17 @@
 \usage{
 \method{report}{lm}(x, include_effectsize = TRUE, effectsize_method = "refit", ...)
 
-\method{report_effectsize}{lm}(x, effectsize_method = "refit", digits = 2, ...)
+\method{report_effectsize}{lm}(x, effectsize_method = "refit", ..., digits = 2)
 
-\method{report_table}{lm}(x, include_effectsize = TRUE, digits = 2, ...)
+\method{report_table}{lm}(x, include_effectsize = TRUE, ..., digits = 2)
 
 \method{report_statistics}{lm}(
   x,
   table = NULL,
   include_effectsize = TRUE,
   include_diagnostic = TRUE,
-  digits = 2,
-  ...
+  ...,
+  digits = 2
 )
 
 \method{report_parameters}{lm}(
@@ -37,11 +37,11 @@
   ...
 )
 
-\method{report_intercept}{lm}(x, table = NULL, digits = 2, ...)
+\method{report_intercept}{lm}(x, table = NULL, ..., digits = 2)
 
 \method{report_model}{lm}(x, table = NULL, ...)
 
-\method{report_performance}{lm}(x, table = NULL, digits = 2, ...)
+\method{report_performance}{lm}(x, table = NULL, ..., digits = 2)
 
 \method{report_info}{lm}(
   x,

@@ -83,7 +83,7 @@ print.report_performance <- print.report_text
 # Utils -------------------------------------------------------------------
 
 #' @keywords internal
-.text_r2 <- function(x, info, performance, digits = 2, ...) {
+.text_r2 <- function(x, info, performance, ..., digits = 2) {
   r2_text <- ""
   text_full <- ""
 

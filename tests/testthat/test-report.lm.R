@@ -236,6 +236,13 @@ test_that("report.lm - exponentiated estimates use 1 as null value", {
   expect_identical(interpretation(m, exponentiate = TRUE), interpretation(m))
 })
 
+test_that("report.lm writes 'not statistically significant' (#158)", {
+  d <- data.frame(x = 1:10, y = rep(c(1, 2), 5))
+  r <- as.character(report(lm(y ~ x, data = d)))
+  expect_match(r, "is not statistically significant and", fixed = TRUE)
+  expect_no_match(r, "non-significant", fixed = TRUE)
+})
+
 test_that("digits sets the decimals of statistics in the text", {
   model <- lm(Sepal.Length ~ Petal.Length, data = iris)
   txt2 <- as.character(report(model))
@@ -259,4 +266,20 @@ test_that("digits sets the decimals of statistics in the text", {
     "Std. beta = 0.872",
     fixed = TRUE
   )
+})
+
+test_that("digits applies to GLM estimates and fit indices", {
+  model <- glm(vs ~ disp, data = mtcars, family = binomial())
+  text <- as.character(report(model, include_effectsize = FALSE, digits = 3))
+
+  expect_match(text, "Tjur's R2 = 0.535", fixed = TRUE)
+  expect_match(text, "beta = -0.022, 95% CI", fixed = TRUE)
+  expect_match(text, "p = 0.002", fixed = TRUE)
+})
+
+test_that("precision leaves positional arguments available to existing callers", {
+  model <- lm(Sepal.Length ~ Petal.Length, data = iris)
+  text <- as.character(report_statistics(model, NULL, FALSE, FALSE, 0.9))
+
+  expect_match(text[2], "beta = 0.41, 95% CI", fixed = TRUE)
 })
