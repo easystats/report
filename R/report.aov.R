@@ -122,22 +122,29 @@ report_effectsize.aov <- function(
     )
   )
 
-  ci <- results_table$CI
-  statistics <- paste0(
-    main,
-    ", ",
-    insight::format_ci(results_table$CI_low, results_table$CI_high, ci)
-  )
+  ci <- results_table[["CI"]]
+  if (is.null(ci)) {
+    # `ci = NULL`: no confidence intervals
+    statistics <- main
+  } else {
+    statistics <- paste0(
+      main,
+      ", ",
+      insight::format_ci(results_table$CI_low, results_table$CI_high, ci)
+    )
+  }
 
+  # `ci = NULL` returns a table without CI columns
+  ci_cols <- intersect(c("CI_low", "CI_high"), colnames(results_table))
   effsize_table <- as.data.frame(results_table)[c(
     "Parameter",
     estimate,
-    "CI_low",
-    "CI_high"
+    ci_cols
   )]
-  names(effsize_table)[3:ncol(effsize_table)] <- c(
-    paste0(estimate, "_CI_low"),
-    paste0(estimate, "_CI_high")
+  names(effsize_table)[2L + seq_along(ci_cols)] <- paste0(
+    estimate,
+    "_",
+    ci_cols
   )
 
   rules <- .text_effectsize(attr(attr(interpret, "rules"), "rule_name"))
@@ -167,7 +174,7 @@ report_effectsize.aov <- function(
 
 # Effect sizes are obtained from `parameters::model_parameters()`, which
 # computes them with the effectsize package. Returns a table with the columns
-# Parameter, the effect size, CI, CI_low and CI_high.
+# Parameter, the effect size and any confidence interval columns.
 .effectsize_table_aov <- function(
   x,
   include_intercept = FALSE,
@@ -196,11 +203,12 @@ report_effectsize.aov <- function(
     )))
   }
 
+  ci <- if ("ci" %in% names(dots)) dots[["ci"]] else 0.95
   mp_args <- c(
     list(
       x,
       es_type = es_type,
-      ci = if (is.null(dots$ci)) 0.95 else dots$ci,
+      ci = ci,
       include_intercept = include_intercept,
       verbose = FALSE
     ),
@@ -210,14 +218,12 @@ report_effectsize.aov <- function(
   estimate <- names(params)[effectsize::is_effectsize_name(names(params))]
   ci_low <- grep("_CI_low$", names(params), value = TRUE)
   ci_high <- grep("_CI_high$", names(params), value = TRUE)
-  out <- data.frame(
-    Parameter = params$Parameter,
-    params[[estimate]],
-    CI = attr(params, "ci"),
-    CI_low = params[[ci_low]],
-    CI_high = params[[ci_high]]
-  )
-  names(out)[2] <- estimate
+  out <- as.data.frame(params)[c("Parameter", estimate)]
+  if (length(ci_low) > 0L && length(ci_high) > 0L) {
+    out$CI <- attr(params, "ci")
+    out$CI_low <- params[[ci_low]]
+    out$CI_high <- params[[ci_high]]
+  }
   out[!is.na(out[[estimate]]), , drop = FALSE]
 }
 
