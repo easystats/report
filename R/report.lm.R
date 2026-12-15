@@ -700,7 +700,7 @@ report_model.lm <- function(x, table = NULL, ...) {
   model_text <- paste0(model_text, to_predict_text)
 
   # Random
-  if (info$is_mixed) {
+  if (info$is_mixed && !inherits(x, "felm")) {
     random_text <- report_random(x)
     text_full <- paste0(text_full, ". ", as.character(random_text))
     model_text <- paste0(model_text, ". ", summary(random_text))
@@ -804,6 +804,11 @@ report_info.lm <- function(
 # Predictors of the model. The design variables of survey models (cluster
 # ids, strata, finite population correction) are not predictors.
 .find_predictors <- function(x) {
+  # insight's felm predictor list includes variables used to cluster standard errors.
+  if (inherits(x, "felm")) {
+    return(insight::find_predictors(x, flatten = FALSE)$conditional)
+  }
+
   if (inherits(x, "svyglm")) {
     return(insight::find_predictors(
       x,

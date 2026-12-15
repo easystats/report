@@ -1,7 +1,7 @@
 Package: report
 Type: Package
 Title: Automated Reporting of Results and Statistical Models
-Version: 0.6.4.29
+Version: 0.6.4.30
 Authors@R:
     c(person(given = "Dominique",
              family = "Makowski",
@@ -75,6 +75,7 @@ Suggests:
     glmmTMB,
     geepack,
     ivreg,
+    lfe,
     knitr,
     lavaan,
     lme4,
@@ -139,6 +140,7 @@ Collate:
     'report.default.R'
     'report.estimate_contrasts.R'
     'report.factor.R'
+    'report.felm.R'
     'report.geeglm.R'
     'report.glm.R'
     'report.glmmTMB.R'
