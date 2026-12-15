@@ -115,6 +115,8 @@
 
 ## Bug fixes
 
+* Reports with custom effect size rules from `effectsize::rules()` say that a custom set of rules was used. Before, the text read "labelled following  recommendations" without a name. Reports also name Cohen's (1992) rules and spell Sawilowsky's (2009) correctly (#458).
+
 * `report()` and `format_model()` describe `coxph` models as Cox proportional
   hazards models and `clogit` models as conditional logistic models, instead
   of logistic models. All `survreg` models are described as survival models,
