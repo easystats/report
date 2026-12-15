@@ -96,7 +96,7 @@ test_that("report_effectsize.brmsfit labels slopes by predictor type", {
   lab <- as.character(attributes(r)$interpretation)
   expect_identical(lab[1], "")
   # intercept and sigma stay unlabelled
-  expect_identical(lab == "", c(TRUE, FALSE, FALSE, TRUE))
+  expect_identical(!nzchar(lab, keepNA = TRUE), c(TRUE, FALSE, FALSE, TRUE))
   expect_match(attributes(r)$rules, "Funder's (2019)", fixed = TRUE)
   expect_match(attributes(r)$rules, "partial effect", fixed = TRUE)
 })
