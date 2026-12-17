@@ -46,18 +46,25 @@ etc.).
 }
 \details{
 \code{report_table()} adds an \code{n_Obs} column with the number of observations
-the test used (missing values excluded). For one-sample t-tests, t-tests
-with equal variances, Pearson correlation tests and chi-squared tests, it
-follows from the test object. For the other tests, it is counted in the
-data that \code{insight::get_data()} retrieves or in the \code{data} argument. The
-column is omitted when no data is found. Paired tests count pairs and
-Friedman tests count blocks.
+for one-sample, paired and equal-variance two-sample t-tests, Pearson
+correlation tests, and chi-squared tests. The count follows from the test
+result and excludes observations omitted by the test. Paired tests count
+pairs. The column is omitted for other tests.
 
-For chi-squared and Fisher's exact tests, \code{report_table()} stores the
-observed counts in the \code{"observed"} attribute and, for chi-squared tests,
-the expected counts in the \code{"expected"} attribute. The printed table is
-unchanged.
+For chi-squared tests, \code{report_table()} stores the original observed and
+expected counts in the \code{"observed"} and \code{"expected"} attributes.
 }
+\section{Effect sizes of tests with a formula}{
+
+Effect sizes of t-tests are computed from the data of the test. If the data
+cannot be retrieved, for example for a test with a formula that is called
+inside a function, \emph{effectsize} returns an approximate effect size that is
+computed from the test statistic. \emph{report} then adds \code{(approximate)} to the
+label of the effect size, for example \verb{Cohen's d (approximate) = 2.03}.
+To obtain the exact effect size, pass the values instead of a formula, e.g.
+\code{t.test(x, y)}, or provide the data with \code{report(x, data = data)}.
+}
+
 \examples{
 # t-tests
 report(t.test(iris$Sepal.Width, iris$Sepal.Length))
