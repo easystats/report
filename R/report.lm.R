@@ -275,7 +275,7 @@ report_statistics.lm <- function(
   # For glmmTMB models with multiple components, don't filter the table itself
   # but prepare effectsize alignment for text generation
 
-  # Smooth terms of additive models have no coefficient, only F and edf
+  # Smooth terms of additive models have no coefficient.
   smooth_rows <- .smooth_term_rows(params_table)
 
   # Estimate
@@ -302,7 +302,9 @@ report_statistics.lm <- function(
     )
   }
 
-  estimate_text[smooth_rows] <- ""
+  if (any(smooth_rows)) {
+    estimate_text[smooth_rows] <- ""
+  }
 
   # CI
   if (!is.null(params_table$CI_low)) {
@@ -317,32 +319,10 @@ report_statistics.lm <- function(
   }
 
   # Statistic
-  if ("t / F" %in% names(params_table)) {
-    # Mixed t and F statistics, as in additive models with smooth terms
-    degrees_freedom <- rep(NA_real_, nrow(params_table))
-    residual_df <- params_table[["df_error"]]
-    smooth_df <- params_table[["df"]]
-    if (!is.null(residual_df)) {
-      degrees_freedom[!smooth_rows] <- residual_df[!smooth_rows]
-    }
-    if (!is.null(smooth_df)) {
-      degrees_freedom[smooth_rows] <- smooth_df[smooth_rows]
-    }
-    statistic_text <- ifelse(smooth_rows, "F", "t")
-    has_df <- !is.na(degrees_freedom)
-    statistic_text[has_df] <- paste0(
-      statistic_text[has_df],
-      "(",
-      insight::format_value(degrees_freedom[has_df], protect_integers = TRUE),
-      ")"
-    )
+  if (inherits(x, "gam") && any(smooth_rows)) {
     estimate_text <- datawizard::text_paste(
       estimate_text,
-      paste0(
-        statistic_text,
-        " = ",
-        insight::format_value(params_table[["t / F"]])
-      )
+      .gam_statistic_text(x, params_table, smooth_rows)
     )
   } else if ("t" %in% names(params_table)) {
     # Use exact column names to avoid partial matching df to df_error.
@@ -434,8 +414,10 @@ report_statistics.lm <- function(
       effsize_main <- attributes(effsize)$main
     }
 
-    effsize_stats[smooth_rows] <- ""
-    effsize_main[smooth_rows] <- ""
+    if (any(smooth_rows)) {
+      effsize_stats[smooth_rows] <- ""
+      effsize_main[smooth_rows] <- ""
+    }
 
     # Only include non-empty effectsize information
     has_effectsize <- !is.na(effsize_stats) & effsize_stats != ""
@@ -586,8 +568,6 @@ report_parameters.lm <- function(
 }
 
 
-# Direction of an estimate. Exponentiated coefficients (odds ratios, risk
-# ratios, ...) are ratios, so the null value is 1 instead of 0.
 # Rows of smooth terms in additive models, which have no coefficient.
 .smooth_term_rows <- function(params) {
   if (!"Component" %in% names(params) || !"Coefficient" %in% names(params)) {
@@ -597,6 +577,55 @@ report_parameters.lm <- function(
   component %in% c("smooth_terms", "smooth terms") & is.na(params$Coefficient)
 }
 
+# GAM tables can share a column between parametric and smooth test statistics.
+.gam_statistic_text <- function(x, params, smooth_rows) {
+  is_t_test <- "t / F" %in% names(params)
+  statistic <- params[[if (is_t_test) "t / F" else "z"]]
+  statistic_labels <- rep(if (is_t_test) "t" else "z", nrow(params))
+
+  residual_df <- params[["df_error"]]
+  has_df <- !smooth_rows & !is.na(residual_df)
+  if (is_t_test && any(has_df)) {
+    statistic_labels[has_df] <- paste0(
+      "t(",
+      insight::format_value(residual_df[has_df], protect_integers = TRUE),
+      ")"
+    )
+  }
+
+  smooth_columns <- colnames(summary(x)$s.table)
+  statistic_labels[smooth_rows] <- if ("F" %in% smooth_columns) {
+    "F"
+  } else if ("Chi.sq" %in% smooth_columns) {
+    "Chi2"
+  } else {
+    NA_character_
+  }
+
+  statistic_text <- rep("", nrow(params))
+  has_statistic <- !is.na(statistic) & !is.na(statistic_labels)
+  if (any(has_statistic)) {
+    statistic_text[has_statistic] <- paste0(
+      statistic_labels[has_statistic],
+      " = ",
+      insight::format_value(statistic[has_statistic])
+    )
+  }
+
+  edf <- params[["df"]]
+  has_edf <- smooth_rows & !is.na(edf)
+  if (any(has_edf)) {
+    statistic_text[has_edf] <- datawizard::text_paste(
+      statistic_text[has_edf],
+      paste0("edf = ", insight::format_value(edf[has_edf], protect_integers = TRUE))
+    )
+  }
+  statistic_text
+}
+
+
+# Direction of an estimate. Exponentiated coefficients (odds ratios, risk
+# ratios, ...) are ratios, so the null value is 1 instead of 0.
 .coefficient_direction <- function(params, x) {
   coefs <- params$Coefficient
   rows <- .exponentiated_rows(params, x)
