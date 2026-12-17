@@ -110,3 +110,62 @@ test_that("report_table() aligns standardized coefficients of inline factors (#4
     tolerance = 1e-6
   )
 })
+
+test_that("print.report_table styles", {
+  skip_if_not_installed("withr")
+  table <- report_table(lm(Sepal.Length ~ Petal.Length + Species, data = iris))
+  default <- capture.output(print(table))
+  apa <- capture.output(print(table, style = "apa"))
+
+  # default output keeps vertical lines
+  expect_identical(default, capture.output(print(table, style = "default")))
+  expect_true(any(grepl("|", default, fixed = TRUE)))
+
+  # apa output has no vertical lines and a rule above the fit indices
+  expect_false(any(grepl("|", apa, fixed = TRUE)))
+  fit_rows <- grep("^AIC[[:space:]]", apa)
+  expect_gt(length(fit_rows), 0L)
+  expect_true(all(grepl("^-+$", apa[fit_rows - 1L])))
+
+  # explicit arguments override the style
+  expect_true(any(grepl("|", capture.output(print(table, style = "apa", sep = " | ")), fixed = TRUE)))
+
+  # option sets the default and invalid styles fail
+  withr::with_options(
+    list(report_table_style = "apa"),
+    expect_identical(capture.output(print(table)), apa)
+  )
+  expect_error(print(table, style = "unknown"))
+})
+
+test_that("print.report_table accepts explicit captions and footers", {
+  table <- report_table(t.test(mtcars$mpg))
+  caption <- capture.output(print(table, caption = "Custom caption"))
+  footer <- capture.output(print(table, style = "apa", footer = "Custom footer"))
+  no_caption_footer <- capture.output(print(table, style = "apa", caption = NULL, footer = NULL))
+
+  expect_true(any(grepl("Custom caption", caption, fixed = TRUE)))
+  expect_true(any(grepl("Alternative hypothesis", caption, fixed = TRUE)))
+  expect_true(any(grepl("One Sample t-test", footer, fixed = TRUE)))
+  expect_true(any(grepl("Custom footer", footer, fixed = TRUE)))
+  expect_false(any(grepl("One Sample t-test|Alternative hypothesis", no_caption_footer)))
+})
+
+test_that("print.report_table forwards unnamed formatting arguments", {
+  table <- report_table(lm(Sepal.Length ~ Petal.Length, data = iris))
+  positional <- capture.output(print(
+    table, FALSE, sep = " | ", header = "-", cross = NULL, empty_line = NULL, digits = 2
+  ))
+  named <- capture.output(print(
+    table,
+    pretty_names = FALSE,
+    protect_integers = FALSE,
+    sep = " | ",
+    header = "-",
+    cross = NULL,
+    empty_line = NULL,
+    digits = 2
+  ))
+
+  expect_identical(positional, named)
+})
