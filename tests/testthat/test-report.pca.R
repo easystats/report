@@ -92,4 +92,5 @@ test_that("report psych::principal with rotation", {
   txt <- as.character(report(pca))
   expect_match(txt, "PCA) with varimax rotation of 5 variables", fixed = TRUE)
   expect_match(txt, "RC1 explains", fixed = TRUE)
+  expect_no_match(txt, "eigenvalue =", fixed = TRUE)
 })

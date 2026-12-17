@@ -42,6 +42,8 @@ For \code{prcomp} and \code{princomp} objects, the loadings are the eigenvectors
 multiplied by the standard deviations of the components. They equal the
 correlations between the variables and the components when the analysis
 used standardized variables (\code{scale. = TRUE} or \code{cor = TRUE}).
+The table stores eigenvalues from before rotation. The report text shows
+eigenvalues for unrotated components.
 }
 \examples{
 pca <- prcomp(mtcars[, 1:5], scale. = TRUE)

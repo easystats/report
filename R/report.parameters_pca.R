@@ -8,6 +8,8 @@
 #' multiplied by the standard deviations of the components. They equal the
 #' correlations between the variables and the components when the analysis
 #' used standardized variables (`scale. = TRUE` or `cor = TRUE`).
+#' The table stores eigenvalues from before rotation. The report text shows
+#' eigenvalues for unrotated components.
 #'
 #' @param x Object of class `parameters_pca` (from
 #'   [parameters::principal_components()] or [parameters::model_parameters()]
@@ -158,7 +160,8 @@ report_text.princomp <- report_text.parameters_pca
   values <- as.matrix(lds[comp_names])
   n_comp <- length(comp_names)
 
-  rotation <- if (identical(comp$rotation, "none")) {
+  unrotated <- identical(comp$rotation, "none")
+  rotation <- if (unrotated) {
     ""
   } else {
     paste0(" with ", comp$rotation, " rotation")
@@ -187,14 +190,12 @@ report_text.princomp <- report_text.parameters_pca
     function(i) {
       rows <- which(closest == i & main_loading >= loading_threshold)
       rows <- rows[order(main_loading[rows], decreasing = TRUE)]
-      txt <- paste0(
-        comp_names[i],
-        " explains ",
-        pct(variance$Variance[i]),
-        " of the variance (eigenvalue = ",
-        insight::format_value(variance$Eigenvalues[i]),
-        ")"
-      )
+      eigenvalue <- if (unrotated) {
+        paste0(" (eigenvalue = ", insight::format_value(variance$Eigenvalues[i]), ")")
+      } else {
+        ""
+      }
+      txt <- paste0(comp_names[i], " explains ", pct(variance$Variance[i]), " of the variance", eigenvalue)
       if (length(rows) > 0L) {
         txt <- paste0(
           txt,
