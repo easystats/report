@@ -154,9 +154,10 @@ report_text.princomp <- report_text.parameters_pca
   if (is.null(table)) {
     table <- .pca_report_table(comp)
   }
-  lds <- comp$loadings
-  variance <- attributes(table)$variance
-  comp_names <- names(lds)[-1L]
+  lds <- as.data.frame(table)
+  comp_names <- setdiff(names(lds), "Variable")
+  variance <- attr(table, "variance", exact = TRUE)
+  variance <- variance[match(comp_names, variance$Component), , drop = FALSE]
   values <- as.matrix(lds[comp_names])
   n_comp <- length(comp_names)
 

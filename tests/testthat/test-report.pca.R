@@ -37,10 +37,16 @@ test_that("PCA reports reuse a supplied table", {
   tab <- report_table(pca)
   variance <- attr(tab, "variance")
   variance$Eigenvalues[1L] <- 2
+  tab$PC1 <- -tab$PC1
+  tab <- tab[c("Variable", "PC2", "PC1", "PC3", "PC4", "PC5")]
   attr(tab, "variance") <- variance
   r <- report(pca, table = tab, loading_threshold = 0.95)
 
   expect_identical(as.report_table(r), tab)
+  loading <- insight::format_value(tab$PC1[tab$Variable == "cyl"])
+  expect_match(as.character(r), paste0("cyl (", loading, ")"), fixed = TRUE)
+  pct <- insight::format_value(variance$Variance[variance$Component == "PC2"] * 100)
+  expect_match(as.character(r), paste0("PC2 explains ", pct, "%"), fixed = TRUE)
   expect_identical(
     as.character(r),
     as.character(report_text(pca, table = tab, loading_threshold = 0.95))
