@@ -124,6 +124,10 @@
   `mantelhaen.test()` results now stops with an error naming the unsupported
   test instead of failing with "object 'out' not found".
 
+* `report()` and `report_table()` for one-sample t-tests with `mu != 0` report
+  the confidence interval of the difference from `mu`. Before, the interval of
+  the mean was printed next to the difference from `mu`.
+
 * `report()` for `BFBayesFactor` objects with linear models, such as
   `BayesFactor::lmBF()` and `anovaBF()`, no longer fails with the error `the
   condition has length > 1`. `report()` reports the model comparison (#410).
