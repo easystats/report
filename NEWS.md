@@ -115,6 +115,8 @@
 
 ## Bug fixes
 
+* `report()` for `wilcox.test()` objects created with `conf.int = TRUE` no longer fails in `format_ci()`. The report is the same as for the test without `conf.int`. `report_effectsize()` for these objects no longer computes the confidence interval of the effect size at the level stored in the test while the label says 95%. Exact tests store the achieved level of their own confidence interval there, such as 0.961.
+
 * `report()` and `format_model()` describe `coxph` models as Cox proportional
   hazards models and `clogit` models as conditional logistic models, instead
   of logistic models. All `survreg` models are described as survival models,
