@@ -15,7 +15,8 @@
 #' of a PDF document.
 #'
 #' @param x An object returned by `report()`, `report_text()` or the other text
-#'   functions of the package, or a character vector with text of this form.
+#'   functions of the package, a character vector with text of this form, or a
+#'   converted `report_latex` object.
 #' @param ... Currently ignored.
 #'
 #' @return `as_latex()` returns a single character string of class
@@ -41,6 +42,11 @@ as_latex.default <- function(x, ...) {
   out <- .latexify(paste(as.character(x), collapse = "\n"))
   class(out) <- c("report_latex", "character")
   out
+}
+
+#' @export
+as_latex.report_latex <- function(x, ...) {
+  x
 }
 
 #' @rdname as_latex

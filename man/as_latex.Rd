@@ -11,7 +11,8 @@ print_latex(x, ...)
 }
 \arguments{
 \item{x}{An object returned by \code{report()}, \code{report_text()} or the other text
-functions of the package, or a character vector with text of this form.}
+functions of the package, a character vector with text of this form, or a
+converted \code{report_latex} object.}
 
 \item{...}{Currently ignored.}
 }

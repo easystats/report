@@ -61,6 +61,12 @@ test_that("print_latex() prints the code and returns it invisibly", {
   )
 })
 
+test_that("converted report LaTeX can be passed to the converter and printer", {
+  out <- as_latex("95% confidence interval")
+  expect_identical(as_latex(out), out)
+  expect_identical(capture.output(print_latex(out)), unclass(out))
+})
+
 test_that("as_latex() rejects other input", {
   expect_error(as_latex(1:3), "character")
 })
