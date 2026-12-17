@@ -242,3 +242,26 @@ test_that("report.lm writes 'not statistically significant' (#158)", {
   expect_match(r, "is not statistically significant and", fixed = TRUE)
   expect_no_match(r, "non-significant", fixed = TRUE)
 })
+
+test_that("include_effectsize = FALSE never standardizes the model (#379)", {
+  # standardization fails for formulas with `$`
+  model <- suppressWarnings(lm(iris$Sepal.Length ~ iris$Petal.Length))
+  expect_error(suppressWarnings(report(model)), "cannot be standardized")
+
+  out <- suppressWarnings(report(model, include_effectsize = FALSE))
+  expect_s3_class(out, "report")
+  expect_false(grepl("Std. beta", as.character(out), fixed = TRUE))
+  expect_false("Std_Coefficient" %in% names(as.data.frame(out)))
+  expect_s3_class(
+    suppressWarnings(report_text(model, include_effectsize = FALSE)),
+    "report_text"
+  )
+  expect_s3_class(
+    suppressWarnings(report_statistics(model, include_effectsize = FALSE)),
+    "report_statistics"
+  )
+  expect_s3_class(
+    suppressWarnings(report_info(model, compute_effectsize = FALSE)),
+    "report_info"
+  )
+})

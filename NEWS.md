@@ -132,6 +132,8 @@
   terms such as `factor(cyl)` to their parameters, so they are no longer printed
   in separate rows without a parameter name (#4).
 
+* `report()` with `include_effectsize = FALSE` no longer computes standardized parameters in the text, statistics and info. Models whose standardization fails, such as `lm(iris$Sepal.Length ~ iris$Petal.Length)`, can be reported with this argument (#379).
+
 * `report()` keeps `OR`, `RR`, and `IRR` labels when the parameter table's
   `Component` column is entirely `NA` (#182).
 
