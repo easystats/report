@@ -152,8 +152,8 @@ format.report_table <- function(x, ...) {
 #' @export
 print.report_table <- function(
   x,
-  style = getOption("report_table_style", "default"),
-  ...
+  ...,
+  style = getOption("report_table_style", "default")
 ) {
   style <- match.arg(style, c("default", "apa"))
 

@@ -150,3 +150,22 @@ test_that("print.report_table accepts explicit captions and footers", {
   expect_true(any(grepl("Custom footer", footer, fixed = TRUE)))
   expect_false(any(grepl("One Sample t-test|Alternative hypothesis", no_caption_footer)))
 })
+
+test_that("print.report_table forwards unnamed formatting arguments", {
+  table <- report_table(lm(Sepal.Length ~ Petal.Length, data = iris))
+  positional <- capture.output(print(
+    table, FALSE, sep = " | ", header = "-", cross = NULL, empty_line = NULL, digits = 2
+  ))
+  named <- capture.output(print(
+    table,
+    pretty_names = FALSE,
+    protect_integers = FALSE,
+    sep = " | ",
+    header = "-",
+    cross = NULL,
+    empty_line = NULL,
+    digits = 2
+  ))
+
+  expect_identical(positional, named)
+})

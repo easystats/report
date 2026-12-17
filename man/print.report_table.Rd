@@ -4,7 +4,7 @@
 \alias{print.report_table}
 \title{Print report tables}
 \usage{
-\method{print}{report_table}(x, style = getOption("report_table_style", "default"), ...)
+\method{print}{report_table}(x, ..., style = getOption("report_table_style", "default"))
 }
 \arguments{
 \item{x}{An object of class \code{report_table}.}
