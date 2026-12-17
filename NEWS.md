@@ -124,6 +124,10 @@
   `mantelhaen.test()` results now stops with an error naming the unsupported
   test instead of failing with "object 'out' not found".
 
+* `report()` for `chisq.test()` results names the data when a table dimension
+  has no name, omits empty labels for expected counts, and removes the line
+  break that simulated p-values add to the test name.
+
 * `report()` for `BFBayesFactor` objects with linear models, such as
   `BayesFactor::lmBF()` and `anovaBF()`, no longer fails with the error `the
   condition has length > 1`. `report()` reports the model comparison (#410).
