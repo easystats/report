@@ -132,6 +132,11 @@
   terms such as `factor(cyl)` to their parameters, so they are no longer printed
   in separate rows without a parameter name (#4).
 
+* `report_table()` adds `n_Obs` for one-sample, paired and equal-variance
+  two-sample t-tests, Pearson correlation tests, and chi-squared tests. The
+  count follows from the test result. Chi-squared tables also carry the
+  original `"observed"` and `"expected"` counts as attributes (#365).
+
 * `report()` keeps `OR`, `RR`, and `IRR` labels when the parameter table's
   `Component` column is entirely `NA` (#182).
 

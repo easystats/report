@@ -3,6 +3,16 @@
 #' Create reports for `htest` objects (`t.test()`, `cor.test()`,
 #' etc.).
 #'
+#' @details
+#' `report_table()` adds an `n_Obs` column with the number of observations
+#' for one-sample, paired and equal-variance two-sample t-tests, Pearson
+#' correlation tests, and chi-squared tests. The count follows from the test
+#' result and excludes observations omitted by the test. Paired tests count
+#' pairs. The column is omitted for other tests.
+#'
+#' For chi-squared tests, `report_table()` stores the original observed and
+#' expected counts in the `"observed"` and `"expected"` attributes.
+#'
 #' @param x Object of class `htest`.
 #' @param table Provide the output of  `report_table()` to avoid its
 #'   re-computation.
@@ -251,7 +261,42 @@ report_table.htest <- function(x, ...) {
     out <- list(table_full = table_full, table = NULL)
   }
 
-  as.report_table(out$table_full, summary = out$table, effsize = effsize)
+  observed <- expected <- NULL
+  if (model_info$is_chi2test) {
+    observed <- x[["observed"]]
+    expected <- x[["expected"]]
+  }
+  n_obs <- if (is.numeric(observed)) as.numeric(sum(observed)) else .htest_n_obs(x)
+  if (!is.na(n_obs)) {
+    out$table_full$n_Obs <- n_obs
+    if (!is.null(out$table)) {
+      out$table$n_Obs <- n_obs
+    }
+  }
+
+  as.report_table(
+    out$table_full,
+    summary = out$table,
+    effsize = effsize,
+    observed = observed,
+    expected = expected
+  )
+}
+
+# The degrees of freedom determine sample size only for these test methods.
+.htest_n_obs <- function(x) {
+  if (!"df" %in% names(x$parameter)) {
+    return(NA_real_)
+  }
+  degrees <- x$parameter[["df"]]
+  switch(
+    trimws(x$method),
+    "One Sample t-test" = degrees + 1,
+    "Paired t-test" = degrees + 1,
+    "Two Sample t-test" = degrees + 2,
+    "Pearson's product-moment correlation" = degrees + 2,
+    NA_real_
+  )
 }
 
 
