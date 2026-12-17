@@ -79,6 +79,7 @@ Suggests:
     lavaan,
     lme4,
     lmerTest,
+    mgcv,
     loo,
     nlme,
     ordinal,
