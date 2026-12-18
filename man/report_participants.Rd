@@ -17,6 +17,7 @@ report_participants(
   spell_n = FALSE,
   digits = 1,
   threshold = 10,
+  range_style = "brackets",
   group = NULL,
   ...
 )
@@ -55,6 +56,11 @@ instead of \code{"3 participants"}).}
 
 \item{threshold}{Percentage after which to combine, e.g., countries (default is 10\%,
 so countries that represent less than 10\% will be combined in the "other" category).}
+
+\item{range_style}{Format of the range of numeric variables, either \code{"brackets"}
+(\verb{range: [8, 54]}, the default) or \code{"dash"} (\code{range: 8-54} with an en dash instead of the hyphen
+and without spaces). Used by \code{report()} for numeric vectors and by
+\code{\link[=report_participants]{report_participants()}}.}
 
 \item{group}{Deprecated. Use \code{by} instead.}
 
