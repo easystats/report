@@ -58,12 +58,14 @@ ivreg
 lmerTest
 participants’
 pre
+preprocessor
 randomised
 rstanarm
 sIgnificance
 setosa
 sphericity
 suboptimal
+tidymodels
 tidyverse
 unarchive
 versicolor
