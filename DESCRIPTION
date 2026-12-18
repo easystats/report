@@ -112,6 +112,7 @@ Collate:
     'format_citation.R'
     'format_formula.R'
     'format_model.R'
+    'knit_print.R'
     'reexports.R'
     'report-package.R'
     'report.BFBayesFactor.R'

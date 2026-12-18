@@ -113,6 +113,10 @@
 * `report()` now includes the instruments in the formula it prints for `ivreg`
   models (#281).
 
+* The text objects of the package, e.g. from `report()` and `report_text()`,
+  have `knit_print()` methods. In R Markdown and Quarto documents, they
+  render as Markdown without the chunk option `results = "asis"` (#17).
+
 ## Bug fixes
 
 * `report()` and `format_model()` describe `coxph` models as Cox proportional

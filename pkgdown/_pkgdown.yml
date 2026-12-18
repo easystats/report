@@ -71,6 +71,7 @@ reference:
           - format_citation
           - format_formula
           - format_model
+          - knit_print.report
           - as.report_text
           - report
           - report.default
