@@ -107,6 +107,36 @@ test_that("report.aov", {
   )
 })
 
+test_that("report.aov takes effect sizes from parameters and supports es_type (#108)", {
+  model <- aov(Sepal.Length ~ Species * Petal.Width, data = iris)
+  es <- effectsize::omega_squared(model, partial = FALSE)
+  r <- report(model, es_type = "omega", partial = FALSE)
+  tab <- as.data.frame(r)
+  expect_equal(tab$Omega2[1:3], es$Omega2, tolerance = 1e-6)
+  expect_match(as.character(r), "Omega2 =", fixed = TRUE)
+  expect_no_match(as.character(r), "Epsilon2", fixed = TRUE)
+  expect_match(
+    as.character(report(model, es_type = "epsilon")),
+    "Epsilon2 (partial) =",
+    fixed = TRUE
+  )
+  # legacy `type` selects the effect size and is not passed on twice
+  expect_match(
+    as.character(report(model, type = "omega", partial = FALSE)),
+    "Omega2 =",
+    fixed = TRUE
+  )
+  model_strata <- aov(yield ~ N * P + Error(block), npk)
+  expect_match(
+    as.character(report(model_strata, type = "omega")),
+    "Omega2",
+    fixed = TRUE
+  )
+  # default output is unchanged
+  expect_match(as.character(report(model)), "Eta2 (partial) =", fixed = TRUE)
+})
+
+
 test_that("report.afex_aov", {
   skip_if_not_installed("afex")
   skip_on_cran()
@@ -166,7 +196,7 @@ test_that("report.aov reports denominator df for lmerTest anova", {
     "F(1, 17.00) = 45.85",
     fixed = TRUE
   )
-)}
+})
 
 test_that("report.art", {
   skip_if_not_installed("ARTool")
