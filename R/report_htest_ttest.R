@@ -3,10 +3,7 @@
 .report_parameters_ttest <- function(table, stats, effsize, ...) {
   text_full <- paste0(
     effectsize::interpret_direction(attributes(stats)$estimate),
-    ", statistically ",
-    effectsize::interpret_p(table$p, rules = "default"),
-    ", and ",
-    attributes(effsize)$interpretation,
+    .sig_and(table$p, attributes(effsize)$interpretation, ", ", " and "),
     " (",
     stats,
     ")"
@@ -14,10 +11,7 @@
 
   text_short <- paste0(
     effectsize::interpret_direction(attributes(stats)$estimate),
-    ", statistically ",
-    effectsize::interpret_p(table$p, rules = "default"),
-    ", and ",
-    attributes(effsize)$interpretation,
+    .sig_and(table$p, attributes(effsize)$interpretation, ", ", " and "),
     " (",
     summary(stats),
     ")"

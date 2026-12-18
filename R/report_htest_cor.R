@@ -3,10 +3,7 @@
 .report_parameters_correlation <- function(table, stats, ...) {
   text_full <- paste0(
     effectsize::interpret_direction(attributes(stats)$estimate),
-    ", statistically ",
-    effectsize::interpret_p(table$p, rules = "default"),
-    ", and ",
-    effectsize::interpret_r(attributes(stats)$estimate, ...),
+    .sig_and(table$p, effectsize::interpret_r(attributes(stats)$estimate, ...), ", ", " and "),
     " (",
     stats,
     ")"

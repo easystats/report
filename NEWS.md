@@ -2,6 +2,12 @@
 
 ## New supported model classes
 
+New features
+
+* `options(report_interpret_p = FALSE)` removes the wording "statistically significant" and "statistically non-significant" from the texts of linear models, ANOVAs, `htest` objects, R2 sentences and `lavaan` models. The p-values stay in the statistics. The default output is unchanged (#73).
+
+Bug fixes
+
 * `report()` and the other `report_*()` functions support cumulative link
   models from `ordinal::clm()` and `ordinal::clmm()` (#267).
 
