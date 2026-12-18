@@ -86,6 +86,12 @@ report_effectsize.lm <- function(x, effectsize_method = "refit", ...) {
     ...
   ))
   effect_table <- .match_effectsize_names(effect_table, x)
+  standardization_method <- attr(effect_table, "std_method", exact = TRUE)
+  if (is.null(standardization_method)) {
+    standardization_method <- if (is.null(effectsize_method)) "refit" else effectsize_method
+  }
+  standardization_method <- tolower(standardization_method)
+  attr(effect_table, "std_method") <- standardization_method
   method <- .text_standardize(effect_table)
   estimate <- names(effect_table)[effectsize::is_effectsize_name(names(
     effect_table
@@ -132,6 +138,29 @@ report_effectsize.lm <- function(x, effectsize_method = "refit", ...) {
     start_col <- 3L
   }
 
+  # standard errors of the standardized coefficients (not available for all
+  # models and methods, e.g., Bayesian models)
+  std_se <- .std_coefficient_se(effect_table, estimate, standardization_method)
+  if (
+    !is.null(std_se) &&
+      any(rows) &&
+      !identical(standardization_method, "refit")
+  ) {
+    # Non-refit standardization rescales coefficients on the link scale.
+    # Apply the derivative of exp() to the standardized link-scale SE.
+    link_args <- c(list(x, method = effectsize_method), list(...))
+    link_args$exponentiate <- FALSE
+    link_args["ci"] <- list(NULL)
+    link_table <- suppressWarnings(do.call(effectsize::effectsize, link_args))
+    link_se <- .std_coefficient_se(link_table, "Std_Coefficient", standardization_method)
+    same_rows <- identical(as.list(effect_table)[merge_by], as.list(link_table)[merge_by])
+    std_se[rows] <- if (!is.null(link_se) && same_rows) {
+      link_se[rows] * effect_table[[estimate]][rows]
+    } else {
+      NA_real_
+    }
+  }
+
   effect_table <- as.data.frame(effect_table)[c(
     merge_by,
     estimate,
@@ -142,6 +171,17 @@ report_effectsize.lm <- function(x, effectsize_method = "refit", ...) {
     paste0(estimate, "_CI_low"),
     paste0(estimate, "_CI_high")
   )
+  if (!is.null(std_se)) {
+    se_name <- paste0(estimate, "_SE")
+    effect_table[[se_name]] <- std_se
+    # place the SE next to the estimate, as in `parameters::model_parameters()`
+    effect_table <- effect_table[c(
+      merge_by,
+      estimate,
+      se_name,
+      paste0(estimate, c("_CI_low", "_CI_high"))
+    )]
+  }
 
   rules <- .text_effectsize(attr(attr(interpret, "rules"), "rule_name"))
   parameters <- paste0(interpretation, " (", statistics, ")")
@@ -213,7 +253,7 @@ report_table.lm <- function(x, include_effectsize = TRUE, ...) {
   table_full <- datawizard::data_remove(params, "SE")
   params_table <- datawizard::data_remove(
     table_full,
-    select = "(_CI_low|_CI_high)$",
+    select = "(_CI_low|_CI_high|_SE)$",
     regex = TRUE,
     verbose = FALSE
   )
@@ -814,6 +854,27 @@ report_info.lm <- function(
   }
 
   insight::find_predictors(x, effects = "fixed", flatten = TRUE)
+}
+
+# Standard errors of standardized coefficients, as attached by
+# `effectsize::standardize_parameters()`. Returns `NULL` if unavailable.
+.std_coefficient_se <- function(effect_table, estimate, standardization_method) {
+  se <- attr(effect_table, "standard_error")
+  if (is.data.frame(se)) {
+    se <- se$SE
+  }
+  if (!is.numeric(se) || length(se) != nrow(effect_table)) {
+    return(NULL)
+  }
+  se <- as.vector(se)
+  # Non-refit standardization can return a zero placeholder for the intercept.
+  if (!identical(standardization_method, "refit")) {
+    coefs <- effect_table[[estimate]]
+    term_names <- effect_table$Parameter
+    intercept <- !is.na(term_names) & term_names == "(Intercept)"
+    se[intercept & !is.na(se) & se == 0 & coefs == 0] <- NA_real_
+  }
+  se
 }
 
 .skip_intercept_only_refit <- function(x, effectsize_method = "refit", ...) {
