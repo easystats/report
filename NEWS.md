@@ -2,6 +2,12 @@
 
 ## New supported model classes
 
+New features
+
+* `report()` accepts a list of supported objects, such as the result of `lapply()` over several tests, and returns the report of each element (#295).
+
+Bug fixes
+
 * `report()` and the other `report_*()` functions support cumulative link
   models from `ordinal::clm()` and `ordinal::clmm()` (#267).
 
