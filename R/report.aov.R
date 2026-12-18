@@ -4,6 +4,12 @@
 #'
 #' @param x Object of class `aov`, `anova` or `aovlist`.
 #' @param include_intercept	Set to `TRUE` to include the intercept (relevant for type-3 ANOVA tables).
+#' @param es_type Effect size to report: `"eta"` (default), `"omega"` or
+#'   `"epsilon"`. The effect sizes are obtained from
+#'   [parameters::model_parameters()]. Further arguments of
+#'   [parameters::model_parameters()] such as `partial`, `generalized` and `ci`
+#'   are passed on. Effect sizes of `aovlist` objects are computed with
+#'   [effectsize::effectsize()].
 #' @param include_contrasts Set to `TRUE` to name the contrast coding of the
 #'   factors in the model description, e.g., `contrasts: Species = contr.sum`.
 #'   Only available for `aov` and `aovlist` objects, which store the contrasts.
@@ -21,6 +27,9 @@
 #' summary(r)
 #' as.data.frame(r)
 #' summary(as.data.frame(r))
+#'
+#' # Omega squared instead of eta squared
+#' report(model, es_type = "omega", partial = FALSE)
 #' @return An object of class [report()].
 #' @export
 report.aov <- function(x, include_contrasts = FALSE, ...) {
@@ -36,7 +45,15 @@ report.aov <- function(x, include_contrasts = FALSE, ...) {
 }
 
 #' @export
-report.anova <- report.aov
+report.anova <- function(x, ...) {
+  if (.anova_kind(x) == "aov") {
+    return(report.aov(x, ...))
+  }
+  results_table <- report_table(x, ...)
+  result_text <- report_text(x, table = results_table, ...)
+
+  as.report(result_text, table = results_table, ...)
+}
 
 #' @export
 report.aovlist <- report.aov
@@ -47,18 +64,23 @@ report.aovlist <- report.aov
 #' @rdname report.aov
 #' @inheritParams report.lm
 #' @export
-report_effectsize.aov <- function(x, include_intercept = FALSE, ...) {
-  results_table <- suppressMessages(effectsize::effectsize(
+report_effectsize.aov <- function(
+  x,
+  include_intercept = FALSE,
+  es_type = NULL,
+  ...
+) {
+  results_table <- .effectsize_table_aov(
     x,
     include_intercept = include_intercept,
+    es_type = es_type,
     ...
-  ))
+  )
   estimate <- names(results_table)[effectsize::is_effectsize_name(names(
     results_table
   ))]
 
-  interpret <- switch(
-    estimate,
+  interpret <- switch(estimate,
     Eta2_partial = effectsize::interpret_eta_squared(
       results_table[[estimate]],
       ...
@@ -84,8 +106,7 @@ report_effectsize.aov <- function(x, include_intercept = FALSE, ...) {
 
   interpretation <- interpret
 
-  main <- switch(
-    estimate,
+  main <- switch(estimate,
     Eta2_partial = paste0(
       "Eta2 (partial) = ",
       insight::format_value(results_table[[estimate]])
@@ -96,7 +117,7 @@ report_effectsize.aov <- function(x, include_intercept = FALSE, ...) {
       insight::format_value(results_table[[estimate]])
     ),
     Omega2 = paste0(
-      "Epsilon2 = ",
+      "Omega2 = ",
       insight::format_value(results_table[[estimate]])
     ),
     Epsilon2_partial = paste0(
@@ -142,6 +163,72 @@ report_effectsize.aov <- function(x, include_intercept = FALSE, ...) {
   )
 }
 
+# Legacy usage: `type = "eta"/"omega"/"epsilon"` selects the effect size. For
+# `parameters::model_parameters()`, `type` refers to the type of sums of
+# squares, so the legacy values are removed from the arguments.
+.remove_legacy_es_type <- function(dots) {
+  if (isTRUE(dots$type %in% c("eta", "omega", "epsilon"))) {
+    dots$type <- NULL
+  }
+  dots
+}
+
+# Effect sizes are obtained from `parameters::model_parameters()`, which
+# computes them with the effectsize package. Returns a table with the columns
+# Parameter, the effect size, CI, CI_low and CI_high.
+.effectsize_table_aov <- function(
+  x,
+  include_intercept = FALSE,
+  es_type = NULL,
+  ...
+) {
+  dots <- list(...)
+  # `type` selects the effect size in effectsize::effectsize()
+  if (is.null(es_type) && isTRUE(dots$type %in% c("eta", "omega", "epsilon"))) {
+    es_type <- dots$type
+  }
+  es_type <- if (is.null(es_type)) "eta" else match.arg(
+    es_type,
+    c("eta", "omega", "epsilon")
+  )
+  # `type` was consumed above and must not be passed twice
+  dots <- .remove_legacy_es_type(dots)
+  # parameters does not support effect sizes for the strata of aovlist objects
+  if (inherits(x, "aovlist")) {
+    return(suppressMessages(do.call(
+      effectsize::effectsize,
+      c(
+        list(x, include_intercept = include_intercept, type = es_type),
+        dots
+      )
+    )))
+  }
+
+  mp_args <- c(
+    list(
+      x,
+      es_type = es_type,
+      ci = if (is.null(dots$ci)) 0.95 else dots$ci,
+      include_intercept = include_intercept,
+      verbose = FALSE
+    ),
+    dots[intersect(names(dots), c("partial", "generalized", "alternative"))]
+  )
+  params <- suppressMessages(do.call(parameters::model_parameters, mp_args))
+  estimate <- names(params)[effectsize::is_effectsize_name(names(params))]
+  ci_low <- grep("_CI_low$", names(params), value = TRUE)
+  ci_high <- grep("_CI_high$", names(params), value = TRUE)
+  out <- data.frame(
+    Parameter = params$Parameter,
+    params[[estimate]],
+    CI = attr(params, "ci"),
+    CI_low = params[[ci_low]],
+    CI_high = params[[ci_high]]
+  )
+  names(out)[2] <- estimate
+  out[!is.na(out[[estimate]]), , drop = FALSE]
+}
+
 #' @export
 report_effectsize.anova <- report_effectsize.aov
 
@@ -152,7 +239,12 @@ report_effectsize.aovlist <- report_effectsize.aov
 
 #' @rdname report.aov
 #' @export
-report_table.aov <- function(x, include_intercept = FALSE, ...) {
+report_table.aov <- function(
+  x,
+  include_intercept = FALSE,
+  es_type = NULL,
+  ...
+) {
   # ARTool::anova.art() stores the term names in `Term` (row names are
   # numbers for models with Error() terms) and the residual degrees of
   # freedom in `Df.res`. A term is listed more than once when it is tested
@@ -181,9 +273,17 @@ report_table.aov <- function(x, include_intercept = FALSE, ...) {
     rownames(x) <- make.unique(term_names)
   }
 
-  effsize <- report_effectsize(x, include_intercept = include_intercept, ...)
+  effsize <- report_effectsize(
+    x,
+    include_intercept = include_intercept,
+    es_type = es_type,
+    ...
+  )
   effsize_table <- attributes(effsize)$table
-  params <- parameters::model_parameters(x, ...)
+  params <- do.call(
+    parameters::model_parameters,
+    c(list(x), .remove_legacy_es_type(list(...)))
+  )
 
   if (inherits(x, "anova.art") && !"df_error" %in% names(params)) {
     params$df_error <- x[["Df.res"]][match(params$Parameter, rownames(x))]
@@ -231,7 +331,13 @@ report_table.aov <- function(x, include_intercept = FALSE, ...) {
 }
 
 #' @export
-report_table.anova <- report_table.aov
+report_table.anova <- function(x, ...) {
+  if (.anova_kind(x) == "aov") {
+    return(report_table.aov(x, ...))
+  }
+  table_full <- .anova_model_table(x)
+  as.report_table(table_full, summary = table_full)
+}
 
 #' @export
 report_table.aovlist <- report_table.aov
@@ -508,7 +614,215 @@ report_text.aov <- function(x, table = NULL, include_contrasts = FALSE, ...) {
 }
 
 #' @export
-report_text.anova <- report_text.aov
+report_text.anova <- function(x, table = NULL, ...) {
+  kind <- .anova_kind(x)
+  if (kind == "aov") {
+    return(report_text.aov(x, table = table, ...))
+  }
+  .anova_model_text(x, kind, table = table)
+}
 
 #' @export
 report_text.aovlist <- report_text.aov
+
+
+# anova() tables of model comparisons, analyses of deviance and mixed models -
+
+# Type of an `anova` object. Tables from `aov()` and `anova(<lm>)` are
+# handled by the aov methods.
+.anova_kind <- function(x) {
+  nms <- names(x)
+  heading <- paste(attr(x, "heading"), collapse = " ")
+  # car::leveneTest()
+  if (grepl("Levene's Test", heading, fixed = TRUE)) {
+    return("levene")
+  }
+  if (any(c("Res.Df", "Resid. Df") %in% nms)) {
+    if (grepl("Model 1:", heading, fixed = TRUE)) {
+      return("comparison")
+    }
+    return("sequential")
+  }
+  if ("F value" %in% nms && any(c("npar", "NumDF") %in% nms)) {
+    return("mixed")
+  }
+  "aov"
+}
+
+# One row per tested term or model, with the test statistic and its
+# degrees of freedom as stored in the anova table.
+.anova_model_table <- function(x) {
+  kind <- .anova_kind(x)
+  nms <- names(x)
+  resid_df_col <- if ("Res.Df" %in% nms) "Res.Df" else "Resid. Df"
+  # p-value column matching the test: F tests first, then chi-squared tests
+  p_col <- grep("^Pr[(]>", nms, value = TRUE)
+  p_col <- c(intersect(c("Pr(>F)", "Pr(>Chi)"), p_col), p_col)[1L]
+  p <- if (is.na(p_col)) rep(NA_real_, nrow(x)) else x[[p_col]]
+
+  if (kind == "levene") {
+    # first row is the test, second row the residual df
+    return(data.frame(
+      Parameter = trimws(row.names(x)[1L]),
+      df = x$Df[1L],
+      df_error = x$Df[2L],
+      Statistic = "F",
+      Value = x[["F value"]][1L],
+      p = p[1L],
+      stringsAsFactors = FALSE
+    ))
+  }
+
+  if (kind == "mixed") {
+    out <- data.frame(
+      Parameter = row.names(x),
+      df = if ("NumDF" %in% nms) x$NumDF else x$npar,
+      df_error = if ("DenDF" %in% nms) x$DenDF else NA_real_,
+      Statistic = "F",
+      Value = x[["F value"]],
+      p = p,
+      stringsAsFactors = FALSE
+    )
+    return(out)
+  }
+
+  dof <- x$Df
+  keep <- !is.na(dof)
+  if (kind == "comparison") {
+    label <- paste("Model", seq_len(nrow(x)))
+  } else {
+    label <- row.names(x)
+  }
+  # The denominator of F tests is the residual df of the largest model
+  df_error <- min(x[[resid_df_col]], na.rm = TRUE)
+
+  if ("F" %in% nms) {
+    stat <- "F"
+    value <- x$F
+    if ("Pr(>F)" %in% nms) p <- x[["Pr(>F)"]]
+  } else if ("Rao" %in% nms) {
+    stat <- "Rao"
+    value <- x$Rao
+    if ("Pr(>Chi)" %in% nms) p <- x[["Pr(>Chi)"]]
+    df_error <- NA_real_
+  } else if ("Pr(>Chi)" %in% nms) {
+    stat <- "Chi2"
+    p <- x[["Pr(>Chi)"]]
+    # Deviance if it reproduces the p-value (known dispersion), otherwise
+    # the statistic implied by the p-value (e.g. glm with estimated dispersion)
+    value <- stats::qchisq(p, dof, lower.tail = FALSE)
+    dev_col <- intersect("Deviance", nms)
+    if (length(dev_col)) {
+      p_dev <- stats::pchisq(x$Deviance, dof, lower.tail = FALSE)
+      same <- !is.na(p) & !is.na(p_dev) & abs(p_dev - p) <= 1e-6 * pmax(p, 1e-300)
+      value[same] <- x$Deviance[same]
+    }
+    # lm comparisons: anova() divides the sums of squares by the residual
+    # variance of the largest model, so the statistic is exact
+    if (all(c("Sum of Sq", "RSS") %in% nms)) {
+      big <- which.min(x[[resid_df_col]])
+      value <- x[["Sum of Sq"]] / (x$RSS[big] / x[[resid_df_col]][big])
+    }
+    df_error <- NA_real_
+  } else {
+    stat <- NA_character_
+    value <- rep(NA_real_, nrow(x))
+    df_error <- NA_real_
+  }
+
+  data.frame(
+    Parameter = label[keep],
+    df = dof[keep],
+    df_error = df_error,
+    Statistic = stat,
+    Value = value[keep],
+    p = p[keep],
+    stringsAsFactors = FALSE
+  )
+}
+
+.anova_model_text <- function(x, kind, table = NULL) {
+  # reuse the table of `report()`, if available
+  needed <- c("Parameter", "df", "df_error", "Statistic", "Value", "p")
+  if (inherits(table, "report_table") && all(needed %in% names(table))) {
+    tab <- as.data.frame(table)
+  } else {
+    tab <- .anova_model_table(x)
+  }
+  stat_text <- vapply(
+    seq_len(nrow(tab)),
+    function(i) {
+      dof <- insight::format_value(tab$df[i], protect_integers = TRUE)
+      p <- if (is.na(tab$p[i])) NULL else insight::format_p(tab$p[i], stars = FALSE)
+      if (is.na(tab$Statistic[i])) {
+        stats_i <- paste0("df = ", dof)
+      } else if (tab$Statistic[i] == "F" && !is.na(tab$df_error[i])) {
+        stats_i <- paste0(
+          "F(", dof, ", ", insight::format_value(tab$df_error[i], protect_integers = TRUE),
+          ") = ", insight::format_value(tab$Value[i])
+        )
+      } else if (tab$Statistic[i] == "F") {
+        stats_i <- paste0(
+          "F = ", insight::format_value(tab$Value[i]),
+          ", numerator df = ", dof
+        )
+      } else {
+        stats_i <- paste0(
+          if (tab$Statistic[i] == "Rao") "Rao score" else "chi2",
+          "(", dof, ") = ", insight::format_value(tab$Value[i])
+        )
+      }
+      toString(c(stats_i, p))
+    },
+    character(1L)
+  )
+
+  signif_text <- ifelse(
+    is.na(tab$p),
+    "",
+    paste0(" is statistically ", effectsize::interpret_p(tab$p))
+  )
+
+  if (kind == "levene") {
+    center <- regmatches(
+      attr(x, "heading"),
+      regexpr("center = [^)]+", attr(x, "heading"))
+    )
+    center <- if (length(center)) paste0(" (", center[1L], ")") else ""
+    text_full <- paste0(
+      "Levene's test for homogeneity of variance",
+      center,
+      signif_text,
+      " (",
+      stat_text,
+      ")."
+    )
+    return(as.report_text(text_full, summary = text_full))
+  }
+
+  if (kind == "comparison") {
+    # row 1 of the table is the reference model and has no test
+    subject <- paste0(
+      "The difference between ", tab$Parameter, " and the previous model"
+    )
+    model <- "model comparison"
+  } else if (kind == "sequential") {
+    subject <- paste0("The effect of ", tab$Parameter, " (added sequentially)")
+    model <- "analysis of deviance"
+  } else {
+    subject <- paste0("The effect of ", tab$Parameter)
+    model <- "ANOVA of the mixed model"
+  }
+
+  items <- paste0("  - ", subject, signif_text, " (", stat_text, ")")
+  if (kind == "mixed" && anyNA(tab$df_error)) {
+    note <- paste0(
+      "\n\nDenominator degrees of freedom and p-values are not available ",
+      "for this table. Fit the model with the lmerTest package to obtain them."
+    )
+  } else {
+    note <- ""
+  }
+  text_full <- paste0("The ", model, " suggests that:\n\n", paste(items, collapse = "\n"), note)
+  as.report_text(text_full, summary = text_full)
+}
