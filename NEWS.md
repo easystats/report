@@ -2,6 +2,12 @@
 
 ## New supported model classes
 
+New features
+
+* `report()`, `report_table()` and `report_text()` support `mira` objects from `mice::with.mids()`, which hold models fitted to multiply imputed data. The estimates are pooled with Rubin's rules (#494).
+
+Bug fixes
+
 * `report()` and the other `report_*()` functions support cumulative link
   models from `ordinal::clm()` and `ordinal::clmm()` (#267).
 
