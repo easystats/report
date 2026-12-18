@@ -2,6 +2,12 @@
 
 ## New supported model classes
 
+New features
+
+* New `report_modification_indices()` reports the modification indices of `lavaan` models above a threshold (#31).
+
+Bug fixes
+
 * `report()` and the other `report_*()` functions support cumulative link
   models from `ordinal::clm()` and `ordinal::clmm()` (#267).
 
