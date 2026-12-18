@@ -200,6 +200,15 @@
   parameter and support bulk effective sample size columns.
 
 * Fixed duplicated report text for data frames grouped by multiple variables.
+New features
+
+* `report()` supports `betareg` models and labels their pseudo R2 as Ferrari's R2. `report()` and `format_model()` describe beta regression models, including `glmmTMB` models with a beta family, as beta models instead of logistic models (#386).
+
+* `report()` names the type of sums of squares in ANOVA reports, for example "The Type III ANOVA suggests that:", using the type returned by `parameters::model_parameters()` (#159).
+
+* The print method of `report_table()` objects has new arguments `format` (`"text"`, `"markdown"`, `"html"`, `"latex"`) and `layout` (`"horizontal"`, `"vertical"`). New `print_md()`, `print_html()` and `knit_print()` methods return the table as Markdown, HTML or in the format of the R Markdown or Quarto document. Previously, `print(x, format = "markdown")` printed the table on one line and `format = "html"` failed (#101).
+
+* `report()` supports `TukeyHSD()` results, including mean differences, simultaneous confidence intervals, and Tukey-adjusted p-values (#259).
 
 # report 0.6.4
 

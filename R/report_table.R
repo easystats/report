@@ -132,17 +132,18 @@ format.report_table <- function(x, ...) {
 
 
 #' @export
-print.report_table <- function(x, ...) {
-  # try to guess appropriate caption and footer
-  caption <- .report_table_caption(x)
-  footer <- .report_table_footer(x)
-
-  cat(insight::export_table(
-    format(x, ...),
-    caption = caption,
-    footer = footer,
-    ...
-  ))
+print.report_table <- function(x, format = "text", layout = "horizontal", ...) {
+  format <- match.arg(format, c("text", "markdown", "html", "latex"))
+  out <- .report_table_export(x, format = format, layout = layout, ...)
+  if (format == "text") {
+    cat(out)
+  } else if (format == "markdown") {
+    cat(out, sep = "\n")
+    cat("\n")
+  } else {
+    cat(tinytable::save_tt(out, format), "\n", sep = "")
+  }
+  invisible(x)
 }
 
 
