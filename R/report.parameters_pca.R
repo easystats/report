@@ -102,11 +102,15 @@ report_text.princomp <- report_text.parameters_pca
   if (inherits(x, c("prcomp", "princomp"))) {
     sdev <- unname(x$sdev)
     vectors <- unclass(if (inherits(x, "prcomp")) x$rotation else x$loadings)
+    variable_names <- rownames(vectors)
+    if (is.null(variable_names)) {
+      variable_names <- paste("Var", seq_len(nrow(vectors)))
+    }
     n_comp <- ncol(vectors)
     comp_names <- paste0("PC", seq_len(n_comp))
     lds <- sweep(vectors, 2L, sdev[seq_len(n_comp)], "*")
     lds <- data.frame(
-      Variable = rownames(vectors),
+      Variable = variable_names,
       lds,
       row.names = NULL,
       stringsAsFactors = FALSE

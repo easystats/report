@@ -62,6 +62,26 @@ test_that("PCA reports reuse a supplied table", {
   )
 })
 
+test_that("PCA reports label variables in unnamed matrices", {
+  named <- as.matrix(mtcars[, 1:5])
+  unnamed <- unname(named)
+  fitters <- list(
+    function(x) prcomp(x, scale. = TRUE),
+    function(x) princomp(x, cor = TRUE)
+  )
+
+  for (fit in fitters) {
+    pca <- fit(unnamed)
+    tab <- report_table(pca)
+    named_tab <- report_table(fit(named))
+
+    expect_identical(tab$Variable, c("Var 1", "Var 2", "Var 3", "Var 4", "Var 5"))
+    expect_identical(named_tab$Variable, colnames(named))
+    expect_equal(tab[-1], named_tab[-1], tolerance = 1e-12)
+    expect_match(as.character(report_text(pca)), "Var 1", fixed = TRUE)
+  }
+})
+
 test_that("report parameters_pca", {
   skip_if_not_installed("parameters")
   pca <- parameters::principal_components(mtcars[, 1:5], n = 2)
