@@ -5,6 +5,10 @@
 * `report()` and the other `report_*()` functions support cumulative link
   models from `ordinal::clm()` and `ordinal::clmm()` (#267).
 
+* `report()` for `brmsfit` models documents and exposes the `metrics` argument, which restricts the performance indices (LOO, WAIC, R2) that dominate the run time for large models (#191).
+
+* `report()` now supports `afex_aov` models from the afex package. It reports the ANOVA table stored in the model, which `print()` shows, and names its sphericity correction. ANOVA reports include the denominator degrees of freedom when the table stores them as `df_error`, e.g. for `afex` and `lmerTest` tables (#147, #425).
+
 * `report()` now supports `survival::survfit()` objects. The text reports the
   number of observations, the number of events and the median survival time
   with its confidence interval for the whole sample or each stratum.
