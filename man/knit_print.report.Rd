@@ -2,6 +2,15 @@
 % Please edit documentation in R/knit_print.R
 \name{knit_print.report}
 \alias{knit_print.report}
+\alias{knit_print.report_effectsize}
+\alias{knit_print.report_info}
+\alias{knit_print.report_intercept}
+\alias{knit_print.report_model}
+\alias{knit_print.report_parameters}
+\alias{knit_print.report_performance}
+\alias{knit_print.report_priors}
+\alias{knit_print.report_random}
+\alias{knit_print.report_statistics}
 \alias{knit_print.report_text}
 \title{Print report text in R Markdown and Quarto documents}
 \arguments{
@@ -21,7 +30,7 @@ chunk, the text of \code{report()}, \code{report_text()}, \code{report_parameter
 \code{\link[knitr:asis_output]{knitr::asis_output()}}. Paragraphs are separated by blank lines and
 parameters are list items, so the text renders as formatted text without
 the chunk option \code{results = "asis"}. The console output of these objects is
-unchanged.
+unchanged. Native knitr formats such as \code{.Rnw} use their regular print path.
 }
 \examples{
 \dontshow{if (requireNamespace("knitr", quietly = TRUE)) withAutoprint(\{ # examplesIf}

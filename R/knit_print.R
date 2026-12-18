@@ -8,7 +8,7 @@
 #' [knitr::asis_output()]. Paragraphs are separated by blank lines and
 #' parameters are list items, so the text renders as formatted text without
 #' the chunk option `results = "asis"`. The console output of these objects is
-#' unchanged.
+#' unchanged. Native knitr formats such as `.Rnw` use their regular print path.
 #'
 #' @param x An object returned by `report()` or by one of the functions above.
 #' @param ... Currently ignored.
@@ -19,6 +19,15 @@
 #' r <- report_text(lm(mpg ~ wt, data = mtcars))
 #' knitr::knit_print(r)
 #' @name knit_print.report
+#' @aliases knit_print.report_effectsize
+#' @aliases knit_print.report_info
+#' @aliases knit_print.report_intercept
+#' @aliases knit_print.report_model
+#' @aliases knit_print.report_parameters
+#' @aliases knit_print.report_performance
+#' @aliases knit_print.report_priors
+#' @aliases knit_print.report_random
+#' @aliases knit_print.report_statistics
 #' @aliases knit_print.report_text
 NULL
 
@@ -36,6 +45,10 @@ NULL
 #' @rawNamespace S3method(knitr::knit_print, report_random)
 #' @noRd
 knit_print.report_text <- function(x, ...) {
+  format <- knitr::opts_knit$get("out.format")
+  if (!is.null(format) && !identical(format, "markdown")) {
+    return(NextMethod())
+  }
   knitr::asis_output(.report_markdown(x))
 }
 

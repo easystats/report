@@ -58,10 +58,6 @@
 
 ## Changes
 
-* The text objects of the package, e.g. from `report()` and `report_text()`,
-  have `knit_print()` methods. In R Markdown and Quarto documents, they
-  render as Markdown without the chunk option `results = "asis"` (#17).
-
 * New `print_md()` and `print_html()` methods for the objects returned by
   `report()`, `report_text()`, `report_parameters()` and other text elements.
   They return Markdown or HTML for use in R Markdown and Quarto documents (#91).
@@ -116,6 +112,10 @@
 
 * `report()` now includes the instruments in the formula it prints for `ivreg`
   models (#281).
+
+* The text objects of the package, e.g. from `report()` and `report_text()`,
+  have `knit_print()` methods. In R Markdown and Quarto documents, they
+  render as Markdown without the chunk option `results = "asis"` (#17).
 
 ## Bug fixes
 

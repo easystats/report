@@ -68,10 +68,10 @@ reference:
           Functions for formatting content
       contents:
           - cite_easystats
-          - knit_print.report
           - format_citation
           - format_formula
           - format_model
+          - knit_print.report
           - as.report_text
           - report
           - report.default
