@@ -280,3 +280,19 @@ test_that("report.aov names the sums of squares type", {
     "^Type III ANOVA"
   )
 })
+
+test_that("report.aov names the contrast coding with include_contrasts", {
+  withr::local_options(contrasts = c("contr.sum", "contr.poly"))
+  d <- iris
+  d$Cat1 <- rep(c("A", "B"), length.out = nrow(d))
+  m <- aov(Sepal.Length ~ Species * Cat1, data = d)
+  txt <- as.character(report(m, include_contrasts = TRUE))
+  expect_match(txt, "contrasts: Species = contr.sum, Cat1 = contr.sum", fixed = TRUE)
+  expect_no_match(as.character(report(m)), "contrasts:", fixed = TRUE)
+  m2 <- aov(Sepal.Length ~ Species + Error(Cat1), data = d)
+  expect_match(
+    as.character(report_model(m2, include_contrasts = TRUE)),
+    "contrasts: Species = contr.sum",
+    fixed = TRUE
+  )
+})

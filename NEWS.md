@@ -113,6 +113,11 @@
 * `report()` now includes the instruments in the formula it prints for `ivreg`
   models (#281).
 
+* `report()` of `aov` and `aovlist` models gains the argument
+  `include_contrasts`. With `include_contrasts = TRUE`, the model description
+  names the contrast coding of the factors. The default keeps the text unchanged
+  (#159).
+
 ## Bug fixes
 
 * `report()` and `format_model()` describe `coxph` models as Cox proportional
