@@ -31,15 +31,17 @@
 #' report(pca)
 #'
 #' \donttest{
-#' pca <- parameters::principal_components(
-#'   mtcars[, 1:5],
-#'   n = 2,
-#'   rotation = "varimax"
-#' )
-#' r <- report(pca)
-#' r
-#' summary(r)
-#' as.data.frame(r)
+#' if (requireNamespace("psych", quietly = TRUE)) {
+#'   pca <- parameters::principal_components(
+#'     mtcars[, 1:5],
+#'     n = 2,
+#'     rotation = "varimax"
+#'   )
+#'   r <- report(pca)
+#'   r
+#'   summary(r)
+#'   as.data.frame(r)
+#' }
 #' }
 #' @export
 report.parameters_pca <- function(x, ..., table = NULL) {
