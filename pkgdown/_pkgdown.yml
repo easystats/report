@@ -87,7 +87,9 @@ reference:
       desc: |
           Helper functions for reporting of statistical objects
       contents:
+          - report.afex_aov
           - report.aov
+          - report.art
           - report.bayesfactor_models
           - report.brmsfit
           - report.compare_performance
@@ -95,7 +97,9 @@ reference:
           - report.easycorrelation
           - report.lavaan
           - report.lm
+          - report.mediate
           - report.stanreg
+          - report.survfit
           - report.test_performance
           - report.TukeyHSD
           - report.estimate_contrasts

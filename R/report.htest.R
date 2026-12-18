@@ -12,6 +12,15 @@
 #'
 #' @inherit report return seealso
 #'
+#' @section Effect sizes of tests with a formula:
+#' Effect sizes of t-tests are computed from the data of the test. If the data
+#' cannot be retrieved, for example for a test with a formula that is called
+#' inside a function, *effectsize* returns an approximate effect size that is
+#' computed from the test statistic. *report* then adds `(approximate)` to the
+#' label of the effect size, for example `Cohen's d (approximate) = 2.03`.
+#' To obtain the exact effect size, pass the values instead of a formula, e.g.
+#' `t.test(x, y)`, or provide the data with `report(x, data = data)`.
+#'
 #' @examples
 #' # t-tests
 #' report(t.test(iris$Sepal.Width, iris$Sepal.Length))
@@ -38,6 +47,18 @@ report.htest <- function(x, ...) {
 
 .use_htest_statistics_only <- function(model_info) {
   model_info$family %in% c("shapiro", "bartlett") || isTRUE(model_info$is_ftest)
+}
+
+
+.stop_unsupported_htest <- function(x) {
+  insight::format_error(
+    paste0(
+      "The test `",
+      x$method,
+      "` is not yet supported. Please open an issue at ",
+      "{.url https://github.com/easystats/report/issues}."
+    )
+  )
 }
 
 
@@ -125,15 +146,11 @@ report_effectsize.htest <- function(x, table = NULL, ...) {
 
   if (
     model_info$is_proptest ||
+      isTRUE(model_info$is_binomtest) ||
       (model_info$is_xtab && !model_info$is_chi2test) ||
       model_info$is_onewaytest
   ) {
-    stop(
-      insight::format_message(
-        "This test is not yet supported. Please open an issue at {.url https://github.com/easystats/report/issues}."
-      ),
-      call. = FALSE
-    )
+    .stop_unsupported_htest(x)
   }
 
   parameters <- paste0(out$interpretation, " (", out$statistics, ")")
@@ -146,7 +163,8 @@ report_effectsize.htest <- function(x, table = NULL, ...) {
     statistics = out$statistics,
     rules = out$rules,
     ci = out$ci,
-    main = out$main
+    main = out$main,
+    approximate = isTRUE(out$approximate)
   )
 }
 
