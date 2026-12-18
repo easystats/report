@@ -52,6 +52,17 @@ its confidence interval, if present. These are \code{oneway.test()},
 \code{mood.test()}, \code{fligner.test()}, \code{Box.test()}, \code{PP.test()}, \code{ks.test()},
 \code{quade.test()} and \code{mauchly.test()}.
 }
+\section{Effect sizes of tests with a formula}{
+
+Effect sizes of t-tests are computed from the data of the test. If the data
+cannot be retrieved, for example for a test with a formula that is called
+inside a function, \emph{effectsize} returns an approximate effect size that is
+computed from the test statistic. \emph{report} then adds \code{(approximate)} to the
+label of the effect size, for example \verb{Cohen's d (approximate) = 2.03}.
+To obtain the exact effect size, pass the values instead of a formula, e.g.
+\code{t.test(x, y)}, or provide the data with \code{report(x, data = data)}.
+}
+
 \examples{
 # t-tests
 report(t.test(iris$Sepal.Width, iris$Sepal.Length))
