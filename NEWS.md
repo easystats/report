@@ -2,6 +2,12 @@
 
 ## New supported model classes
 
+New features
+
+* `report()` and `report_text()` can replace English phrases with another language via `options(report_translations = c("English phrase" = "replacement"))` or `options(report_language = "de")`. `report_translations()` returns the built-in dictionary. Translation substitutes whole phrases and does not adapt grammar (#22).
+
+Bug fixes
+
 * `report()` and the other `report_*()` functions support cumulative link
   models from `ordinal::clm()` and `ordinal::clmm()` (#267).
 

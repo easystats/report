@@ -178,6 +178,7 @@ Collate:
     'utils_error_message.R'
     'utils_grouped_df.R'
     'utils_misspelled_variables.R'
+    'utils_translate.R'
     'zzz.R'
 Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.0.0
