@@ -2,6 +2,12 @@
 
 ## New supported model classes
 
+New features
+
+* `report()` supports `vegan::adonis2()` (PERMANOVA) and `vegan::anosim()` objects (#71).
+
+Bug fixes
+
 * `report()` and the other `report_*()` functions support cumulative link
   models from `ordinal::clm()` and `ordinal::clmm()` (#267).
 
