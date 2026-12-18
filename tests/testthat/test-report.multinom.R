@@ -19,7 +19,7 @@ test_that("report.multinom (#298)", {
     expect_match(
       txt,
       sprintf(
-        "mpg (log odds of cyl = %s versus cyl = 4) is statistically non-significant and negative (beta = %s, 95%% CI [%s, %s], %s)",
+        "mpg (log odds of cyl = %s versus cyl = 4) is not statistically significant and negative (beta = %s, 95%% CI [%s, %s], %s)",
         lev,
         insight::format_value(est[[lev]]),
         insight::format_value(est[[lev]] - stats::qnorm(0.975) * se[[lev]]),
