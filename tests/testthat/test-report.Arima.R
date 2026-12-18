@@ -26,3 +26,18 @@ test_that("report.Arima works for forecast::Arima", {
   expect_match(r, "The coefficient ar1 is", fixed = TRUE)
   expect_match(r, "t(45) = 4.94", fixed = TRUE)
 })
+
+test_that("report.Arima omits intervals when ci is NULL", {
+  model <- arima(lh, order = c(1, 0, 0))
+  text <- as.character(report_text(model, ci = NULL))
+  expect_match(text, "The coefficient ar1", fixed = TRUE)
+  expect_no_match(text, "CI", fixed = TRUE)
+})
+
+test_that("report.Arima describes the ML fallback when observations are missing", {
+  series <- lh
+  series[6] <- NA
+  model <- arima(series, order = c(1, 0, 0))
+  text <- as.character(report_text(model))
+  expect_match(text, "(estimated using maximum likelihood)", fixed = TRUE)
+})

@@ -73,11 +73,15 @@ report_text.Arima <- function(x, table = NULL, ...) {
       insight::format_value(params$Statistic)
     )
   }
+  ci_text <- if (!is.null(params$CI_low) && !is.null(params$CI_high)) {
+    paste0(", ", insight::format_ci(params$CI_low, params$CI_high, ci = ci))
+  } else {
+    ""
+  }
   coef_text <- paste0(
     "beta = ",
     insight::format_value(params$Coefficient),
-    ", ",
-    insight::format_ci(params$CI_low, params$CI_high, ci = ci),
+    ci_text,
     ", ",
     stat_text,
     ", ",
@@ -100,11 +104,14 @@ report_text.Arima <- function(x, table = NULL, ...) {
   if (is.null(method)) {
     method <- "CSS-ML"
   }
-  method_text <- switch(
-    if (is.character(method) && length(method) == 1L) method else "",
+  # arima() switches from CSS-ML to ML when observations are missing.
+  if (identical(method, "CSS-ML") && anyNA(x$residuals)) {
+    method <- "ML"
+  }
+  method_text <- switch(if (is.character(method) && length(method) == 1L) method else "",
     "CSS-ML" = " (estimated using conditional sum of squares followed by maximum likelihood)",
-    "ML" = " (estimated using maximum likelihood)",
-    "CSS" = " (estimated using conditional sum of squares)",
+    ML = " (estimated using maximum likelihood)",
+    CSS = " (estimated using conditional sum of squares)",
     ""
   )
   results_text <- paste0(

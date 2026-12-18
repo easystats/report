@@ -83,6 +83,7 @@ Suggests:
     nlme,
     ordinal,
     dplyr,
+    forecast,
     Formula,
     rmarkdown,
     rstatix,
