@@ -2,6 +2,12 @@
 
 ## New supported model classes
 
+New features
+
+* `report()` supports `prop.test()` with one or two groups (#257). The text gives the proportions, the difference with its CI, the chi-squared statistic and Cohen's h with its CI. Cohen's h needs the counts, which are read from the data name of the test, so it is omitted for tests on tables.
+
+Bug fixes
+
 * `report()` and the other `report_*()` functions support cumulative link
   models from `ordinal::clm()` and `ordinal::clmm()` (#267).
 
@@ -24,6 +30,10 @@
 
 * `report()` supports `TukeyHSD()` results, including mean differences,
   simultaneous confidence intervals, and Tukey-adjusted p-values (#259).
+
+* `report()` for `binom.test()`, `fligner.test()` and `mantelhaen.test()` results now stops with an error naming the unsupported test instead of failing with "object 'out' not found".
+
+* `report()` for `mcnemar.test()` no longer fails with "object 'out' not found". The text reports Cohen's g when the table can be found by the data name of the test, and omits it otherwise (#257).
 
 * `report()` now supports `afex_aov` models from the afex package. It reports
   the ANOVA table stored in the model, which `print()` shows, and names its
