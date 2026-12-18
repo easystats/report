@@ -9,7 +9,7 @@
 #' correlations between the variables and the components when the analysis
 #' used standardized variables (`scale. = TRUE` or `cor = TRUE`).
 #' The table stores eigenvalues from before rotation. The report text shows
-#' eigenvalues for unrotated components.
+#' eigenvalues when the analysis uses no rotation.
 #'
 #' @param x Object of class `parameters_pca` (from
 #'   [parameters::principal_components()] or [parameters::model_parameters()]
