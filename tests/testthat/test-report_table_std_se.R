@@ -64,12 +64,20 @@ test_that("report_table() uses the odds-ratio scale for standardized SEs", {
 })
 
 test_that("report_table() omits the SE when it is unavailable", {
-  skip_on_cran()
-  skip_if_not_installed("rstanarm")
-  model <- insight::download_model("stanreg_lm_1")
-  skip_if(is.null(model))
+  original_effectsize <- effectsize::effectsize
+  local_mocked_bindings(
+    effectsize = function(...) {
+      standardized <- original_effectsize(...)
+      attr(standardized, "standard_error") <- NULL
+      standardized
+    },
+    .package = "effectsize"
+  )
+  model <- lm(Sepal.Length ~ Petal.Length + Species, data = iris)
   tab <- report_table(model, effectsize_method = "basic")
-  expect_false(any(endsWith(names(tab), "_SE")))
+
+  expect_true(all(c("Std_Coefficient", "Std_Coefficient_CI_low", "Std_Coefficient_CI_high") %in% names(tab)))
+  expect_false("Std_Coefficient_SE" %in% names(tab))
 })
 
 test_that("standardization preserves a zero standard error for a zero slope", {
