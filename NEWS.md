@@ -58,6 +58,10 @@
 
 ## Changes
 
+* `report_performance()` and `report_text()` for linear models gain the argument
+  `include_sigma`. Set it to `TRUE` to append the residual standard deviation
+  (sigma) to the text (#100).
+
 * New `print_md()` and `print_html()` methods for the objects returned by
   `report()`, `report_text()`, `report_parameters()` and other text elements.
   They return Markdown or HTML for use in R Markdown and Quarto documents (#91).
