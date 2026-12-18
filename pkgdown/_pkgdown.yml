@@ -74,6 +74,7 @@ reference:
           - as.report_text
           - report
           - report.default
+          - plot.report
           - report_table
           - report_text
 

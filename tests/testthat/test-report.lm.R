@@ -236,6 +236,19 @@ test_that("report.lm - exponentiated estimates use 1 as null value", {
   expect_identical(interpretation(m, exponentiate = TRUE), interpretation(m))
 })
 
+test_that("plot.report plots the checks of the model (#222)", {
+  skip_if_not_installed("see")
+  skip_if_not_installed("patchwork")
+  skip_if_not_installed("qqplotr")
+  model <- lm(Sepal.Length ~ Petal.Length, data = iris)
+  r <- report(model)
+  expect_identical(attr(r, "model"), model)
+  p <- plot(r)
+  expect_s3_class(p, "patchwork")
+  expect_error(plot(report(iris$Sepal.Length)), "stores its model")
+})
+
+
 test_that("report.lm writes 'not statistically significant' (#158)", {
   d <- data.frame(x = 1:10, y = rep(c(1, 2), 5))
   r <- as.character(report(lm(y ~ x, data = d)))

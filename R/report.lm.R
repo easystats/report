@@ -65,7 +65,7 @@ report.lm <- function(
   )
   result_text <- report_text(x, table = result_table, ...)
 
-  as.report(result_text, table = result_table, ...)
+  as.report(result_text, table = result_table, model = x, ...)
 }
 
 
