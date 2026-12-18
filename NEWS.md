@@ -2,6 +2,12 @@
 
 ## New supported model classes
 
+New features
+
+* `report_statistics()` and `report_parameters()` for regression models gain the argument `include_ci`. `include_ci = FALSE` omits the intervals of the estimates, e.g., `beta = 1.2, t(30) = 4.5, p < .001` (#196).
+
+Bug fixes
+
 * `report()` and the other `report_*()` functions support cumulative link
   models from `ordinal::clm()` and `ordinal::clmm()` (#267).
 
