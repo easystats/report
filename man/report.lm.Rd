@@ -14,7 +14,13 @@
 \alias{report_random.merMod}
 \title{Reporting (General) Linear Models}
 \usage{
-\method{report}{lm}(x, include_effectsize = TRUE, effectsize_method = "refit", ...)
+\method{report}{lm}(
+  x,
+  include_effectsize = TRUE,
+  effectsize_method = "refit",
+  ...,
+  include_icc = FALSE
+)
 
 \method{report_effectsize}{lm}(x, effectsize_method = "refit", ...)
 
@@ -40,7 +46,7 @@
 
 \method{report_model}{lm}(x, table = NULL, ...)
 
-\method{report_performance}{lm}(x, table = NULL, ...)
+\method{report_performance}{lm}(x, table = NULL, ..., include_icc = FALSE)
 
 \method{report_info}{lm}(
   x,
@@ -50,7 +56,7 @@
   ...
 )
 
-\method{report_text}{lm}(x, table = NULL, ...)
+\method{report_text}{lm}(x, table = NULL, ..., include_icc = FALSE)
 
 \method{report_random}{merMod}(x, ...)
 }
@@ -64,6 +70,12 @@ indices (standardized coefficients, etc.).}
 \code{\link[effectsize:effectsize]{effectsize::effectsize()}}.}
 
 \item{...}{Arguments passed to or from other methods.}
+
+\item{include_icc}{If \code{TRUE}, adds the adjusted intraclass correlation
+coefficient (ICC) from \code{\link[performance:icc]{performance::icc()}} to the performance text of
+mixed models with fixed predictors when the coefficient is available.
+The adjusted ICC is the fraction of random-effect and residual variance
+attributable to the random effects. Defaults to \code{FALSE}.}
 
 \item{table}{Provide the output of \code{report_table()} to avoid its re-computation.}
 
