@@ -40,7 +40,7 @@
 
 \method{report_model}{lm}(x, table = NULL, ...)
 
-\method{report_performance}{lm}(x, table = NULL, ...)
+\method{report_performance}{lm}(x, table = NULL, explicit_test = FALSE, ...)
 
 \method{report_info}{lm}(
   x,
@@ -71,6 +71,11 @@ indices (standardized coefficients, etc.).}
 indices for Bayesian models (ESS, Rhat).}
 
 \item{include_intercept}{If \code{FALSE}, won't include the intercept.}
+
+\item{explicit_test}{If \code{TRUE}, the performance text of linear models
+reports the F-test of the model in a separate sentence that names the
+comparison with an intercept-only model, instead of describing the
+explained variance as "statistically significant". The default is \code{FALSE}.}
 
 \item{effectsize}{Provide the output of \code{report_effectsize()} to avoid
 its re-computation.}
