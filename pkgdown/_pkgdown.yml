@@ -99,6 +99,7 @@ reference:
           - report.model_fit
           - report.mediate
           - report.stanreg
+          - report.survfit
           - report.test_performance
           - report.TukeyHSD
           - report.estimate_contrasts
