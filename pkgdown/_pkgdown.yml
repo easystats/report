@@ -98,6 +98,7 @@ reference:
           - report.lm
           - report.mediate
           - report.stanreg
+          - report.survfit
           - report.test_performance
           - report.TukeyHSD
           - report.estimate_contrasts
