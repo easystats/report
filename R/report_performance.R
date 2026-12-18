@@ -311,21 +311,20 @@ print.report_performance <- print.report_text
 }
 
 
-# Sentence on the intraclass correlation coefficient of mixed models
-# (adjusted ICC of `performance::icc()`). Returns "" when it cannot be computed.
-#' @keywords internal
-.text_icc <- function(x, ...) {
+# Sentence on the adjusted intraclass correlation coefficient of mixed models.
+.text_icc <- function(x) {
   if (!isTRUE(suppressWarnings(insight::is_mixed_model(x)))) {
     return("")
   }
-  icc <- tryCatch(
+  result <- tryCatch(
     suppressWarnings(performance::icc(x)),
     error = function(e) NULL
   )
-  if (is.null(icc) || is.na(icc$ICC_adjusted[1])) {
+  adjusted <- if (is.list(result)) result[["ICC_adjusted"]]
+  if (!length(adjusted) || !is.finite(adjusted[1L])) {
     return("")
   }
-  icc <- icc$ICC_adjusted[1]
+  icc <- adjusted[1L]
   out <- paste0(
     insight::format_value(icc * 100, digits = 0),
     "% of the variance can be explained by the model's grouping structure ",
@@ -342,13 +341,13 @@ print.report_performance <- print.report_text
   out
 }
 
-#' @keywords internal
-.append_sentence <- function(text, sentence) {
+.append_icc_sentence <- function(text, sentence) {
   if (!nzchar(sentence)) {
     return(text)
   }
+  text <- trimws(text)
   if (!nzchar(text)) {
     return(sentence)
   }
-  paste0(text, ". ", sentence)
+  paste0(text, if (grepl("[.!?]$", text)) " " else ". ", sentence)
 }

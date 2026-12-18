@@ -29,24 +29,76 @@ test_that("report-lmer", {
 test_that("report-lmer include_icc", {
   m <- lme4::lmer(Reaction ~ Days + (1 | Subject), data = lme4::sleepstudy)
 
-  # default output is unchanged
-  expect_false(grepl("ICC", as.character(report(m)), fixed = TRUE))
-  expect_false(grepl("ICC", as.character(report_performance(m)), fixed = TRUE))
+  expect_no_match(as.character(report(m)), "ICC", fixed = TRUE)
+  expect_no_match(as.character(report_performance(m)), "ICC", fixed = TRUE)
 
   icc <- performance::icc(m)$ICC_adjusted
+  sentence <- paste0(
+    insight::format_value(icc * 100, digits = 0),
+    "% of the variance can be explained by the model's grouping structure ",
+    "(random effects; ICC = ",
+    insight::format_value(icc),
+    ")"
+  )
   r <- report(m, include_icc = TRUE)
-  expect_match(as.character(r), "variance can be explained by the model's grouping structure", fixed = TRUE)
-  expect_match(as.character(r), paste0("ICC = ", insight::format_value(icc)), fixed = TRUE)
-  expect_match(as.character(summary(r)), "ICC = ", fixed = TRUE)
+  expect_match(as.character(r), sentence, fixed = TRUE)
+  expect_match(as.character(summary(r)), sentence, fixed = TRUE)
+  expect_match(as.character(report_text(m, include_icc = TRUE)), sentence, fixed = TRUE)
   expect_match(
     as.character(report_performance(m, include_icc = TRUE)),
-    "ICC = ",
+    sentence,
     fixed = TRUE
   )
 
-  # ignored for models without random effects
+  ordinary <- lm(mpg ~ wt, data = mtcars)
   expect_identical(
-    as.character(report(lm(mpg ~ wt, data = mtcars), include_icc = TRUE)),
-    as.character(report(lm(mpg ~ wt, data = mtcars)))
+    as.character(report(ordinary, include_icc = TRUE)),
+    as.character(report(ordinary))
+  )
+})
+
+test_that("report_performance keeps its text when adjusted ICC is unavailable", {
+  model <- lme4::lmer(Reaction ~ Days + (1 | Subject), data = lme4::sleepstudy)
+  table <- report_table(model)
+  expected <- report_performance(model, table = table)
+  local_mocked_bindings(
+    icc = function(...) {
+      if (inherits(result, "error")) {
+        stop(result)
+      }
+      result
+    },
+    .package = "performance"
+  )
+
+  for (result in list(
+    simpleError("ICC unavailable"),
+    NULL,
+    list(ICC_unadjusted = 0.2),
+    list(ICC_adjusted = numeric()),
+    list(ICC_adjusted = NA_real_)
+  )) {
+    expect_identical(report_performance(model, table = table, include_icc = TRUE), expected)
+  }
+
+  result <- list(ICC_adjusted = 0.03)
+  expect_match(
+    as.character(report_performance(model, table = table, include_icc = TRUE)),
+    "The ICC is low, indicating little variation in the outcome between the groups",
+    fixed = TRUE
+  )
+})
+
+test_that("ICC text respects sentence punctuation", {
+  sentence <- "ICC sentence"
+  expect_identical(.append_icc_sentence("", sentence), sentence)
+  expect_identical(.append_icc_sentence("Model fit", sentence), "Model fit. ICC sentence")
+  expect_identical(.append_icc_sentence("Model fit.", sentence), "Model fit. ICC sentence")
+  expect_identical(.append_icc_sentence("Model fit!", sentence), "Model fit! ICC sentence")
+  expect_identical(.append_icc_sentence("Model fit? ", sentence), "Model fit? ICC sentence")
+  expect_identical(.append_icc_sentence("Model fit.", ""), "Model fit.")
+  expect_named(
+    formals(report.lm),
+    c("x", "include_effectsize", "effectsize_method", "...", "include_icc")
   )
 })
