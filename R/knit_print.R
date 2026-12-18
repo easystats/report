@@ -45,8 +45,8 @@ NULL
 #' @rawNamespace S3method(knitr::knit_print, report_random)
 #' @noRd
 knit_print.report_text <- function(x, ...) {
-  format <- knitr::opts_knit$get("out.format")
-  if (!is.null(format) && !identical(format, "markdown")) {
+  output_format <- knitr::opts_knit$get("out.format")
+  if (!is.null(output_format) && !identical(output_format, "markdown")) {
     return(NextMethod())
   }
   knitr::asis_output(.report_markdown(x))
