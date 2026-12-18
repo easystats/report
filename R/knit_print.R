@@ -19,6 +19,18 @@
 #' r <- report_text(lm(mpg ~ wt, data = mtcars))
 #' knitr::knit_print(r)
 #' @name knit_print.report
+#' @usage
+#' \method{knit_print}{report}(x, ...)
+#' \method{knit_print}{report_effectsize}(x, ...)
+#' \method{knit_print}{report_info}(x, ...)
+#' \method{knit_print}{report_intercept}(x, ...)
+#' \method{knit_print}{report_model}(x, ...)
+#' \method{knit_print}{report_parameters}(x, ...)
+#' \method{knit_print}{report_performance}(x, ...)
+#' \method{knit_print}{report_priors}(x, ...)
+#' \method{knit_print}{report_random}(x, ...)
+#' \method{knit_print}{report_statistics}(x, ...)
+#' \method{knit_print}{report_text}(x, ...)
 #' @aliases knit_print.report_effectsize
 #' @aliases knit_print.report_info
 #' @aliases knit_print.report_intercept

@@ -13,6 +13,19 @@
 \alias{knit_print.report_statistics}
 \alias{knit_print.report_text}
 \title{Print report text in R Markdown and Quarto documents}
+\usage{
+\method{knit_print}{report}(x, ...)
+\method{knit_print}{report_effectsize}(x, ...)
+\method{knit_print}{report_info}(x, ...)
+\method{knit_print}{report_intercept}(x, ...)
+\method{knit_print}{report_model}(x, ...)
+\method{knit_print}{report_parameters}(x, ...)
+\method{knit_print}{report_performance}(x, ...)
+\method{knit_print}{report_priors}(x, ...)
+\method{knit_print}{report_random}(x, ...)
+\method{knit_print}{report_statistics}(x, ...)
+\method{knit_print}{report_text}(x, ...)
+}
 \arguments{
 \item{x}{An object returned by \code{report()} or by one of the functions above.}
 
