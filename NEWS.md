@@ -113,6 +113,11 @@
 * `report()` now includes the instruments in the formula it prints for `ivreg`
   models (#281).
 
+* `report_sample()` gains the argument `detail_indices`. With `detail_indices =
+  FALSE`, the row labels contain only the variable names and the printed caption
+  names the statistics, e.g. "Mean (SD) for numeric variables, % for levels of
+  categorical variables" (#411).
+
 ## Bug fixes
 
 * `report()` and `format_model()` describe `coxph` models as Cox proportional

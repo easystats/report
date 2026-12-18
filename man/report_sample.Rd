@@ -17,6 +17,7 @@ report_sample(
   total = TRUE,
   digits = 2,
   n = FALSE,
+  detail_indices = TRUE,
   test = FALSE,
   group_by = NULL,
   ...
@@ -76,6 +77,14 @@ weight-variable. Reported descriptive statistics will be weighted by
 
 \item{n}{Logical, actual sample size used in the calculation of the
 reported descriptive statistics (i.e., without the missing values).}
+
+\item{detail_indices}{Logical. If \code{TRUE} (default), the row labels name the
+statistic, e.g. \verb{Mean x (SD)} or \verb{Species [setosa], \%}. If \code{FALSE}, the
+row labels contain only the variable names and levels, and the printed
+caption names the statistics instead, e.g. "Mean (SD) for numeric variables,
+\% for levels of categorical variables". The caption note is stored in the
+\code{"indices"} attribute of the returned object and is only set when at least
+one label was recognized.}
 
 \item{test}{Logical, if \code{TRUE} and \code{by} is set, adds a column \code{p} with the
 p-value of a test of the groups for each variable. The tests are
