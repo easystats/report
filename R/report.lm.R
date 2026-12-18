@@ -179,6 +179,10 @@ report_table.lm <- function(x, include_effectsize = TRUE, ...) {
 
   # Add performance
   performance <- performance::model_performance(x, ...)
+  if (inherits(x, "multinom")) {
+    # adjusted R2, RMSE and sigma are not defined for multinomial models
+    performance[c("R2_adjusted", "RMSE", "Sigma")] <- NULL
+  }
   if (inherits(x, "svyglm")) {
     # AIC equals the design-based AIC of `survey::AIC()` (Lumley and Scott,
     # 2015). The other indices are wrong: adjusted R2 divides the null df of
