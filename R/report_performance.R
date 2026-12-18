@@ -309,3 +309,45 @@ print.report_performance <- print.report_text
   fit_text <- datawizard::text_paste(text_satisfactory, text_poor, sep = " ")
   fit_text
 }
+
+
+# Sentence on the adjusted intraclass correlation coefficient of mixed models.
+.text_icc <- function(x) {
+  if (!isTRUE(suppressWarnings(insight::is_mixed_model(x)))) {
+    return("")
+  }
+  result <- tryCatch(
+    suppressWarnings(performance::icc(x)),
+    error = function(e) NULL
+  )
+  adjusted <- if (is.list(result)) result[["ICC_adjusted"]]
+  if (!length(adjusted) || !is.finite(adjusted[1L])) {
+    return("")
+  }
+  icc <- adjusted[1L]
+  out <- paste0(
+    insight::format_value(icc * 100, digits = 0),
+    "% of the variance can be explained by the model's grouping structure ",
+    "(random effects; ICC = ",
+    insight::format_value(icc),
+    ")"
+  )
+  if (icc < 0.05) {
+    out <- paste0(
+      out,
+      ". The ICC is low, indicating little variation in the outcome between the groups"
+    )
+  }
+  out
+}
+
+.append_icc_sentence <- function(text, sentence) {
+  if (!nzchar(sentence)) {
+    return(text)
+  }
+  text <- trimws(text)
+  if (!nzchar(text)) {
+    return(sentence)
+  }
+  paste0(text, if (grepl("[.!?]$", text)) " " else ". ", sentence)
+}
