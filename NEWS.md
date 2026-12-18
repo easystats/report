@@ -25,6 +25,12 @@
 * `report()` supports `TukeyHSD()` results, including mean differences,
   simultaneous confidence intervals, and Tukey-adjusted p-values (#259).
 
+* `report()` supports `oneway.test()`, `mantelhaen.test()`, `binom.test()`,
+  `poisson.test()`, `ansari.test()`, `mood.test()`, `fligner.test()`,
+  `Box.test()`, `PP.test()`, `ks.test()`, `quade.test()` and `mauchly.test()`
+  results. They are reported with the test statistic, parameters, p-value and
+  the estimate with its confidence interval.
+
 * `report()` now supports `afex_aov` models from the afex package. It reports
   the ANOVA table stored in the model, which `print()` shows, and names its
   sphericity correction. ANOVA reports include the denominator degrees of
@@ -120,9 +126,8 @@
   of logistic models. All `survreg` models are described as survival models,
   instead of logistic or linear models for some distributions (#150).
 
-* `report()` for `mcnemar.test()`, `binom.test()`, `fligner.test()` and
-  `mantelhaen.test()` results now stops with an error naming the unsupported
-  test instead of failing with "object 'out' not found".
+* `report()` for `mcnemar.test()` results now stops with an error naming the
+  unsupported test instead of failing with "object 'out' not found".
 
 * `report()` for `BFBayesFactor` objects with linear models, such as
   `BayesFactor::lmBF()` and `anovaBF()`, no longer fails with the error `the
@@ -200,6 +205,9 @@
   parameter and support bulk effective sample size columns.
 
 * Fixed duplicated report text for data frames grouped by multiple variables.
+
+* `poisson.test()` and `Box.test()` results no longer receive an unrelated
+  effect size (#189).
 
 # report 0.6.4
 
