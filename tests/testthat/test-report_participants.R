@@ -306,3 +306,22 @@ test_that("report_participants, table output keeps missing values", {
     "1 (25.0%)"
   )
 })
+
+test_that("report_participants, singular for one participant", {
+  d <- data.frame(Age = c(20, 30, 40), Sex = c("F", "M", "F"), stringsAsFactors = FALSE)
+  expect_match(
+    suppressWarnings(report_participants(d[1, ], age = "Age", sex = "Sex")),
+    "1 participant (",
+    fixed = TRUE
+  )
+  expect_match(
+    suppressWarnings(report_participants(d[1, ], age = "Age", sex = "Sex", spell_n = TRUE)),
+    "One participant (",
+    fixed = TRUE
+  )
+  expect_match(
+    report_participants(d, age = "Age", sex = "Sex"),
+    "3 participants (",
+    fixed = TRUE
+  )
+})

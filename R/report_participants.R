@@ -377,10 +377,11 @@ report_participants <- function(
     ))
   }
 
+  n_participants <- nrow(data)
   if (spell_n) {
-    size <- tools::toTitleCase(insight::format_number(nrow(data)))
+    size <- tools::toTitleCase(insight::format_number(n_participants))
   } else {
-    size <- nrow(data)
+    size <- n_participants
   }
 
   # Create text
@@ -670,7 +671,7 @@ report_participants <- function(
   # nolint start
   paste0(
     size,
-    " participants (",
+    ifelse(n_participants == 1, " participant (", " participants ("),
     ifelse(text_age == "", "", text_age),
     ifelse(
       text_sex == "",
