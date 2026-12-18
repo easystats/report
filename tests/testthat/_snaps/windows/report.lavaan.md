@@ -1,10 +1,3 @@
-# model-lavaan detailed report
-
-    Code
-      report(model)
-    Output
-      Support for lavaan not fully implemented yet :(
-
 # model-lavaan detailed table
 
     Code
@@ -50,22 +43,7 @@
       print(performance)
     Output
       The model is not significantly different from a baseline model (Chi2(8) = 7.98,
-      p = 0.435). The GFI (<GFI> > .95) suggest a satisfactory fit., The model is not
-      significantly different from a baseline model (Chi2(8) = 7.98, p = 0.435). The
-      AGFI (.91 > .90) suggest a satisfactory fit., The model is not significantly
-      different from a baseline model (Chi2(8) = 7.98, p = 0.435). The NFI (.97 >
-      .90) suggest a satisfactory fit., The model is not significantly different from
-      a baseline model (Chi2(8) = 7.98, p = 0.435). The NNFI (1.00 > .90) suggest a
-      satisfactory fit., The model is not significantly different from a baseline
-      model (Chi2(8) = 7.98, p = 0.435). The CFI (1.00 > .90) suggest a satisfactory
-      fit., The model is not significantly different from a baseline model (Chi2(8) =
-      7.98, p = 0.435). The RMSEA (.00 < .05) suggest a satisfactory fit., The model
-      is not significantly different from a baseline model (Chi2(8) = 7.98, p =
-      0.435). The SRMR (.03 < .08) suggest a satisfactory fit., The model is not
-      significantly different from a baseline model (Chi2(8) = 7.98, p = 0.435). The
-      RFI (.95 > .90) suggest a satisfactory fit., The model is not significantly
-      different from a baseline model (Chi2(8) = 7.98, p = 0.435). The PNFI (.52 >
-      .50) suggest a satisfactory fit. and The model is not significantly different
-      from a baseline model (Chi2(8) = 7.98, p = 0.435). The IFI (1.00 > .90) suggest
-      a satisfactory fit.
+      p = 0.435). The GFI (<GFI> > .95), AGFI (.91 > .90), NFI (.97 > .90), NNFI (1.00
+      > .90), CFI (1.00 > .90), RMSEA (.00 < .05), SRMR (.03 < .08), RFI (.95 > .90),
+      PNFI (.52 > .50) and IFI (1.00 > .90) suggest a satisfactory fit.
 
