@@ -122,23 +122,29 @@ test_that("report_parameters methods work", {
 
 test_that("report_performance() can report sigma as is (#100)", {
   model <- lm(mpg ~ wt, data = mtcars)
-  sigma_text <- paste0("(sigma) is ", insight::format_value(stats::sigma(model)), ".")
-
-  expect_no_match(as.character(report_performance(model)), "sigma", fixed = TRUE)
-  expect_no_match(as.character(report_performance(model, NULL, TRUE)), "sigma", fixed = TRUE)
-  expect_match(
-    as.character(report_performance(model, include_sigma = TRUE)),
-    paste("The residual standard deviation", sigma_text),
-    fixed = TRUE
+  residual_sd <- stats::sigma(model)
+  sigma_sentence <- paste0(
+    "The residual standard deviation (sigma) is ",
+    insight::format_value(residual_sd),
+    "."
   )
-  expect_match(
-    as.character(summary(report_performance(model, include_sigma = TRUE))),
-    sigma_text,
-    fixed = TRUE
+  default <- report_performance(model)
+  with_sigma <- report_performance(model, include_sigma = TRUE)
+
+  expect_identical(attr(report_table(model), "performance")$Sigma, residual_sd)
+  expect_no_match(as.character(default), "sigma", fixed = TRUE)
+  expect_no_match(as.character(report_performance(model, NULL, TRUE)), "sigma", fixed = TRUE)
+  expect_identical(
+    as.character(with_sigma),
+    paste0(as.character(default), ". ", sigma_sentence)
+  )
+  expect_identical(
+    as.character(summary(with_sigma)),
+    paste0(as.character(summary(default)), ". ", sigma_sentence)
   )
   expect_match(
     as.character(report_text(model, include_sigma = TRUE)),
-    paste(sigma_text, "The model's intercept"),
+    paste(sigma_sentence, "The model's intercept"),
     fixed = TRUE
   )
 

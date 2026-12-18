@@ -78,11 +78,17 @@ report.lm <- function(
 #' @export
 
 report_effectsize.lm <- function(x, effectsize_method = "refit", ...) {
+  # Survey models cannot be refitted on standardized data, because the
+  # refit drops the design. Fall back to the "basic" method.
+  if (inherits(x, "svyglm") && identical(effectsize_method, "refit")) {
+    effectsize_method <- "basic"
+  }
   effect_table <- suppressWarnings(effectsize::effectsize(
     x,
     method = effectsize_method,
     ...
   ))
+  effect_table <- .match_effectsize_names(effect_table, x)
   method <- .text_standardize(effect_table)
   estimate <- names(effect_table)[effectsize::is_effectsize_name(names(
     effect_table
@@ -176,6 +182,14 @@ report_table.lm <- function(x, include_effectsize = TRUE, ...) {
 
   # Add performance
   performance <- performance::model_performance(x, ...)
+  if (inherits(x, "svyglm")) {
+    # AIC equals the design-based AIC of `survey::AIC()` (Lumley and Scott,
+    # 2015). The other indices are wrong: adjusted R2 divides the null df of
+    # the sample size by the residual df of the design, AICc is derived from
+    # the sample size, sigma is the dispersion (a variance), and BIC differs
+    # from the design-based BIC of survey.
+    performance[c("AICc", "BIC", "Sigma", "R2_adjusted")] <- NULL
+  }
   params <- .combine_tables_performance(params, performance)
   params <- params[
     !tolower(params$Parameter) %in%
@@ -497,10 +511,13 @@ report_parameters.lm <- function(
   # Significance and effect size
   params_text <- paste0(
     params_text,
-    " is statistically ",
+    " is ",
     effectsize::interpret_p(
       params$p,
-      rules = effectsize::rules(0.05, c("significant", "non-significant"))
+      rules = effectsize::rules(
+        0.05,
+        c("statistically significant", "not statistically significant")
+      )
     ),
     " and ",
     effectsize::interpret_direction(.coefficient_direction(params, x))
@@ -672,11 +689,7 @@ report_model.lm <- function(x, table = NULL, ...) {
     to_predict_text <- paste0(
       to_predict_text,
       " with ",
-      datawizard::text_concatenate(insight::find_predictors(
-        x,
-        effects = "fixed",
-        flatten = TRUE
-      ))
+      datawizard::text_concatenate(.find_predictors(x))
     )
   }
 
@@ -814,7 +827,31 @@ report_info.lm <- function(
   #   .text_ci(ci, ci_method = ci_method, df_method = df_method)
   # }
 
+  if (inherits(x, "svyglm")) {
+    info_text <- paste0(
+      info_text,
+      ifelse(nzchar(info_text), " ", ""),
+      "AIC is the design-based AIC of Lumley and Scott (2015). ",
+      "AICc, BIC, sigma and adjusted R2 are not reported for survey models."
+    )
+  }
+
   as.report_info(info_text)
+}
+
+# Predictors of the model. The design variables of survey models (cluster
+# ids, strata, finite population correction) are not predictors.
+.find_predictors <- function(x) {
+  if (inherits(x, "svyglm")) {
+    return(insight::find_predictors(
+      x,
+      effects = "fixed",
+      component = "conditional",
+      flatten = TRUE
+    ))
+  }
+
+  insight::find_predictors(x, effects = "fixed", flatten = TRUE)
 }
 
 .skip_intercept_only_refit <- function(x, effectsize_method = "refit", ...) {
@@ -910,6 +947,7 @@ report_text.lm <- function(x, table = NULL, ...) {
 # stored by `parameters::model_parameters()` (e.g. "Odds Ratio" when
 # `exponentiate = TRUE`). OR requires a logit link, RR and IRR a log link.
 # Rows of other model components (e.g. zero-inflation) keep "beta".
+# When every component is missing, apply the coefficient label to all rows.
 #' @keywords internal
 .estimate_label <- function(coefficient_name, link_function, component = NULL) {
   lbls <- c("Odds Ratio" = "OR", "Risk Ratio" = "RR", IRR = "IRR")
@@ -925,6 +963,9 @@ report_text.lm <- function(x, table = NULL, ...) {
   if (is.null(component)) {
     return(label)
   }
+  if (all(is.na(component))) {
+    return(rep(label, length(component)))
+  }
   ifelse(is.na(component) | component != "conditional", "beta", label)
 }
 
@@ -938,4 +979,27 @@ report_text.lm <- function(x, table = NULL, ...) {
     estimate <- grep(candidates, names(table), value = TRUE)[1]
   }
   estimate
+}
+
+
+# Standardizing the data before refitting turns terms such as `factor(cyl)` into
+# factors of standardized values, so effectsize names the coefficients
+# `factor(cyl)-0.105`. Restore the names of the model coefficients, which have
+# the same order, so the effect sizes merge with the parameters table.
+.match_effectsize_names <- function(effect_table, model) {
+  if ("Component" %in% colnames(effect_table)) {
+    return(effect_table)
+  }
+  model_names <- tryCatch(
+    insight::get_parameters(model)$Parameter,
+    error = function(e) NULL
+  )
+  if (
+    !is.null(model_names) &&
+      length(model_names) == nrow(effect_table) &&
+      !all(effect_table$Parameter %in% model_names)
+  ) {
+    effect_table$Parameter <- model_names
+  }
+  effect_table
 }
