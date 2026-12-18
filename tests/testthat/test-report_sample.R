@@ -361,3 +361,39 @@ test_that("report_sample detail_indices = FALSE sets no indices attribute withou
   out <- report:::.remove_sample_indices(out, "mean", FALSE)
   expect_null(attributes(out)$indices)
 })
+
+
+test_that("report_sample, logical columns", {
+  d <- data.frame(
+    l = c(TRUE, FALSE, NA, TRUE),
+    g = c("a", "a", "b", "b"),
+    x = c(1, 2, 3, 4),
+    stringsAsFactors = FALSE
+  )
+  out <- report_sample(d, select = c("l", "x"))
+  expect_identical(out$Variable[1], "l [TRUE], %")
+  expect_identical(out$Summary[1], "66.7")
+  # only one observed value still reports the share of TRUE
+  out <- report_sample(data.frame(l = c(FALSE, FALSE)))
+  expect_identical(out$Summary, "0.0")
+  # grouping
+  out <- report_sample(d, by = "g", select = c("l", "g"))
+  expect_identical(out[[2]][1], "50.0")
+  expect_identical(out[[3]][1], "100.0")
+})
+
+test_that("corrected logical proportions retain undefined intervals for missing groups", {
+  data <- data.frame(
+    flag = c(TRUE, FALSE, NA, NA),
+    group = c("observed", "observed", "missing", "missing"),
+    stringsAsFactors = FALSE
+  )
+
+  ordinary <- report_sample(data, by = "group", ci = 0.95)
+  corrected <- report_sample(data, by = "group", ci = 0.95, ci_correct = TRUE)
+
+  expect_identical(corrected$Variable, "flag [TRUE], %")
+  expect_length(corrected[["missing (n=2)"]], 1L)
+  expect_identical(corrected[["missing (n=2)"]], ordinary[["missing (n=2)"]])
+  expect_match(corrected[["observed (n=2)"]], "50.0 [", fixed = TRUE)
+})

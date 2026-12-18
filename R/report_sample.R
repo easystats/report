@@ -50,6 +50,30 @@
 #' % for levels of categorical variables". The caption note is stored in the
 #' `"indices"` attribute of the returned object and is only set when at least
 #' one label was recognized.
+#' @param test Logical, if `TRUE` and `by` is set, adds a column `p` with the
+#'   p-value of a test of the groups for each variable. The tests are
+#'   chosen by variable type and `centrality`:
+#'   - numeric variables, `centrality = "mean"`: Welch t-test
+#'     ([`t.test()`][stats::t.test]) for two groups, Welch one-way ANOVA
+#'     ([`oneway.test()`][stats::oneway.test]) for more than two groups.
+#'   - numeric variables, `centrality = "median"`: Wilcoxon rank-sum test
+#'     ([`wilcox.test()`][stats::wilcox.test]) for two groups, Kruskal-Wallis
+#'     test ([`kruskal.test()`][stats::kruskal.test]) for more than two groups.
+#'   - categorical variables: chi-squared test of independence
+#'     ([`chisq.test()`][stats::chisq.test], with Yates' continuity correction
+#'     for 2x2 tables). For 2x2 tables with any expected count below 5,
+#'     Fisher's exact test ([`fisher.test()`][stats::fisher.test]) is used.
+#'     Larger tables always use the chi-squared test.
+#'
+#'   Tests use the complete cases of each variable and the groups. Logical and
+#'   character variables are tested as factors. If a test fails, the p-value
+#'   is empty and a warning names the variable. For categorical variables with
+#'   more than two levels, the p-value is shown in the first level's row.
+#'   P-values are formatted with
+#'   [insight::format_p()]. Tests are not available with `weights`. The
+#'   p-values are not adjusted for multiple testing. In randomized trials,
+#'   the CONSORT statement advises against tests of baseline differences
+#'   between the groups (Moher et al., 2010, item 15).
 #' @param group_by Deprecated. Use `by` instead.
 #' @inheritParams report.data.frame
 #'
@@ -57,6 +81,12 @@
 #'   their related summary statistics.
 #'
 #' @references
+#' - Moher, D., Hopewell, S., Schulz, K. F., Montori, V., Gøtzsche, P. C.,
+#'   Devereaux, P. J., Elbourne, D., Egger, M., & Altman, D. G. (2010).
+#'   CONSORT 2010 explanation and elaboration: updated guidelines for
+#'   reporting parallel group randomised trials. BMJ, 340, c869.
+#'   \doi{10.1136/bmj.c869}
+#'
 #' - Newcombe, R. G. (1998). Two-sided confidence intervals for the single
 #'   proportion: comparison of seven methods. Statistics in Medicine. 17 (8):
 #'   857–872
@@ -93,6 +123,7 @@ report_sample <- function(
   digits = 2,
   n = FALSE,
   detail_indices = TRUE,
+  test = FALSE,
   group_by = NULL,
   ...
 ) {
@@ -162,16 +193,35 @@ report_sample <- function(
     )
   }
 
+  # sanity check - tests
+  if (isTRUE(test)) {
+    if (!is.null(weights)) {
+      insight::format_error(
+        "Tests (`test = TRUE`) are not available for weighted data."
+      )
+    }
+    if (!isTRUE(do_grouping)) {
+      insight::format_error("`test = TRUE` requires the argument `by`.")
+    }
+  }
+
   # make clean data frame
   class(data) <- "data.frame"
 
-  # character to factor
-  data[] <- lapply(data, function(i) {
-    if (is.character(i)) {
-      i <- as.factor(i)
-    }
-    i
-  })
+  # character to factor, logical to factor with both levels, so that the
+  # proportion of `TRUE` is reported
+  data[] <- stats::setNames(
+    lapply(names(data), function(cn) {
+      i <- data[[cn]]
+      if (is.character(i)) {
+        i <- as.factor(i)
+      } else if (is.logical(i) && !cn %in% c(by, weights)) {
+        i <- factor(i, levels = c(FALSE, TRUE))
+      }
+      i
+    }),
+    names(data)
+  )
 
   # coerce by columns to factor
   groups <- as.data.frame(lapply(data[by], factor))
@@ -259,6 +309,15 @@ report_sample <- function(
       colnames(final)[ncol(final)],
       total_n
     )
+    # p-values of group differences, one per row of the table
+    if (isTRUE(test)) {
+      final$p <- .report_sample_pvalues(
+        data,
+        setdiff(variables, by),
+        groups,
+        centrality
+      )
+    }
     final
   } else {
     .generate_descriptive_table(
@@ -362,6 +421,79 @@ report_sample <- function(
         ci_correct = ci_correct
       )
     })
+  )
+}
+
+
+# p-values of group differences -----------------------------------------
+
+# Returns one string per row of the descriptive table. Variables with several
+# rows (factors with more than two levels) have the p-value in the first row.
+.report_sample_pvalues <- function(data, variables, groups, centrality) {
+  g <- interaction(groups, drop = TRUE)
+  unlist(
+    lapply(variables, function(v) {
+      x <- data[[v]]
+      x <- .report_sample_test_input(x)
+      p <- .report_sample_test(x, g, centrality, name = v)
+      n_rows <- if (is.numeric(x) || nlevels(x) <= 2L) 1L else nlevels(x)
+      p_text <- if (is.na(p)) "" else insight::format_p(p, name = NULL)
+      c(p_text, rep("", n_rows - 1L))
+    }),
+    use.names = FALSE
+  )
+}
+
+# Dates and date-times are tested as numeric. Other non-numeric variables
+# (logical, character) are tested as factors.
+.report_sample_test_input <- function(x) {
+  if (inherits(x, c("Date", "POSIXct", "difftime"))) {
+    as.numeric(x)
+  } else if (is.numeric(x) || is.factor(x)) {
+    x
+  } else {
+    factor(x)
+  }
+}
+
+.report_sample_test <- function(x, g, centrality, name = "") {
+  keep <- stats::complete.cases(x, g)
+  x <- x[keep]
+  g <- droplevels(g[keep])
+  if (nlevels(g) < 2L) {
+    return(NA_real_)
+  }
+  tryCatch(
+    suppressWarnings({
+      if (is.numeric(x)) {
+        two <- nlevels(g) == 2L
+        if (centrality == "mean") {
+          res <- if (two) stats::t.test(x ~ g) else stats::oneway.test(x ~ g)
+        } else if (two) {
+          res <- stats::wilcox.test(x ~ g)
+        } else {
+          res <- stats::kruskal.test(x ~ g)
+        }
+      } else {
+        x <- droplevels(x)
+        if (nlevels(x) < 2L) {
+          return(NA_real_)
+        }
+        tab <- table(x, g)
+        res <- stats::chisq.test(tab)
+        # Fisher's exact test is only feasible for 2x2 tables
+        if (all(dim(tab) == 2L) && any(res$expected < 5)) {
+          res <- stats::fisher.test(tab)
+        }
+      }
+      res$p.value
+    }),
+    error = function(e) {
+      insight::format_warning(
+        sprintf("Could not compute the test for `%s`: %s", name, conditionMessage(e))
+      )
+      NA_real_
+    }
   )
 }
 
@@ -497,6 +629,10 @@ report_sample <- function(
 
 .report_sample_row.character <- .report_sample_row.factor
 
+.report_sample_row.logical <- function(x, ...) {
+  .report_sample_row.factor(factor(x, levels = c(FALSE, TRUE)), ...)
+}
+
 
 # Standard error for confidence interval of proportions ----
 
@@ -545,15 +681,9 @@ report_sample <- function(
         1 +
         z * sqrt(z^2 + 2 - 1 / n + 4 * p * (n * quant - 1))) /
         (2 * (n + z^2))
-      # close to 0 or 1, then CI is 0 resp. 1
-      fix_ci <- p < 0.00001 | ci_low < 0.00001
-      if (any(fix_ci)) {
-        ci_low[fix_ci] <- 0
-      }
-      fix_ci <- p > 0.99999 | ci_high > 0.99999
-      if (any(fix_ci)) {
-        ci_high[fix_ci] <- 1
-      }
+      # Skip undefined intervals when clamping bounds near zero or one.
+      ci_low[which(p < 0.00001 | ci_low < 0.00001)] <- 0
+      ci_high[which(p > 0.99999 | ci_high > 0.99999)] <- 1
       out <- list(ci_low = ci_low, ci_high = ci_high)
     } else {
       prop <- (2 * n * p) + z^2
