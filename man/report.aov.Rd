@@ -13,9 +13,9 @@
 \usage{
 \method{report}{aov}(x, ...)
 
-\method{report_effectsize}{aov}(x, include_intercept = FALSE, ...)
+\method{report_effectsize}{aov}(x, include_intercept = FALSE, es_type = NULL, ...)
 
-\method{report_table}{aov}(x, include_intercept = FALSE, ...)
+\method{report_table}{aov}(x, include_intercept = FALSE, es_type = NULL, ...)
 
 \method{report_statistics}{aov}(x, table = NULL, ...)
 
@@ -33,6 +33,13 @@
 \item{...}{Arguments passed to or from other methods.}
 
 \item{include_intercept}{Set to \code{TRUE} to include the intercept (relevant for type-3 ANOVA tables).}
+
+\item{es_type}{Effect size to report: \code{"eta"} (default), \code{"omega"} or
+\code{"epsilon"}. The effect sizes are obtained from
+\code{\link[parameters:model_parameters]{parameters::model_parameters()}}. Further arguments of
+\code{\link[parameters:model_parameters]{parameters::model_parameters()}} such as \code{partial}, \code{generalized} and \code{ci}
+are passed on. Effect sizes of \code{aovlist} objects are computed with
+\code{\link[effectsize:effectsize]{effectsize::effectsize()}}.}
 
 \item{table}{Provide the output of \code{report_table()} to avoid its re-computation.}
 
@@ -55,6 +62,9 @@ r
 summary(r)
 as.data.frame(r)
 summary(as.data.frame(r))
+
+# Omega squared instead of eta squared
+report(model, es_type = "omega", partial = FALSE)
 }
 \seealso{
 Specific components of reports (especially for stats models):
