@@ -56,6 +56,12 @@
 * `report()` supports `t_test()`, `wilcox_test()` and the pairwise tests of
   the rstatix package (#111).
 
+* `report()` supports linear `fixest` models fitted with `fixest::feols()`
+  (#477). The text lists the absorbed fixed effects, reports the R2 within the
+  fixed effects, and states the type of the standard errors (IID or clustered).
+  Standardized parameters are not reported. Other `fixest` estimators, e.g.
+  `fepois()`, give an error.
+
 ## Changes
 
 * New `print_md()` and `print_html()` methods for the objects returned by
