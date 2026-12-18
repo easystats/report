@@ -711,11 +711,7 @@ report_sample <- function(
 #' @export
 print.report_sample <- function(x, layout = "horizontal", ...) {
   layout <- match.arg(layout, choices = c("horizontal", "vertical"))
-  if (isTRUE(attributes(x)$weighted)) {
-    header <- "# Descriptive Statistics (weighted)\n\n"
-  } else {
-    header <- "# Descriptive Statistics\n\n"
-  }
+  header <- paste0("# ", .sample_caption(x), "\n\n")
 
   if (layout == "vertical") {
     x <- datawizard::data_transpose(x, colnames = TRUE, rownames = "Groups")

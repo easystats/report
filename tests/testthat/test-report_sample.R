@@ -397,3 +397,20 @@ test_that("corrected logical proportions retain undefined intervals for missing 
   expect_identical(corrected[["missing (n=2)"]], ordinary[["missing (n=2)"]])
   expect_match(corrected[["observed (n=2)"]], "50.0 [", fixed = TRUE)
 })
+
+test_that("print.report_sample shows the caption of detail_indices = FALSE (#411)", {
+  x <- report_sample(
+    iris,
+    select = c("Sepal.Length", "Species"),
+    detail_indices = FALSE
+  )
+  out <- paste(capture.output(print(x)), collapse = "\n")
+  expect_match(
+    out,
+    "# Descriptive Statistics: Mean (SD) for numeric variables",
+    fixed = TRUE
+  )
+  out <- paste(capture.output(print(report_sample(iris, select = "Sepal.Length"))), collapse = "\n")
+  expect_match(out, "# Descriptive Statistics\n", fixed = TRUE)
+  expect_no_match(out, "Mean (SD) for", fixed = TRUE)
+})
