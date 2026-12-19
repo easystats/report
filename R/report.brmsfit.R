@@ -167,11 +167,17 @@ report_priors.brmsfit <- function(x, ...) {
   prior_descriptions <- vector("character", length = 0L)
 
   # Group parameters by type for cleaner reporting
-  intercept_params <- params[params$Parameter == "(Intercept)", ]
-  slope_params <- params[
-    params$Parameter != "(Intercept)" &
-      !grepl("^(sigma|sd_|cor_)", params$Parameter),
-  ]
+  # ordinal models have one intercept (threshold) per category boundary
+  is_intercept <- .is_bayesian_intercept(params$Parameter) |
+    grepl("^b_Intercept\\[[0-9]+\\]$", params$Parameter)
+  is_scale <- grepl("^(sigma|sd_|cor_)", params$Parameter)
+  # terms of distributional parameters, e.g. "b_sigma_Intercept"
+  is_other <- !is_intercept &
+    !is_scale &
+    !.brms_conditional(x, params$Parameter)
+  intercept_params <- params[is_intercept, ]
+  slope_params <- params[!is_intercept & !is_scale & !is_other, ]
+  other_params <- params[is_other, ]
   scale_params <- params[grepl("^(sigma|sd_)", params$Parameter), ]
 
   # Helper function to format individual priors with mathematical notation
@@ -227,22 +233,34 @@ report_priors.brmsfit <- function(x, ...) {
     intercept_desc <- sapply(seq_len(nrow(intercept_params)), function(i) {
       format_prior(intercept_params[i, ])
     })
+    intercept_label <- if (nrow(intercept_params) > 1L) {
+      "Intercepts"
+    } else {
+      "Intercept"
+    }
+    if (.brms_centered_intercept(x)) {
+      intercept_label <- paste(intercept_label, "(centered predictors)")
+    }
     if (length(unique(intercept_desc)) == 1L) {
       prior_descriptions <- c(
         prior_descriptions,
-        paste0("Intercept ~ ", intercept_desc[1])
+        paste0(intercept_label, " ~ ", intercept_desc[1])
       )
     } else {
       prior_descriptions <- c(
         prior_descriptions,
-        paste0("Intercepts ~ ", datawizard::text_concatenate(intercept_desc))
+        paste0(
+          intercept_label,
+          " ~ ",
+          datawizard::text_concatenate(intercept_desc)
+        )
       )
     }
   }
 
   # Process slope parameters
   if (nrow(slope_params) > 0) {
-    slope_names <- slope_params$Parameter
+    slope_names <- unname(.brms_pretty_names(x, slope_params$Parameter))
     slope_desc <- sapply(seq_len(nrow(slope_params)), function(i) {
       format_prior(slope_params[i, ])
     })
@@ -268,6 +286,19 @@ report_priors.brmsfit <- function(x, ...) {
     }
   }
 
+  # Process terms of distributional parameters
+  if (nrow(other_params) > 0) {
+    other_desc <- sapply(seq_len(nrow(other_params)), function(i) {
+      format_prior(other_params[i, ])
+    })
+    prior_descriptions <- c(
+      prior_descriptions,
+      datawizard::text_concatenate(
+        paste0(other_params$Parameter, " ~ ", other_desc)
+      )
+    )
+  }
+
   # Process scale/sigma parameters
   if (nrow(scale_params) > 0) {
     scale_desc <- sapply(seq_len(nrow(scale_params)), function(i) {
@@ -283,18 +314,23 @@ report_priors.brmsfit <- function(x, ...) {
       desc
     })
 
-    if (length(unique(scale_desc)) == 1L && nrow(scale_params) > 1L) {
+    scale_names <- gsub(
+      "sigma",
+      "\u03c3",
+      scale_params$Parameter,
+      fixed = TRUE
+    )
+    if (length(unique(scale_desc)) == 1L) {
+      # residual and group-level SDs can share one prior
       prior_descriptions <- c(
         prior_descriptions,
-        paste0("Residual SD (\u03c3) ~ ", scale_desc[1])
+        paste0(
+          datawizard::text_concatenate(scale_names),
+          " ~ ",
+          scale_desc[1]
+        )
       )
     } else {
-      scale_names <- gsub(
-        "sigma",
-        "\u03c3",
-        scale_params$Parameter,
-        fixed = TRUE
-      )
       individual_scales <- paste0(scale_names, " ~ ", scale_desc)
       prior_descriptions <- c(
         prior_descriptions,
@@ -335,3 +371,59 @@ report_intercept.brmsfit <- report_intercept.stanreg
 
 #' @export
 report_info.brmsfit <- report_info.stanreg
+
+
+# helpers -----------------------------------------------------------------
+
+# brms names population-level effects "b_<term>". This returns the names that
+# other models use, such as "(Intercept)" and "wt".
+#' @keywords internal
+.brms_pretty_names <- function(x, parameters) {
+  out <- stats::setNames(parameters, parameters)
+  # multivariate models repeat each term for every response
+  if (insight::is_multivariate(x)) {
+    return(out)
+  }
+  cleaned <- .brms_conditional_terms(x)
+  matched <- match(parameters, cleaned$Parameter)
+  found <- !is.na(matched)
+  # write interactions as parameters::format_parameters() does
+  out[found] <- gsub(
+    ":",
+    " × ",
+    cleaned$Cleaned_Parameter[matched[found]],
+    fixed = TRUE
+  )
+  out
+}
+
+# TRUE for terms of the conditional (mean) model
+#' @keywords internal
+.brms_conditional <- function(x, parameters) {
+  parameters %in% .brms_conditional_terms(x)$Parameter
+}
+
+#' @keywords internal
+.brms_conditional_terms <- function(x) {
+  cleaned <- tryCatch(insight::clean_parameters(x), error = function(e) NULL)
+  columns <- c("Parameter", "Component", "Cleaned_Parameter")
+  if (!all(columns %in% names(cleaned))) {
+    return(data.frame(
+      Parameter = character(0),
+      Cleaned_Parameter = character(0),
+      stringsAsFactors = FALSE
+    ))
+  }
+  cleaned[cleaned$Component == "conditional", ]
+}
+
+# brms sets the prior of class "Intercept" on the intercept for centered
+# predictors (see the `center` argument of `brms::brmsformula()`)
+#' @keywords internal
+.brms_centered_intercept <- function(x) {
+  priors <- x$prior
+  if (!all(c("class", "dpar", "resp") %in% names(priors))) {
+    return(FALSE)
+  }
+  any(priors$class == "Intercept" & !nzchar(priors$dpar) & !nzchar(priors$resp))
+}

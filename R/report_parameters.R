@@ -193,6 +193,8 @@ print.report_parameters <- function(x, ...) {
       }
     }
     names(pretty_name) <- params$Parameter
+  } else if (inherits(x, "brmsfit") && !insight::is_multivariate(x)) {
+    pretty_name <- .brms_pretty_names(x, params$Parameter)
   } else {
     # Try to get formatted parameter names from the model
     # If this fails (e.g., with mock objects), fall back to using parameter names from table
