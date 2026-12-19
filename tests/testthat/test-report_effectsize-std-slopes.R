@@ -89,6 +89,10 @@ test_that("report_effectsize.glm labels slopes of non-logit models by predictor 
 })
 
 test_that("report_effectsize.brmsfit labels slopes by predictor type", {
+  skip_on_cran()
+  skip_if_not_installed("curl")
+  skip_if_not_installed("httr2")
+  skip_if_offline()
   skip_if_not_installed("brms")
   m <- insight::download_model("brms_1")
   skip_if(is.null(m))
