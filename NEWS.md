@@ -58,6 +58,8 @@
 
 ## Changes
 
+* `report_effectsize()` for `lm`, `glm`, `merMod`, `stanreg`, `brmsfit` and related regression models no longer labels all standardized slopes with Cohen's d benchmarks. Standardized slopes of continuous predictors are labelled with the benchmarks for r (Funder, 2019) and standardized slopes of factor levels with the benchmarks for d (Cohen, 1988). The intercept, interactions and transformed terms are not labelled. The text names both rule sets and states that the benchmarks describe zero-order effects while standardized slopes are partial effects. Logistic models keep their odds ratio labels (#204, #97).
+
 * New `print_md()` and `print_html()` methods for the objects returned by
   `report()`, `report_text()`, `report_parameters()` and other text elements.
   They return Markdown or HTML for use in R Markdown and Quarto documents (#91).
