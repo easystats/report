@@ -58,6 +58,12 @@
 
 ## Changes
 
+* `report_table()` includes standard errors for standardized coefficients when
+  effectsize supplies them. The column is `Std_Coefficient_SE` for coefficients
+  and e.g. `Std_Odds_Ratio_SE` for odds ratios. The standard errors condition on
+  the scales used for standardization and use the delta method for exponentiated
+  estimates (#94).
+
 * New `print_md()` and `print_html()` methods for the objects returned by
   `report()`, `report_text()`, `report_parameters()` and other text elements.
   They return Markdown or HTML for use in R Markdown and Quarto documents (#91).
