@@ -21,6 +21,11 @@
     error = function(e) NULL
   )
 
+  # parameters returns the table without effect size if effectsize fails
+  if (is.null(friedman_table$Kendalls_W)) {
+    .fail_rank_effectsize("Kendall's W")
+  }
+
   # Extract CI level if present
   ci <- if (is.null(friedman_table)) NULL else attributes(friedman_table)$ci
 
