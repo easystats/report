@@ -115,6 +115,11 @@
 
 ## Bug fixes
 
+* Regression model reports handle tables without a bootstrap attribute (#187).
+
+* Model descriptions for univariate brms meta-analyses keep the response
+  expression from the fitted formula (#187).
+
 * `report()` and `format_model()` describe `coxph` models as Cox proportional
   hazards models and `clogit` models as conditional logistic models, instead
   of logistic models. All `survreg` models are described as survival models,
