@@ -7,7 +7,7 @@ output: github_document
 ```{r, message=FALSE, warning=FALSE, echo=FALSE}
 knitr::opts_chunk$set(
   collapse = TRUE,
-  dpi = 300,
+  dpi = 150,
   fig.path = "man/figures/",
   comment = "#",
   message = FALSE,
@@ -24,12 +24,8 @@ library(dplyr)
 library(report)
 ```
 
-[![R-CMD-check](https://github.com/easystats/report/actions/workflows/R-CMD-check-main.yml/badge.svg)](https://github.com/easystats/report/actions)
-[![CRAN](http://www.r-pkg.org/badges/version/report)](https://cran.r-project.org/package=report)
-[![r-universe](https://easystats.r-universe.dev/badges/report)](https://easystats.r-universe.dev/report)
-[![downloads](http://cranlogs.r-pkg.org/badges/report)](https://cran.r-project.org/package=report)
+[![downloads](https://cranlogs.r-pkg.org/badges/report)](https://cran.r-project.org/package=report)
 [![total](https://cranlogs.r-pkg.org/badges/grand-total/report)](https://cranlogs.r-pkg.org/)
-[![stars](https://img.shields.io/github/stars/easystats/report?style=social)](https://github.com/easystats/report)
 
 ***"From R to your manuscript"***
 
@@ -43,6 +39,9 @@ report(model)
 ```
 
 ## Installation
+
+[![CRAN](https://www.r-pkg.org/badges/version/report)](https://cran.r-project.org/package=report) [![report status badge](https://easystats.r-universe.dev/badges/report)](https://easystats.r-universe.dev)
+[![codecov](https://codecov.io/gh/easystats/report/branch/main/graph/badge.svg)](https://app.codecov.io/gh/easystats/report)
 
 The package is available on `CRAN` and can be downloaded by running:
 
@@ -73,9 +72,10 @@ library("report")
 
 ## Documentation
 
-The package documentation can be found [**here**](https://easystats.github.io/report/). 
+[![Documentation](https://img.shields.io/badge/documentation-report-orange.svg?colorB=E91E63)](https://easystats.github.io/report/)
+[![Features](https://img.shields.io/badge/features-report-orange.svg?colorB=2196F3)](https://easystats.github.io/report/reference/index.html)
 
-## Report all the things 
+## Report all the things
 
 <a href=https://easystats.github.io/report/><img src="man/figures/allthethings.jpg" height="60" alt="All the things meme by Allie Brosh" ></a>
 
