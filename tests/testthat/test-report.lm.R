@@ -242,3 +242,44 @@ test_that("report.lm writes 'not statistically significant' (#158)", {
   expect_match(r, "is not statistically significant and", fixed = TRUE)
   expect_no_match(r, "non-significant", fixed = TRUE)
 })
+
+test_that("digits sets the decimals of statistics in the text", {
+  model <- lm(Sepal.Length ~ Petal.Length, data = iris)
+  txt2 <- as.character(report(model))
+  txt3 <- as.character(report(model, digits = 3))
+
+  expect_match(txt2, "R2 = 0.76", fixed = TRUE)
+  expect_match(txt3, "R2 = 0.760", fixed = TRUE)
+  expect_match(txt3, "adj. R2 = 0.758", fixed = TRUE)
+  expect_match(txt3, "beta = 0.409, 95% CI [0.372, 0.446]", fixed = TRUE)
+  expect_match(txt3, "Std. beta = 0.872", fixed = TRUE)
+  expect_match(txt3, "t(148) = 21.646", fixed = TRUE)
+  expect_match(txt3, "F(1, 148) = 468.550", fixed = TRUE)
+  # p-values keep the APA format
+  expect_match(txt3, "p < .001", fixed = TRUE)
+  expect_identical(
+    as.character(report(model, digits = 2)),
+    txt2
+  )
+  expect_match(
+    as.character(report_statistics(model, digits = 3))[2],
+    "Std. beta = 0.872",
+    fixed = TRUE
+  )
+})
+
+test_that("digits applies to GLM estimates and fit indices", {
+  model <- glm(vs ~ disp, data = mtcars, family = binomial())
+  text <- as.character(report(model, include_effectsize = FALSE, digits = 3))
+
+  expect_match(text, "Tjur's R2 = 0.535", fixed = TRUE)
+  expect_match(text, "beta = -0.022, 95% CI", fixed = TRUE)
+  expect_match(text, "p = 0.002", fixed = TRUE)
+})
+
+test_that("precision leaves positional arguments available to existing callers", {
+  model <- lm(Sepal.Length ~ Petal.Length, data = iris)
+  text <- as.character(report_statistics(model, NULL, FALSE, FALSE, 0.9))
+
+  expect_match(text[2], "beta = 0.41, 95% CI", fixed = TRUE)
+})

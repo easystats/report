@@ -132,6 +132,10 @@
   terms such as `factor(cyl)` to their parameters, so they are no longer printed
   in separate rows without a parameter name (#4).
 
+* The `digits` argument of `report()` for linear and generalized linear
+  models sets the number of decimals for estimates, confidence intervals,
+  test statistics and R2 in the text. The default is two decimal places (#277).
+
 * `report()` keeps `OR`, `RR`, and `IRR` labels when the parameter table's
   `Component` column is entirely `NA` (#182).
 
