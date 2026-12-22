@@ -43,32 +43,25 @@ report(model)
 [![CRAN](https://www.r-pkg.org/badges/version/report)](https://cran.r-project.org/package=report) [![report status badge](https://easystats.r-universe.dev/badges/report)](https://easystats.r-universe.dev)
 [![codecov](https://codecov.io/gh/easystats/report/branch/main/graph/badge.svg)](https://app.codecov.io/gh/easystats/report)
 
-The package is available on `CRAN` and can be downloaded by running:
+The *report* package is available on CRAN, while its latest development version is available on R-universe (from _rOpenSci_).
 
-```{r eval=FALSE}
-install.packages("report")
-```
+Type | Source | Command
+---|---|---
+  Release | CRAN | `install.packages("report")`
+Development | R-universe | `install.packages("report", repos = "https://easystats.r-universe.dev")`
 
-If you would instead like to experiment with the development version, you can
-download it from `GitHub`:
+Once you have downloaded the package, you can then load it using:
 
-```{r eval=FALSE}
-install.packages("remotes")
-remotes::install_github("easystats/report") # You only need to do that once
-```
-
-Load the package every time you start R
-
-```{r}
+```{r, eval=FALSE}
 library("report")
 ```
 
-> **Tip**
+> **Tip:**
 >
-> **Instead of `library(report)`, use `library(easystats)`.**
-> **This will make all features of the  easystats-ecosystem available.**
+> Instead of `library(report)`, use `library(easystats)`.
+> This will make all features of the  easystats-ecosystem available.
 >
-> **To stay updated, use `easystats::install_latest()`.**
+> To stay updated, use `easystats::install_latest()`.
 
 ## Documentation
 

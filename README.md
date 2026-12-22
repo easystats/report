@@ -43,32 +43,26 @@ report(model)
 badge](https://easystats.r-universe.dev/badges/report)](https://easystats.r-universe.dev)
 [![codecov](https://codecov.io/gh/easystats/report/branch/main/graph/badge.svg)](https://app.codecov.io/gh/easystats/report)
 
-The package is available on `CRAN` and can be downloaded by running:
+The *report* package is available on CRAN, while its latest development
+version is available on R-universe (from *rOpenSci*).
 
-``` r
-install.packages("report")
-```
+| Type | Source | Command |
+|----|----|----|
+| Release | CRAN | `install.packages("report")` |
+| Development | R-universe | `install.packages("report", repos = "https://easystats.r-universe.dev")` |
 
-If you would instead like to experiment with the development version,
-you can download it from `GitHub`:
-
-``` r
-install.packages("remotes")
-remotes::install_github("easystats/report") # You only need to do that once
-```
-
-Load the package every time you start R
+Once you have downloaded the package, you can then load it using:
 
 ``` r
 library("report")
 ```
 
-> **Tip**
+> **Tip:**
 >
-> **Instead of `library(report)`, use `library(easystats)`.** **This
-> will make all features of the easystats-ecosystem available.**
+> Instead of `library(report)`, use `library(easystats)`. This will make
+> all features of the easystats-ecosystem available.
 >
-> **To stay updated, use `easystats::install_latest()`.**
+> To stay updated, use `easystats::install_latest()`.
 
 ## Documentation
 
@@ -262,17 +256,17 @@ report(model)
     # (formula: mpg ~ qsec + wt). Priors over parameters were all set as normal (mean
     # = 0.00, SD = 8.43; mean = 0.00, SD = 15.40) distributions. The model's
     # explanatory power is substantial (R2 = 0.81, 95% CI [0.70, 0.89], adj. R2 =
-    # 0.79). The model's intercept, corresponding to qsec = 0 and wt = 0, is at 19.98
-    # (95% CI [8.91, 30.41]). Within this model:
+    # 0.78). The model's intercept, corresponding to qsec = 0 and wt = 0, is at 19.90
+    # (95% CI [9.04, 30.16]). Within this model:
     # 
-    #   - The effect of qsec (Median = 0.92, 95% CI [0.39, 1.48]) has a 99.90%
-    # probability of being positive (> 0), 99.20% of being significant (> 0.30), and
-    # 0.20% of being large (> 1.81). The estimation successfully converged (Rhat =
-    # 1.001) and the indices are reliable (ESS = 1322)
-    #   - The effect of wt (Median = -5.07, 95% CI [-6.00, -4.03]) has a 100.00%
+    #   - The effect of qsec (Median = 0.93, 95% CI [0.40, 1.47]) has a 99.90%
+    # probability of being positive (> 0), 98.70% of being significant (> 0.30), and
+    # 0.15% of being large (> 1.81). The estimation successfully converged (Rhat =
+    # 1.000) and the indices are reliable (ESS = 1132)
+    #   - The effect of wt (Median = -5.05, 95% CI [-6.13, -4.08]) has a 100.00%
     # probability of being negative (< 0), 100.00% of being significant (< -0.30),
     # and 100.00% of being large (< -1.81). The estimation successfully converged
-    # (Rhat = 0.998) and the indices are reliable (ESS = 1313)
+    # (Rhat = 1.001) and the indices are reliable (ESS = 1412)
     # 
     # Following the Sequential Effect eXistence and sIgnificance Testing (SEXIT)
     # framework, we report the median of the posterior distribution and its 95% CI
