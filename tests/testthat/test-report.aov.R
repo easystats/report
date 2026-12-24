@@ -284,7 +284,7 @@ test_that("report.aov names the sums of squares type", {
 test_that("report.aov names the contrast coding with include_contrasts", {
   withr::local_options(contrasts = c("contr.sum", "contr.poly"))
   d <- iris
-  d$Cat1 <- rep(c("A", "B"), length.out = nrow(d))
+  d$Cat1 <- rep_len(c("A", "B"), nrow(d))
   m <- aov(Sepal.Length ~ Species * Cat1, data = d)
   txt <- as.character(report(m, include_contrasts = TRUE))
   expect_match(txt, "contrasts: Species = contr.sum, Cat1 = contr.sum", fixed = TRUE)
