@@ -115,6 +115,10 @@
 
 ## Bug fixes
 
+* `report()` for chi-squared tests and Fisher's exact tests prints the names of
+  all effect sizes, for example `Cohen's w` instead of `Cohens_w`. `type =
+  "cohens_h"` and `type = "oddsratio"` no longer need the `rules` argument.
+
 * `report()` and `format_model()` describe `coxph` models as Cox proportional
   hazards models and `clogit` models as conditional logistic models, instead
   of logistic models. All `survreg` models are described as survival models,
