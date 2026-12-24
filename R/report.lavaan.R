@@ -183,6 +183,9 @@ report_modification_indices.lavaan <- function(
   ...
 ) {
   insight::check_if_installed("lavaan")
+  if (!is.numeric(n_max) || length(n_max) != 1L || is.na(n_max) || n_max < 1) {
+    insight::format_error("`n_max` must be a single number of at least 1.")
+  }
   mi <- as.data.frame(lavaan::modindices(x, sort. = TRUE, ...))
   mi <- mi[!is.na(mi$mi) & mi$mi >= threshold, , drop = FALSE]
   mi <- mi[order(mi$mi, decreasing = TRUE), , drop = FALSE]

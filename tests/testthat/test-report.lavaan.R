@@ -83,6 +83,8 @@ test_that("report_modification_indices", {
   expect_match(as.character(r1), "The largest is y1 ~~ y3", fixed = TRUE)
   expect_false(grepl("y2 ~~ y4", as.character(r1), fixed = TRUE))
 
+  expect_error(report_modification_indices(m, n_max = 0), "at least 1", fixed = TRUE)
+
   # nothing above the threshold
   expect_identical(
     as.character(report_modification_indices(m, threshold = 100)),
