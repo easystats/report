@@ -42,3 +42,11 @@ test_that("report works for correlation::correlation() (#248)", {
   txt <- as.character(report(correlation::correlation(mtcars[1:2])))
   expect_false(grepl("adjusted", txt, fixed = TRUE))
 })
+
+test_that("report names the group of grouped correlations", {
+  grouped <- datawizard::data_group(iris[c("Sepal.Length", "Sepal.Width", "Species")], "Species")
+  r <- correlation::correlation(grouped)
+  txt <- as.character(report(r))
+  expect_match(txt, "Sepal.Width in group setosa is positive", fixed = TRUE)
+  expect_match(txt, sprintf("r = %s", insight::format_value(r$r[1L])), fixed = TRUE)
+})

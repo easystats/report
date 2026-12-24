@@ -113,7 +113,8 @@ report_text.easycorrelation <- function(x, ...) {
       "Only frequentist correlations with p-values are supported."
     )
   }
-  estimate <- names(tab)[3L]
+  # the coefficient follows the two variable names; grouped data add a first column
+  estimate <- names(tab)[match("Parameter2", names(tab)) + 1L]
   statistic <- intersect(c("t", "S", "z"), names(tab))[1L]
   # coefficients are in the order of Pearson, Spearman, Kendall
   interpretation <- effectsize::interpret_r(tab[[estimate]], ...)
@@ -176,6 +177,7 @@ report_text.easycorrelation <- function(x, ...) {
     tab$Parameter1,
     " and ",
     tab$Parameter2,
+    if ("Group" %in% names(tab)) paste0(" in group ", tab$Group),
     " is ",
     effectsize::interpret_direction(tab[[estimate]]),
     ", statistically ",
