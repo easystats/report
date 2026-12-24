@@ -1,12 +1,8 @@
 
 # report <img src='man/figures/logo.png' align="right" height="139" />
 
-[![R-CMD-check](https://github.com/easystats/report/actions/workflows/R-CMD-check-main.yml/badge.svg)](https://github.com/easystats/report/actions)
-[![CRAN](http://www.r-pkg.org/badges/version/report)](https://cran.r-project.org/package=report)
-[![r-universe](https://easystats.r-universe.dev/badges/report)](https://easystats.r-universe.dev/report)
-[![downloads](http://cranlogs.r-pkg.org/badges/report)](https://cran.r-project.org/package=report)
+[![downloads](https://cranlogs.r-pkg.org/badges/report)](https://cran.r-project.org/package=report)
 [![total](https://cranlogs.r-pkg.org/badges/grand-total/report)](https://cranlogs.r-pkg.org/)
-[![stars](https://img.shields.io/github/stars/easystats/report?style=social)](https://github.com/easystats/report)
 
 ***“From R to your manuscript”***
 
@@ -42,37 +38,36 @@ report(model)
 
 ## Installation
 
-The package is available on `CRAN` and can be downloaded by running:
+[![CRAN](https://www.r-pkg.org/badges/version/report)](https://cran.r-project.org/package=report)
+[![report status
+badge](https://easystats.r-universe.dev/badges/report)](https://easystats.r-universe.dev)
+[![codecov](https://codecov.io/gh/easystats/report/branch/main/graph/badge.svg)](https://app.codecov.io/gh/easystats/report)
 
-``` r
-install.packages("report")
-```
+The *report* package is available on CRAN, while its latest development
+version is available on R-universe (from *rOpenSci*).
 
-If you would instead like to experiment with the development version,
-you can download it from `GitHub`:
+| Type | Source | Command |
+|----|----|----|
+| Release | CRAN | `install.packages("report")` |
+| Development | R-universe | `install.packages("report", repos = "https://easystats.r-universe.dev")` |
 
-``` r
-install.packages("remotes")
-remotes::install_github("easystats/report") # You only need to do that once
-```
-
-Load the package every time you start R
+Once you have downloaded the package, you can then load it using:
 
 ``` r
 library("report")
 ```
 
-> **Tip**
+> **Tip:**
 >
-> **Instead of `library(report)`, use `library(easystats)`.** **This
-> will make all features of the easystats-ecosystem available.**
+> Instead of `library(report)`, use `library(easystats)`. This will make
+> all features of the easystats-ecosystem available.
 >
-> **To stay updated, use `easystats::install_latest()`.**
+> To stay updated, use `easystats::install_latest()`.
 
 ## Documentation
 
-The package documentation can be found
-[**here**](https://easystats.github.io/report/).
+[![Documentation](https://img.shields.io/badge/documentation-report-orange.svg?colorB=E91E63)](https://easystats.github.io/report/)
+[![Features](https://img.shields.io/badge/features-report-orange.svg?colorB=2196F3)](https://easystats.github.io/report/reference/index.html)
 
 ## Report all the things
 
@@ -177,7 +172,7 @@ aov(Sepal.Length ~ Species, data = iris) %>%
   report()
 ```
 
-    # The ANOVA (formula: Sepal.Length ~ Species) suggests that:
+    # The Type I ANOVA (formula: Sepal.Length ~ Species) suggests that:
     # 
     #   - The main effect of Species is statistically significant and large (F(2, 147)
     # = 119.26, p < .001; Eta2 = 0.62, 95% CI [0.54, 1.00])
@@ -200,12 +195,12 @@ report(model)
     # (Tjur's R2 = 0.51). The model's intercept, corresponding to mpg = 0 and drat =
     # 0, is at -33.43 (95% CI [-77.90, 3.25], p = 0.083). Within this model:
     # 
-    #   - The effect of mpg is statistically non-significant and positive (beta = 1.79,
+    #   - The effect of mpg is not statistically significant and positive (beta = 1.79,
     # 95% CI [-0.10, 4.05], p = 0.066; Std. beta = 3.63, 95% CI [1.36, 7.50])
-    #   - The effect of drat is statistically non-significant and positive (beta =
+    #   - The effect of drat is not statistically significant and positive (beta =
     # 5.96, 95% CI [-3.75, 16.26], p = 0.205; Std. beta = -0.36, 95% CI [-1.96,
     # 0.98])
-    #   - The effect of mpg × drat is statistically non-significant and negative (beta
+    #   - The effect of mpg × drat is not statistically significant and negative (beta
     # = -0.33, 95% CI [-0.83, 0.15], p = 0.141; Std. beta = -1.07, 95% CI [-2.66,
     # 0.48])
     # 
@@ -260,18 +255,18 @@ report(model)
     # of 1000 iterations and a warmup of 500) to predict mpg with qsec and wt
     # (formula: mpg ~ qsec + wt). Priors over parameters were all set as normal (mean
     # = 0.00, SD = 8.43; mean = 0.00, SD = 15.40) distributions. The model's
-    # explanatory power is substantial (R2 = 0.81, 95% CI [0.71, 0.90], adj. R2 =
-    # 0.79). The model's intercept, corresponding to qsec = 0 and wt = 0, is at 19.67
-    # (95% CI [8.34, 30.67]). Within this model:
+    # explanatory power is substantial (R2 = 0.81, 95% CI [0.70, 0.89], adj. R2 =
+    # 0.78). The model's intercept, corresponding to qsec = 0 and wt = 0, is at 19.90
+    # (95% CI [9.04, 30.16]). Within this model:
     # 
-    #   - The effect of qsec (Median = 0.93, 95% CI [0.39, 1.51]) has a 99.90%
-    # probability of being positive (> 0), 98.65% of being significant (> 0.30), and
-    # 0.30% of being large (> 1.81). The estimation successfully converged (Rhat =
-    # 1.000) and the indices are reliable (ESS = 1762)
-    #   - The effect of wt (Median = -5.05, 95% CI [-6.01, -4.05]) has a 100.00%
+    #   - The effect of qsec (Median = 0.93, 95% CI [0.40, 1.47]) has a 99.90%
+    # probability of being positive (> 0), 98.70% of being significant (> 0.30), and
+    # 0.15% of being large (> 1.81). The estimation successfully converged (Rhat =
+    # 1.000) and the indices are reliable (ESS = 1132)
+    #   - The effect of wt (Median = -5.05, 95% CI [-6.13, -4.08]) has a 100.00%
     # probability of being negative (< 0), 100.00% of being significant (< -0.30),
     # and 100.00% of being large (< -1.81). The estimation successfully converged
-    # (Rhat = 1.000) and the indices are reliable (ESS = 2213)
+    # (Rhat = 1.001) and the indices are reliable (ESS = 1412)
     # 
     # Following the Sequential Effect eXistence and sIgnificance Testing (SEXIT)
     # framework, we report the median of the posterior distribution and its 95% CI
@@ -335,12 +330,12 @@ referred to as **Table 1**).
 report_sample(iris, by = "Species")
 ```
 
-| Variable               | setosa (n=50) | versicolor (n=50) | virginica (n=50) | Total (n=150) |
-|:-----------------------|:--------------|:------------------|:-----------------|:--------------|
-| Mean Sepal.Length (SD) | 5.01 (0.35)   | 5.94 (0.52)       | 6.59 (0.64)      | 5.84 (0.83)   |
-| Mean Sepal.Width (SD)  | 3.43 (0.38)   | 2.77 (0.31)       | 2.97 (0.32)      | 3.06 (0.44)   |
-| Mean Petal.Length (SD) | 1.46 (0.17)   | 4.26 (0.47)       | 5.55 (0.55)      | 3.76 (1.77)   |
-| Mean Petal.Width (SD)  | 0.25 (0.11)   | 1.33 (0.20)       | 2.03 (0.27)      | 1.20 (0.76)   |
+| Variable | setosa (n=50) | versicolor (n=50) | virginica (n=50) | Total (n=150) |
+|:---|:---|:---|:---|:---|
+| Mean Sepal.Length (SD) | 5.01 (0.35) | 5.94 (0.52) | 6.59 (0.64) | 5.84 (0.83) |
+| Mean Sepal.Width (SD) | 3.43 (0.38) | 2.77 (0.31) | 2.97 (0.32) | 3.06 (0.44) |
+| Mean Petal.Length (SD) | 1.46 (0.17) | 4.26 (0.47) | 5.55 (0.55) | 3.76 (1.77) |
+| Mean Petal.Width (SD) | 0.25 (0.11) | 1.33 (0.20) | 2.03 (0.27) | 1.20 (0.76) |
 
 ### Report system and packages
 
@@ -351,35 +346,35 @@ analysis paragraph about the tools used.
 report(sessionInfo())
 ```
 
-    # Analyses were conducted using the R Statistical language (version 4.4.1; R Core
-    # Team, 2024) on Windows 11 x64 (build 22631), using the packages lme4 (version
-    # 1.1.35.5; Bates D et al., 2015), Matrix (version 1.7.0; Bates D et al., 2024),
-    # Rcpp (version 1.0.13; Eddelbuettel D et al., 2024), rstanarm (version 2.32.1;
-    # Goodrich B et al., 2024), report (version 0.5.9; Makowski D et al., 2023) and
-    # dplyr (version 1.1.4; Wickham H et al., 2023).
+    # Analyses were conducted using the R Statistical language (version 4.6.2; R Core
+    # Team, 2026) on Ubuntu 26.10, using the packages lme4 (version 2.1.0; Bates D et
+    # al., 2015), Matrix (version 1.7.8; Bates D et al., 2026), Rcpp (version 1.1.2;
+    # Eddelbuettel D et al., 2026), rstanarm (version 2.32.2; Goodrich B et al.,
+    # 2025), report (version 0.6.4.29; Makowski D et al., 2023) and dplyr (version
+    # 1.2.1; Wickham H et al., 2026).
     # 
     # References
     # ----------
     #   - Bates D, Mächler M, Bolker B, Walker S (2015). "Fitting Linear Mixed-Effects
     # Models Using lme4." _Journal of Statistical Software_, *67*(1), 1-48.
     # doi:10.18637/jss.v067.i01 <https://doi.org/10.18637/jss.v067.i01>.
-    #   - Bates D, Maechler M, Jagan M (2024). _Matrix: Sparse and Dense Matrix Classes
-    # and Methods_. R package version 1.7-0,
-    # <https://CRAN.R-project.org/package=Matrix>.
+    #   - Bates D, Maechler M, Jagan M (2026). _Matrix: Sparse and Dense Matrix Classes
+    # and Methods_. R package version 1.7-8, <https://codeberg.org/jaganmn/Matrix>.
     #   - Eddelbuettel D, Francois R, Allaire J, Ushey K, Kou Q, Russell N, Ucar I,
-    # Bates D, Chambers J (2024). _Rcpp: Seamless R and C++ Integration_. R package
-    # version 1.0.13, <https://CRAN.R-project.org/package=Rcpp>. Eddelbuettel D,
-    # François R (2011). "Rcpp: Seamless R and C++ Integration." _Journal of
+    # Bates D, Chambers J (2026). _Rcpp: Seamless R and C++ Integration_.
+    # doi:10.32614/CRAN.package.Rcpp <https://doi.org/10.32614/CRAN.package.Rcpp>. R
+    # package version 1.1.2, <https://CRAN.R-project.org/package=Rcpp>. Eddelbuettel
+    # D, François R (2011). "Rcpp: Seamless R and C++ Integration." _Journal of
     # Statistical Software_, *40*(8), 1-18. doi:10.18637/jss.v040.i08
     # <https://doi.org/10.18637/jss.v040.i08>. Eddelbuettel D (2013). _Seamless R and
     # C++ Integration with Rcpp_. Springer, New York. doi:10.1007/978-1-4614-6868-4
-    # <https://doi.org/10.1007/978-1-4614-6868-4>, ISBN 978-1-4614-6867-7.
+    # <https://doi.org/10.1007/978-1-4614-6868-4>. ISBN 978-1-4614-6867-7.
     # Eddelbuettel D, Balamuta J (2018). "Extending R with C++: A Brief Introduction
     # to Rcpp." _The American Statistician_, *72*(1), 28-36.
     # doi:10.1080/00031305.2017.1375990
     # <https://doi.org/10.1080/00031305.2017.1375990>.
-    #   - Goodrich B, Gabry J, Ali I, Brilleman S (2024). "rstanarm: Bayesian applied
-    # regression modeling via Stan." R package version 2.32.1,
+    #   - Goodrich B, Gabry J, Ali I, Brilleman S (2025). "rstanarm: Bayesian applied
+    # regression modeling via Stan." R package version 2.32.2,
     # <https://mc-stan.org/rstanarm/>. Brilleman S, Crowther M, Moreno-Betancur M,
     # Buros Novik J, Wolfe R (2018). "Joint longitudinal and time-to-event models via
     # Stan." StanCon 2018. 10-12 Jan 2018. Pacific Grove, CA, USA.,
@@ -387,13 +382,15 @@ report(sessionInfo())
     #   - Makowski D, Lüdecke D, Patil I, Thériault R, Ben-Shachar M, Wiernik B (2023).
     # "Automated Results Reporting as a Practical Tool to Improve Reproducibility and
     # Methodological Best Practices Adoption." _CRAN_.
+    # doi:10.32614/CRAN.package.report
+    # <https://doi.org/10.32614/CRAN.package.report>.
     # <https://easystats.github.io/report/>.
-    #   - R Core Team (2024). _R: A Language and Environment for Statistical
+    #   - R Core Team (2026). _R: A Language and Environment for Statistical
     # Computing_. R Foundation for Statistical Computing, Vienna, Austria.
+    # doi:10.32614/R.manuals <https://doi.org/10.32614/R.manuals>.
     # <https://www.R-project.org/>.
-    #   - Wickham H, François R, Henry L, Müller K, Vaughan D (2023). _dplyr: A Grammar
-    # of Data Manipulation_. R package version 1.1.4,
-    # <https://CRAN.R-project.org/package=dplyr>.
+    #   - Wickham H, François R, Henry L, Müller K, Vaughan D (2026). _dplyr: A Grammar
+    # of Data Manipulation_. R package version 1.2.1, <https://dplyr.tidyverse.org>.
 
 ## Credits
 
@@ -408,7 +405,7 @@ To cite in publications use:
   M.S., & Wiernik, B.M. (2023). Automated Results Reporting as a
   Practical Tool to Improve Reproducibility and Methodological Best
   Practices Adoption. CRAN. Available from
-  https://easystats.github.io/report/ doi: .
+  https://easystats.github.io/report/ doi: 10.32614/CRAN.package.report
 
 A BibTeX entry for LaTeX users is
 
@@ -417,6 +414,7 @@ A BibTeX entry for LaTeX users is
     author = {Dominique Makowski and Daniel Lüdecke and Indrajeet Patil and Rémi Thériault and Mattan S. Ben-Shachar and Brenton M. Wiernik},
     year = {2023},
     journal = {CRAN},
+    doi = {10.32614/CRAN.package.report},
     url = {https://easystats.github.io/report/},
   }
 ```
