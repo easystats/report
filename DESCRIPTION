@@ -75,6 +75,7 @@ Suggests:
     GLMMadaptive,
     glmmTMB,
     geepack,
+    httr2,
     ivreg,
     knitr,
     lavaan,
