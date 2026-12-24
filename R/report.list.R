@@ -9,10 +9,7 @@
 #' @param ... Arguments passed to the `report()` method of each element.
 #'
 #' @examples
-#' tests <- lapply(
-#'   iris[2:4],
-#'   function(y) t.test(y, iris$Sepal.Length, paired = TRUE)
-#' )
+#' tests <- lapply(iris[2:4], t.test, iris$Sepal.Length, paired = TRUE)
 #' report(tests)
 #' @return A list of objects with class `report`, with one element per element of `x`.
 #' @export

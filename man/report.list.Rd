@@ -13,7 +13,7 @@ objects or models.}
 \item{...}{Arguments passed to the \code{report()} method of each element.}
 }
 \value{
-A list of objects with class de{report}, with one element per element of de{x}.
+A list of objects with class \code{report}, with one element per element of \code{x}.
 }
 \description{
 Report each element of a list, for example the results of \code{lapply()} over
@@ -21,9 +21,6 @@ several tests or models. The method returns a list with the report of each
 element and keeps the names of the list.
 }
 \examples{
-tests <- lapply(
-  iris[2:4],
-  function(y) t.test(y, iris$Sepal.Length, paired = TRUE)
-)
+tests <- lapply(iris[2:4], t.test, iris$Sepal.Length, paired = TRUE)
 report(tests)
 }
