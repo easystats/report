@@ -177,7 +177,8 @@ display.report_table <- function(object, ...) {
 
   # footer for htest objects
   if (!is.null(x$Method)) {
-    caption <- x$Method
+    # tables joined with `c()` can contain several methods
+    caption <- toString(unique(stats::na.omit(x$Method)))
   }
 
   caption
@@ -187,15 +188,15 @@ display.report_table <- function(object, ...) {
 .report_table_footer <- function(x) {
   footer <- NULL
 
-  # footer for htest objects
-  if (is.null(x$Alternative)) {
-    footer <- NULL
-  } else {
+  # footer for htest objects. Tables joined with `c()` have one alternative per
+  # row, and share a footer only if all alternatives are identical.
+  alternative <- unique(x$Alternative)
+  if (length(alternative) == 1L && !is.na(alternative)) {
     footer <- "Alternative hypothesis: "
     if (is.null(x$null.value)) {
       # handle missing null.value
       alt.char <- switch(
-        x$Alternative,
+        alternative,
         two.sided = "two.sided",
         less = "less",
         greater = "greater"
@@ -203,7 +204,7 @@ display.report_table <- function(object, ...) {
       footer <- paste0(footer, alt.char)
     } else if (length(x$null.value) == 1L) {
       alt.char <- switch(
-        x$Alternative,
+        alternative,
         two.sided = "not equal to",
         less = "less than",
         greater = "greater than"
@@ -218,7 +219,7 @@ display.report_table <- function(object, ...) {
         x$null.value
       )
     } else {
-      footer <- paste0(footer, x$Alternative)
+      footer <- paste0(footer, alternative)
     }
 
     footer <- c(paste0("\n", footer), "blue")

@@ -44,7 +44,9 @@ print_html.report_table <- function(x, layout = "horizontal", ...) {
 #' @noRd
 knit_print.report_table <- function(x, layout = "horizontal", ...) {
   if (requireNamespace("tinytable", quietly = TRUE)) {
-    out <- .report_table_export(x, format = "html", layout = layout, ...)
+    # LaTeX output needs special characters to be escaped
+    output <- if (knitr::is_latex_output()) "latex" else "html"
+    out <- .report_table_export(x, format = output, layout = layout, ...)
   } else {
     out <- .report_table_export(x, format = "markdown", layout = layout, ...)
   }
