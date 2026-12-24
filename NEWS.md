@@ -113,6 +113,10 @@
 * `report()` now includes the instruments in the formula it prints for `ivreg`
   models (#281).
 
+* `plot()` for reports of linear models, generalized linear models and mixed
+  models shows the diagnostic checks of `performance::check_model()`. Reports
+  from `report()` of these models store the model for this purpose (#222).
+
 ## Bug fixes
 
 * `report()` and `format_model()` describe `coxph` models as Cox proportional

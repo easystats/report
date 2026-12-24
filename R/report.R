@@ -122,6 +122,36 @@ report <- function(x, ..., audience = getOption("report_audience", "humans")) {
 #' @export
 print.report <- print.report_text
 
+#' Plot the diagnostic checks of a model report
+#'
+#' Plot the model behind a report created by [report()] for linear models and
+#' their extensions (e.g., `lm`, `glm` and mixed models). The plot shows the
+#' diagnostic checks of [performance::check_model()]. It requires the
+#' \pkg{see} package.
+#'
+#' @param x An object of class `report`, created by [report()] for a model.
+#' @param ... Arguments passed to [performance::check_model()].
+#'
+#' @return A plot, as returned by [performance::check_model()].
+#'
+#' @examplesIf requireNamespace("see", quietly = TRUE) && requireNamespace("patchwork", quietly = TRUE)
+#' \donttest{
+#' model <- lm(Sepal.Length ~ Petal.Length * Species, data = iris)
+#' r <- report(model)
+#' plot(r)
+#' }
+#' @export
+plot.report <- function(x, ...) {
+  model <- attr(x, "model", exact = TRUE)
+  if (is.null(model)) {
+    insight::format_error(
+      "`plot()` requires a report that stores its model. Reports of linear models, generalized linear models and mixed models do."
+    )
+  }
+  insight::check_if_installed("see")
+  plot(performance::check_model(model, ...))
+}
+
 
 #' @include report_text.R
 #' @export
