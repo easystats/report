@@ -50,6 +50,15 @@ test_that("report-lmer include_icc", {
     fixed = TRUE
   )
 
+  # intercept-only models have no R2, but an ICC
+  null_model <- lme4::lmer(Reaction ~ 1 + (1 | Subject), data = lme4::sleepstudy)
+  expect_identical(as.character(report_performance(null_model)), "")
+  expect_match(
+    as.character(report(null_model, include_icc = TRUE)),
+    paste0("ICC = ", insight::format_value(performance::icc(null_model)$ICC_adjusted), ")"),
+    fixed = TRUE
+  )
+
   ordinary <- lm(mpg ~ wt, data = mtcars)
   expect_identical(
     as.character(report(ordinary, include_icc = TRUE)),

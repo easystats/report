@@ -742,7 +742,8 @@ report_performance.lm <- function(x, table = NULL, ..., include_icc = FALSE) {
 
   # Intercept-only
   if (suppressWarnings(insight::is_nullmodel(x))) {
-    return(as.report_performance("", summary = ""))
+    icc_text <- if (isTRUE(include_icc)) .text_icc(x) else ""
+    return(as.report_performance(icc_text, summary = icc_text))
   }
 
   out <- .text_r2(x, info = insight::model_info(x), performance)
