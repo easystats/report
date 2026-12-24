@@ -390,7 +390,7 @@ report_info.brmsfit <- report_info.stanreg
   # write interactions as parameters::format_parameters() does
   out[found] <- gsub(
     ":",
-    " × ",
+    " \u00d7 ",
     cleaned$Cleaned_Parameter[matched[found]],
     fixed = TRUE
   )
