@@ -2,12 +2,6 @@
 
 ## New supported model classes
 
-New features
-
-* New `report_modification_indices()` reports the modification indices of `lavaan` models above a threshold (#31).
-
-Bug fixes
-
 * `report()` and the other `report_*()` functions support cumulative link
   models from `ordinal::clm()` and `ordinal::clmm()` (#267).
 
@@ -115,6 +109,9 @@ Bug fixes
   #616).
 
 * Hypothesis-test reports now label one-sided confidence intervals (#205, #199).
+
+* New `report_modification_indices()` reports the modification indices of
+  `lavaan` models above a threshold (#31).
 
 * `report()` now includes the instruments in the formula it prints for `ivreg`
   models (#281).
