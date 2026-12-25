@@ -2,12 +2,6 @@
 
 ## New supported model classes
 
-New features
-
-* `report()` supports `vegan::adonis2()` (PERMANOVA) and `vegan::anosim()` objects (#71).
-
-Bug fixes
-
 * `report()` and the other `report_*()` functions support cumulative link
   models from `ordinal::clm()` and `ordinal::clmm()` (#267).
 
@@ -22,6 +16,9 @@ Bug fixes
   use the `"basic"` method with design-weighted SDs. The text lists the model
   predictors and names the survey-weighted estimating equations. The table
   reports the design-based AIC and omits AICc, BIC, sigma and adjusted R2.
+
+* `report()` supports `vegan::adonis2()` (PERMANOVA) and `vegan::anosim()`
+  objects (#71).
 
 * `report()` supports `betareg` models and labels their pseudo R2 as Ferrari's
   R2. `report()` and `format_model()` describe beta regression models, including

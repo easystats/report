@@ -48,7 +48,7 @@ report_table.anova.cca <- function(x, ...) {
     df = x$Df,
     Sum_Squares = x$SumOfSqs,
     R2 = x$R2,
-    `F` = x[["F"]],
+    F = x[["F"]],
     p = x[["Pr(>F)"]],
     check.names = FALSE
   )
