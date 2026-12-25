@@ -2,12 +2,6 @@
 
 ## New supported model classes
 
-New features
-
-* `report()`, `report_table()` and `report_text()` support `RSA::RSA()` objects. The report follows the checklist of Humberg et al. (2019) for congruence hypotheses: significance of the full polynomial model, the necessary conditions (`p10`, `p11`, `a4`) and the conditions of a strict congruence effect (`a1`, `a2`, `a3`) (#282).
-
-Bug fixes
-
 * `report()` and the other `report_*()` functions support cumulative link
   models from `ordinal::clm()` and `ordinal::clmm()` (#267).
 
@@ -27,6 +21,12 @@ Bug fixes
   R2. `report()` and `format_model()` describe beta regression models, including
   `glmmTMB` models with a beta family, as beta models instead of logistic models
   (#386).
+
+* `report()`, `report_table()` and `report_text()` support `RSA::RSA()` objects.
+  The report follows the checklist of Humberg et al. (2019) for congruence
+  hypotheses: significance of the full polynomial model, the necessary
+  conditions (`p10`, `p11`, `a4`) and the conditions of a strict congruence
+  effect (`a1`, `a2`, `a3`) (#282).
 
 * `report()` supports `TukeyHSD()` results, including mean differences,
   simultaneous confidence intervals, and Tukey-adjusted p-values (#259).
