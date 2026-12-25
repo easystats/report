@@ -48,14 +48,14 @@ report_text.mira <- function(x, table = NULL, ...) {
   } else {
     paste(class(first)[1], "model")
   }
-  formula <- format_formula(first)
+  model_formula <- format_formula(first)
   ci <- attributes(table)$ci
   if (is.null(ci)) {
     ci <- 0.95
   }
 
   statistic <- intersect(c("t", "z", "Statistic"), names(params))[1]
-  df <- if ("df_error" %in% names(params)) params$df_error else NULL
+  df_error <- if ("df_error" %in% names(params)) params$df_error else NULL
   stat_label <- if (is.na(statistic) || statistic == "Statistic") "t" else statistic
   stat_text <- if (is.na(statistic)) {
     rep("", nrow(params))
@@ -63,7 +63,7 @@ report_text.mira <- function(x, table = NULL, ...) {
     paste0(
       ", ",
       stat_label,
-      if (!is.null(df)) paste0("(", insight::format_value(df), ")"),
+      if (!is.null(df_error)) paste0("(", insight::format_value(df_error), ")"),
       " = ",
       insight::format_value(params[[statistic]])
     )
@@ -112,7 +112,7 @@ report_text.mira <- function(x, table = NULL, ...) {
     " to each of ",
     length(analyses),
     " imputed datasets and pooled the estimates with Rubin's rules (",
-    formula,
+    model_formula,
     "). Within the pooled model:\n\n",
     paste(param_text, collapse = "\n")
   )

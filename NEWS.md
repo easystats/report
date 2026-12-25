@@ -2,12 +2,6 @@
 
 ## New supported model classes
 
-New features
-
-* `report()`, `report_table()` and `report_text()` support `mira` objects from `mice::with.mids()`, which hold models fitted to multiply imputed data. The estimates are pooled with Rubin's rules (#494).
-
-Bug fixes
-
 * `report()` and the other `report_*()` functions support cumulative link
   models from `ordinal::clm()` and `ordinal::clmm()` (#267).
 
@@ -49,6 +43,10 @@ Bug fixes
   the confidence level of the model. For nonlinear outcome models and
   treatment-mediator interactions, it reports the averages over the control and
   treated conditions (#485).
+
+* `report()`, `report_table()` and `report_text()` support `mira` objects from
+  `mice::with.mids()`, which hold models fitted to multiply imputed data. The
+  estimates are pooled with Rubin's rules (#494).
 
 * `report()` now supports `geepack::geeglm()` models. The text names
   generalized estimating equations as the estimation method, the clustering
