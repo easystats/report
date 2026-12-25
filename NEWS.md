@@ -2,12 +2,6 @@
 
 ## New supported model classes
 
-New features
-
-* `report_statistics()` and `report_parameters()` for regression models gain the argument `include_ci`. `include_ci = FALSE` omits the intervals of the estimates, e.g., `beta = 1.2, t(30) = 4.5, p < .001` (#196).
-
-Bug fixes
-
 * `report()` and the other `report_*()` functions support cumulative link
   models from `ordinal::clm()` and `ordinal::clmm()` (#267).
 
@@ -113,6 +107,10 @@ Bug fixes
   with a logit or probit link as "multinomial logistic", "ordinal logistic", or
   "ordinal probit" models, instead of "logistic" or "probit" models (@jmgirard,
   #616).
+
+* `report_statistics()` and `report_parameters()` for regression models gain the
+  argument `include_ci`. `include_ci = FALSE` omits the intervals of the
+  estimates, e.g., `beta = 1.2, t(30) = 4.5, p < .001` (#196).
 
 * Hypothesis-test reports now label one-sided confidence intervals (#205, #199).
 
