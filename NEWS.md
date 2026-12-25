@@ -2,12 +2,6 @@
 
 ## New supported model classes
 
-New features
-
-* `report()` and `report_text()` can replace English phrases with another language via `options(report_translations = c("English phrase" = "replacement"))` or `options(report_language = "de")`. `report_translations()` returns the built-in dictionary. Translation substitutes whole phrases and does not adapt grammar (#22).
-
-Bug fixes
-
 * `report()` and the other `report_*()` functions support cumulative link
   models from `ordinal::clm()` and `ordinal::clmm()` (#267).
 
@@ -67,6 +61,12 @@ Bug fixes
 * New `print_md()` and `print_html()` methods for the objects returned by
   `report()`, `report_text()`, `report_parameters()` and other text elements.
   They return Markdown or HTML for use in R Markdown and Quarto documents (#91).
+
+* `report()` and `report_text()` can replace English phrases with another
+  language via `options(report_translations = c("English phrase" =
+  "replacement"))` or `options(report_language = "de")`. `report_translations()`
+  returns the built-in dictionary. Translation substitutes whole phrases and
+  does not adapt grammar (#22).
 
 * `report_sample()` gains the argument `test` (default `FALSE`). With `by`,
   `test = TRUE` adds a column `p` with the p-value of a group test per
