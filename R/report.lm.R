@@ -690,6 +690,15 @@ report_model.lm <- function(x, table = NULL, ...) {
     )
   }
 
+  # Fixed effects that felm models absorb have no coefficients
+  if (inherits(x, "felm") && length(x$fe) > 0L) {
+    to_predict_text <- paste0(
+      to_predict_text,
+      ", with absorbed fixed effects for ",
+      datawizard::text_concatenate(names(x$fe))
+    )
+  }
+
   # Formula
   formula_text <- if (inherits(x, "ivreg")) {
     .format_formula_expression(stats::formula(x))
