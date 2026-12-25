@@ -2,12 +2,6 @@
 
 ## New supported model classes
 
-New features
-
-* `options(report_interpret_p = FALSE)` removes the wording "statistically significant" and "statistically non-significant" from the texts of linear models, ANOVAs, `htest` objects, R2 sentences and `lavaan` models. The p-values stay in the statistics. The default output is unchanged (#73).
-
-Bug fixes
-
 * `report()` and the other `report_*()` functions support cumulative link
   models from `ordinal::clm()` and `ordinal::clmm()` (#267).
 
@@ -108,6 +102,11 @@ Bug fixes
 
 * `report()` displays the grouping label without the `as.factor()` wrapper in
   Kruskal-Wallis test summaries (#401).
+
+* `options(report_interpret_p = FALSE)` removes the wording "statistically
+  significant" and "statistically non-significant" from the texts of linear
+  models, ANOVAs, `htest` objects, R2 sentences and `lavaan` models. The
+  p-values stay in the statistics. The default output is unchanged (#73).
 
 * `report()` and `format_model()` now describe multinomial and ordinal models
   with a logit or probit link as "multinomial logistic", "ordinal logistic", or
