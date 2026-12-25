@@ -25,6 +25,12 @@
 #' r <- report_table(lm(mpg ~ wt + cyl, data = mtcars))
 #' print(r, format = "markdown")
 #' print(r, layout = "vertical")
+#' @usage
+#' \method{print}{report_table}(x, format = "text", layout = "horizontal", ...)
+#'
+#' \method{print_md}{report_table}(x, layout = "horizontal", ...)
+#'
+#' \method{print_html}{report_table}(x, layout = "horizontal", ...)
 #' @name print.report_table
 #' @aliases print_md.report_table print_html.report_table
 NULL

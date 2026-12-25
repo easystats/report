@@ -5,6 +5,13 @@
 \alias{print_md.report_table}
 \alias{print_html.report_table}
 \title{Print report tables in different formats and layouts}
+\usage{
+\method{print}{report_table}(x, format = "text", layout = "horizontal", ...)
+
+\method{print_md}{report_table}(x, layout = "horizontal", ...)
+
+\method{print_html}{report_table}(x, layout = "horizontal", ...)
+}
 \arguments{
 \item{x}{An object returned by \code{\link[=report_table]{report_table()}}.}
 
