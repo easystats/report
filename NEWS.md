@@ -2,12 +2,6 @@
 
 ## New supported model classes
 
-New features
-
-* `report()` supports the output of `correlation::cor_test()` and `correlation::correlation()` (#248). Each pair is reported in the style of `report()` for `cor.test()`, with the coefficient, CI, test statistic, degrees of freedom, p-value and number of observations. The text states when `correlation()` adjusted the p-values.
-
-Bug fixes
-
 * `report()` and the other `report_*()` functions support cumulative link
   models from `ordinal::clm()` and `ordinal::clmm()` (#267).
 
@@ -54,6 +48,12 @@ Bug fixes
   generalized estimating equations as the estimation method, the clustering
   variable and the working correlation structure, and no longer calls the model
   a mixed model (#233).
+
+* `report()` supports the output of `correlation::cor_test()` and
+  `correlation::correlation()` (#248). Each pair is reported in the style of
+  `report()` for `cor.test()`, with the coefficient, CI, test statistic, degrees
+  of freedom, p-value and number of observations. The text states when
+  `correlation()` adjusted the p-values.
 
 * `report()` handles `var.test()` results and reports the F statistic with both
   degrees of freedom, the p-value, and the variance ratio with its confidence
