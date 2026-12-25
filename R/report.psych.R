@@ -46,7 +46,7 @@ report_text.alpha <- function(x, table = NULL, ...) {
   n_items <- attr(table, "n_items", exact = TRUE)
   feldt <- attr(table, "feldt", exact = TRUE)
 
-  text <- paste0(
+  sentence <- paste0(
     "Cronbach's alpha was ",
     insight::format_value(total$raw_alpha, digits = 2),
     " (standardized alpha = ",
@@ -55,18 +55,18 @@ report_text.alpha <- function(x, table = NULL, ...) {
     insight::format_value(total$average_r, digits = 2)
   )
   if (!is.null(feldt)) {
-    text <- paste0(
-      text,
+    sentence <- paste0(
+      sentence,
       ", ",
       insight::format_ci(feldt[["lower"]], feldt[["upper"]], ci = 0.95, digits = 2),
       " (Feldt)"
     )
   }
-  text <- paste0(text, ")")
+  sentence <- paste0(sentence, ")")
   if (!is.null(n_items)) {
-    text <- paste0(text, " for ", n_items, " items")
+    sentence <- paste0(sentence, " for ", n_items, " items")
   }
-  as.report_text(paste0(text, "."))
+  as.report_text(paste0(sentence, "."))
 }
 
 
@@ -83,26 +83,56 @@ report.corr.test <- function(x, ...) {
 #' @rdname report.alpha
 #' @export
 report_table.corr.test <- function(x, ...) {
-  results <- as.data.frame(x$ci)
-  names(results) <- c("CI_low", "r", "CI_high", "p")
-  pairs <- strsplit(rownames(results), "-", fixed = TRUE)
-  results <- cbind(
-    Parameter1 = vapply(pairs, `[`, character(1), 1),
-    Parameter2 = vapply(pairs, `[`, character(1), 2),
-    results,
-    row.names = NULL
+  # psych stores the pairs of variables column by column. For one set of
+  # variables, these are the cells below the diagonal.
+  symmetric <- isTRUE(x$sym)
+  cells <- which(if (symmetric) lower.tri(x$r) else !is.na(row(x$r)), arr.ind = TRUE)
+  row_names <- rownames(x$r)[cells[, 1L]]
+  col_names <- colnames(x$r)[cells[, 2L]]
+  results <- data.frame(
+    Parameter1 = if (symmetric) col_names else row_names,
+    Parameter2 = if (symmetric) row_names else col_names,
+    r = x$r[cells],
+    stringsAsFactors = FALSE
   )
-  n <- x$n
-  results$n <- if (length(n) == 1) {
-    n
-  } else {
-    n[cbind(match(results$Parameter1, rownames(n)), match(results$Parameter2, colnames(n)))]
+  # `x$ci` is missing for `corr.test(ci = FALSE)`
+  if (!is.null(x$ci)) {
+    results$CI <- NA_real_
+    results$CI_low <- x$ci$lower
+    results$CI_high <- x$ci$upper
   }
-  # p-values adjusted for multiple comparisons are in the upper triangle
-  idx <- cbind(match(results$Parameter1, rownames(x$p)), match(results$Parameter2, colnames(x$p)))
-  results$p_adjusted <- pmax(x$p[idx], x$p[idx[, 2:1, drop = FALSE]])
-  attr(results, "adjust") <- x$adjust
-  as.report_table(results)
+  results$p <- x$p[cells]
+  # p-values adjusted for multiple comparisons are above the diagonal, or in
+  # `x$p.adj` for two sets of variables
+  results$p_adjusted <- if (symmetric) x$p[cells[, 2:1, drop = FALSE]] else as.vector(x$p.adj)
+  results$n <- if (length(x$n) == 1L) as.vector(x$n) else x$n[cells]
+  if ("CI" %in% names(results)) {
+    results$CI <- .corr_test_ci_level(results)
+  }
+  as.report_table(results, adjust = x$adjust, method = .corr_test_method(x))
+}
+
+# The object stores no confidence level. The intervals are symmetric on the
+# scale of Fisher's z, so the level follows from their width.
+.corr_test_ci_level <- function(results) {
+  z <- (atanh(results$CI_high) - atanh(results$r)) * sqrt(results$n - 3)
+  z <- z[is.finite(z)]
+  if (length(z) == 0L) {
+    return(NA_real_)
+  }
+  round(2 * stats::pnorm(z[1L]) - 1, 3)
+}
+
+# The method is stored in the call only. Returns `NA` if it is not a string.
+.corr_test_method <- function(x) {
+  method <- x$Call$method
+  if (is.null(method)) {
+    return("pearson")
+  }
+  if (!is.character(method)) {
+    return(NA_character_)
+  }
+  match.arg(method, c("pearson", "kendall", "spearman"))
 }
 
 #' @rdname report.alpha
@@ -112,6 +142,7 @@ report_text.corr.test <- function(x, table = NULL, ...) {
     table <- report_table(x, ...)
   }
   adjust <- attr(table, "adjust", exact = TRUE)
+  method <- attr(table, "method", exact = TRUE)
   table <- as.data.frame(table)
 
   p_text <- insight::format_p(table$p, stars = FALSE, digits = "apa")
@@ -124,22 +155,33 @@ report_text.corr.test <- function(x, table = NULL, ...) {
       insight::format_p(table$p_adjusted, stars = FALSE, digits = "apa")
     )
   }
-  lines <- paste0(
+  coefficient <- switch(method, spearman = "rho", kendall = "tau", "r")
+  items <- paste0(
     "  - ",
     table$Parameter1,
     " and ",
     table$Parameter2,
-    ": r = ",
+    ": ",
+    coefficient,
+    " = ",
     insight::format_value(table$r),
-    ", ",
-    insight::format_ci(table$CI_low, table$CI_high, ci = 0.95),
+    if ("CI_low" %in% names(table)) {
+      paste0(", ", insight::format_ci(table$CI_low, table$CI_high, ci = table$CI[1L]))
+    },
     ", ",
     p_text,
     ", n = ",
     table$n
   )
+  label <- switch(method,
+    pearson = "Pearson correlations",
+    spearman = "Spearman correlations",
+    kendall = "Kendall correlations",
+    "The correlations"
+  )
   as.report_text(paste0(
-    "Pearson correlations gave the following results:\n\n",
-    paste(lines, collapse = "\n")
+    label,
+    " gave the following results:\n\n",
+    paste(items, collapse = "\n")
   ))
 }

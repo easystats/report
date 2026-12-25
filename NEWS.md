@@ -17,6 +17,9 @@
   predictors and names the survey-weighted estimating equations. The table
   reports the design-based AIC and omits AICc, BIC, sigma and adjusted R2.
 
+* `report()` supports `alpha()` and `corr.test()` objects of the psych package
+  (#430).
+
 * `report()` supports `betareg` models and labels their pseudo R2 as Ferrari's
   R2. `report()` and `format_model()` describe beta regression models, including
   `glmmTMB` models with a beta family, as beta models instead of logistic models
@@ -200,15 +203,6 @@
   parameter and support bulk effective sample size columns.
 
 * Fixed duplicated report text for data frames grouped by multiple variables.
-New features
-
-* `report()` supports `alpha()` and `corr.test()` objects of the psych package (#430).
-
-* `report()` supports `betareg` models and labels their pseudo R2 as Ferrari's R2. `report()` and `format_model()` describe beta regression models, including `glmmTMB` models with a beta family, as beta models instead of logistic models (#386).
-
-* `report()` names the type of sums of squares in ANOVA reports, for example "The Type III ANOVA suggests that:", using the type returned by `parameters::model_parameters()` (#159).
-
-* `report()` supports `TukeyHSD()` results, including mean differences, simultaneous confidence intervals, and Tukey-adjusted p-values (#259).
 
 # report 0.6.4
 
