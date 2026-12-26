@@ -81,6 +81,7 @@ Suggests:
     lmerTest,
     loo,
     nlme,
+    quantreg,
     ordinal,
     dplyr,
     Formula,
@@ -127,6 +128,7 @@ Collate:
     'report.art.R'
     'report.bayesfactor_models.R'
     'report.betareg.R'
+    'report.rq.R'
     'report.lme4.R'
     'report.stanreg.R'
     'report.brmsfit.R'

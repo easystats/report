@@ -184,6 +184,13 @@ report_table.lm <- function(x, include_effectsize = TRUE, ...) {
 
   # Add performance
   performance <- performance::model_performance(x, ...)
+  if (inherits(x, "rq")) {
+    # RMSE and sigma are not defined for quantile regression. performance
+    # returns an R2 that is not a quantile regression measure, so use the
+    # pseudo R2 of Koenker and Machado (1999).
+    performance[c("RMSE", "Sigma")] <- NULL
+    performance$R2 <- .rq_pseudo_r2(x)
+  }
   if (inherits(x, "svyglm")) {
     # AIC equals the design-based AIC of `survey::AIC()` (Lumley and Scott,
     # 2015). The other indices are wrong: adjusted R2 divides the null df of
@@ -948,6 +955,14 @@ report_text.lm <- function(x, table = NULL, ...) {
   estimate
 }
 
+
+# Goodness of fit of quantile regression: 1 - V / V0 with V the minimized sum
+# of check-function losses of the model and V0 the one of the intercept-only
+# model (R1 in Koenker and Machado, 1999, JASA 94(448)).
+.rq_pseudo_r2 <- function(x) {
+  null_model <- suppressWarnings(stats::update(x, . ~ 1))
+  1 - x$rho / null_model$rho
+}
 
 # Standardizing the data before refitting turns terms such as `factor(cyl)` into
 # factors of standardized values, so effectsize names the coefficients
