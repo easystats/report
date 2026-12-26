@@ -8,6 +8,18 @@
 #' @inheritParams report_text
 #' @inheritParams as.report
 #'
+#' @details
+#' For regression models (except logistic models), standardized slopes of
+#' single continuous predictors are labelled with the benchmarks for *r*
+#' ([effectsize::interpret_r()], Funder's 2019 rules by default). Standardized
+#' slopes of the levels of a single factor, character or logical predictor are
+#' labelled with the benchmarks for Cohen's *d*
+#' ([effectsize::interpret_cohens_d()], Cohen's 1988 rules by default). The
+#' intercept, interaction terms and transformed terms are not labelled.
+#' These benchmarks describe zero-order effects. A standardized slope is a
+#' partial effect and depends on the correlations among the predictors, so the
+#' labels are rough guides.
+#'
 #' @return An object of class [report_effectsize()].
 #'
 #' @examples
@@ -113,6 +125,96 @@ print.report_effectsize <- function(x, ...) {
     )
   }
   effect_text
+}
+
+
+# Labels for standardized slopes (#97, #204). A standardized slope of a
+# continuous predictor resembles a partial correlation and is labelled with
+# the benchmarks for r. A standardized slope of a factor level resembles a
+# partial standardized mean difference and is labelled with the benchmarks
+# for Cohen's d. The intercept, interactions and transformed terms have no
+# such counterpart and stay unlabelled.
+#' @keywords internal
+.interpret_std_slopes <- function(x, effect_table, values, ...) {
+  type <- .std_slope_type(x, effect_table)
+  interpretation <- rep("", length(values))
+  rules <- list()
+  if (any(type == "continuous")) {
+    i <- type == "continuous"
+    interpret <- effectsize::interpret_r(values[i], ...)
+    interpretation[i] <- as.character(interpret)
+    rules$continuous <- attr(attr(interpret, "rules"), "rule_name")
+  }
+  if (any(type == "factor")) {
+    i <- type == "factor"
+    interpret <- effectsize::interpret_cohens_d(values[i], ...)
+    interpretation[i] <- as.character(interpret)
+    rules$factor <- attr(attr(interpret, "rules"), "rule_name")
+  }
+  list(interpretation = interpretation, rules = .text_slope_rules(rules))
+}
+
+# Type of each parameter: "continuous" (single numeric predictor), "factor"
+# (level of a single factor, character or logical predictor) or "" (all
+# other parameters).
+#' @keywords internal
+.std_slope_type <- function(x, effect_table) {
+  type <- rep("", nrow(effect_table))
+  model_data <- insight::get_data(x, verbose = FALSE)
+  predictors <- setdiff(
+    names(model_data),
+    unlist(insight::find_response(x, combine = FALSE), use.names = FALSE)
+  )
+  in_main <- if (is.null(effect_table$Component)) {
+    rep(TRUE, nrow(effect_table))
+  } else {
+    tolower(effect_table$Component) %in% c("conditional", "fixed", NA)
+  }
+  parameter <- sub("^b_", "", as.character(effect_table$Parameter))
+  for (p in predictors) {
+    v <- model_data[[p]]
+    if (is.numeric(v)) {
+      type[in_main & parameter == p] <- "continuous"
+    } else if (is.factor(v) || is.character(v) || is.logical(v)) {
+      lev <- if (is.factor(v)) levels(v) else unique(as.character(v))
+      type[in_main & parameter %in% paste0(p, lev)] <- "factor"
+    }
+  }
+  type
+}
+
+#' @keywords internal
+.text_slope_rules <- function(rules) {
+  if (length(rules) == 0L) {
+    return(NULL)
+  }
+  names_text <- function(rule) {
+    sub(
+      " recommendations\\.$",
+      "",
+      sub("^Effect sizes were labelled following ", "", .text_effectsize(rule))
+    )
+  }
+  rule_text <- vapply(rules, names_text, character(1))
+  both <- c(
+    continuous = "standardized slopes of continuous predictors",
+    factor = "standardized slopes of factor levels"
+  )
+  if (length(rules) == 2L && identical(rules$continuous, rules$factor)) {
+    labelled <- paste0(rule_text[[1]], " recommendations for ", both[[1]], " and ", both[[2]])
+  } else {
+    labelled <- paste(
+      paste0(rule_text, " recommendations for ", both[names(rules)]),
+      collapse = " and "
+    )
+  }
+  paste0(
+    "Effect sizes were labelled following ",
+    labelled,
+    ". These recommendations describe zero-order effects. A standardized ",
+    "slope is a partial effect, and its size also depends on the ",
+    "correlations among the predictors, so the labels are rough guides."
+  )
 }
 
 

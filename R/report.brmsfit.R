@@ -61,11 +61,13 @@ report_effectsize.brmsfit <- function(x, effectsize_method = "basic", ...) {
       log = TRUE,
       ...
     )
+    interpretation <- interpret
+    rules <- .text_effectsize(attr(attr(interpret, "rules"), "rule_name"))
   } else {
-    interpret <- effectsize::interpret_cohens_d(effect_table[[estimate]], ...)
+    slopes <- .interpret_std_slopes(x, effect_table, effect_table[[estimate]], ...)
+    interpretation <- slopes$interpretation
+    rules <- slopes$rules
   }
-
-  interpretation <- interpret
   main <- paste0(
     "Std. beta = ",
     insight::format_value(effect_table[[estimate]])
@@ -99,8 +101,7 @@ report_effectsize.brmsfit <- function(x, effectsize_method = "basic", ...) {
     paste0(estimate, "_CI_high")
   )
 
-  rules <- .text_effectsize(attr(attr(interpret, "rules"), "rule_name"))
-  parameters <- paste0(interpretation, " (", statistics, ")")
+  parameters <- trimws(paste0(interpretation, " (", statistics, ")"))
 
   as.report_effectsize(
     parameters,
