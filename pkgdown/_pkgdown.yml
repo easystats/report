@@ -113,5 +113,6 @@ reference:
           - report.character
           - report.factor
           - report.data.frame
+          - report.list
           - report_date
           - report.sessionInfo
