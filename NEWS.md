@@ -22,6 +22,12 @@
   `glmmTMB` models with a beta family, as beta models instead of logistic models
   (#386).
 
+* `report()`, `report_table()` and `report_text()` support `RSA::RSA()` objects.
+  The report follows the checklist of Humberg et al. (2019) for congruence
+  hypotheses: significance of the full polynomial model, the necessary
+  conditions (`p10`, `p11`, `a4`) and the conditions of a strict congruence
+  effect (`a1`, `a2`, `a3`) (#282).
+
 * `report()` supports `TukeyHSD()` results, including mean differences,
   simultaneous confidence intervals, and Tukey-adjusted p-values (#259).
 
