@@ -3,7 +3,7 @@
     Code
       report_performance(x5)
     Output
-      The model's explanatory power is substantial (R2 = 0.62, 95% CI [0.53, 0.69],
+      The model's explanatory power is substantial (R2 = 0.61, 95% CI [0.53, 0.69],
       adj. R2 = 0.61)
 
 ---
@@ -11,14 +11,14 @@
     Code
       summary(report_performance(x5))
     Output
-      [1] "The model's explanatory power is substantial (R2 = 0.62, adj. R2 = 0.61)"
+      [1] "The model's explanatory power is substantial (R2 = 0.61, adj. R2 = 0.61)"
 
 ---
 
     Code
       report_performance(x6)
     Output
-      The model's explanatory power is substantial (R2 = 0.54, 95% CI [0.27, 0.77])
+      The model's explanatory power is substantial (R2 = 0.54, 95% CI [0.28, 0.78])
 
 ---
 
