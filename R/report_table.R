@@ -144,18 +144,52 @@ format.report_table <- function(x, ...) {
 }
 
 
+#' Print report tables
+#'
+#' Prints a [report_table()] as text.
+#'
+#' @param x An object of class `report_table`.
+#' @param style Output style. `"default"` separates the columns with vertical
+#'   lines. `"apa"` omits the vertical lines and draws a horizontal rule above
+#'   each block of fit indices, which resembles tables in APA style. Defaults
+#'   to the option `report_table_style`, or `"default"` if unset.
+#' @param ... Arguments passed to [insight::format_table()] and
+#'   [insight::export_table()]. Arguments such as `sep` or `digits` override
+#'   the settings of `style`.
+#'
+#' @return `x`, invisibly.
+#'
+#' @examples
+#' table <- report_table(lm(Sepal.Length ~ Petal.Length, data = iris))
+#' print(table, style = "apa")
 #' @export
-print.report_table <- function(x, ...) {
-  # try to guess appropriate caption and footer
-  caption <- .report_table_caption(x)
-  footer <- .report_table_footer(x)
+print.report_table <- function(
+  x,
+  ...,
+  style = getOption("report_table_style", "default")
+) {
+  style <- match.arg(style, c("default", "apa"))
 
-  cat(insight::export_table(
-    format(x, ...),
-    caption = caption,
-    footer = footer,
-    ...
+  dots <- list(...)
+  defaults <- c(
+    .report_table_style(style),
+    list(caption = .report_table_caption(x), footer = .report_table_footer(x))
+  )
+  dots <- c(dots, defaults[setdiff(names(defaults), names(dots))])
+
+  cat(do.call(
+    insight::export_table,
+    c(list(format(x, ...)), dots)
   ))
+  invisible(x)
+}
+
+# Arguments of `insight::export_table()` for each print style
+.report_table_style <- function(style) {
+  switch(style,
+    apa = list(sep = "  ", header = "-", empty_line = "-"),
+    list()
+  )
 }
 
 
