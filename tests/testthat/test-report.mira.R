@@ -11,7 +11,7 @@ test_that("report.mira pools models of imputed data (#494)", {
   expect_match(txt, "The effect of bmi is", fixed = TRUE)
   tab <- report_table(fit)
   expect_s3_class(tab, "report_table")
-  expect_identical(nrow(as.data.frame(tab)), 3L)
+  expect_length(tab$Parameter, 3L)
 })
 
 test_that("report.mira reports the CI level, df and statistic (#494)", {
