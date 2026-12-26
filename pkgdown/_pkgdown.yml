@@ -76,6 +76,7 @@ reference:
           - report.default
           - report_table
           - report_text
+          - report_translations
 
     - title: AI-Optimized Reports
       desc: |

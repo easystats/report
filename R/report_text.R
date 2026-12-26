@@ -71,6 +71,8 @@ as.report_text <- function(x, ...) {
 
 #' @export
 as.report_text.default <- function(x, summary = NULL, ...) {
+  x <- .translate_report_text(x)
+  summary <- .translate_report_text(summary)
   class(x) <- unique(c("report_text", class(x)))
   attributes(x) <- c(attributes(x), list(...))
   if (!is.null(summary)) {
