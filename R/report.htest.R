@@ -3,6 +3,13 @@
 #' Create reports for `htest` objects (`t.test()`, `cor.test()`,
 #' etc.).
 #'
+#' Tests without a matching effect size are reported with their test
+#' statistic, degrees of freedom or other parameters, p-value, and estimate with
+#' its confidence interval, if present. These are `oneway.test()`,
+#' `mantelhaen.test()`, `binom.test()`, `poisson.test()`, `ansari.test()`,
+#' `mood.test()`, `fligner.test()`, `Box.test()`, `PP.test()`, `ks.test()`,
+#' `quade.test()` and `mauchly.test()`.
+#'
 #' @param x Object of class `htest`.
 #' @param table Provide the output of  `report_table()` to avoid its
 #'   re-computation.
@@ -35,6 +42,11 @@
 #' # Assumption tests
 #' report(shapiro.test(iris$Sepal.Length))
 #' report(bartlett.test(Sepal.Length ~ Species, data = iris))
+#'
+#' # Tests reported without effect size
+#' report(oneway.test(mpg ~ cyl, data = mtcars))
+#' report(binom.test(682, 925, p = 0.75))
+#' report(fligner.test(mpg ~ cyl, data = mtcars))
 #' @return An object of class [report()].
 #' @export
 report.htest <- function(x, ...) {
@@ -45,8 +57,10 @@ report.htest <- function(x, ...) {
   as.report(txt, table = tbl, ...)
 }
 
-.use_htest_statistics_only <- function(model_info) {
-  model_info$family %in% c("shapiro", "bartlett") || isTRUE(model_info$is_ftest)
+.use_htest_statistics_only <- function(model_info, x = NULL) {
+  model_info$family %in% c("shapiro", "bartlett") ||
+    isTRUE(model_info$is_ftest) ||
+    (!is.null(x) && .is_generic_htest(x))
 }
 
 
@@ -74,7 +88,7 @@ report_effectsize.htest <- function(x, table = NULL, ...) {
     model_info <- suppressWarnings(insight::model_info(x, verbose = FALSE))
   }
 
-  if (.use_htest_statistics_only(model_info)) {
+  if (.use_htest_statistics_only(model_info, x)) {
     return(as.report_effectsize("", rules = ""))
   }
 
@@ -180,7 +194,10 @@ report_table.htest <- function(x, ...) {
     model_info <- suppressWarnings(insight::model_info(x, verbose = FALSE))
   }
 
-  if (.use_htest_statistics_only(model_info)) {
+  if (.use_htest_statistics_only(model_info, x)) {
+    if (.is_generic_htest(x)) {
+      return(.report_table_htest_generic(x))
+    }
     if (isTRUE(model_info$is_ftest)) {
       degrees <- unname(c(x$parameter, NA_integer_, NA_integer_))[1:2]
       statistics <- data.frame(
@@ -264,9 +281,12 @@ report_statistics.htest <- function(x, table = NULL, ...) {
   if (is.null(model_info)) {
     model_info <- suppressWarnings(insight::model_info(x, verbose = FALSE))
   }
-  if (.use_htest_statistics_only(model_info)) {
+  if (.use_htest_statistics_only(model_info, x)) {
     if (is.null(table)) {
       table <- report_table(x, model_info = model_info)
+    }
+    if (.is_generic_htest(x)) {
+      return(.report_statistics_htest_generic(x, table))
     }
     statistic <- if (isTRUE(model_info$is_ftest)) {
       statistic_label <- "F"
@@ -442,7 +462,7 @@ report_parameters.htest <- function(x, table = NULL, ...) {
   table <- attributes(stats)$table
   effsize <- attributes(stats)$effsize
 
-  if (.use_htest_statistics_only(model_info)) {
+  if (.use_htest_statistics_only(model_info, x)) {
     return(as.report_parameters(
       as.character(stats),
       table = table,
@@ -504,7 +524,7 @@ report_model.htest <- function(x, table = NULL, ...) {
     model_info <- suppressWarnings(insight::model_info(x, verbose = FALSE))
   }
 
-  if (.use_htest_statistics_only(model_info)) {
+  if (.use_htest_statistics_only(model_info, x)) {
     txt <- paste0(x$method, " for ", x$data.name)
     return(as.report_model(txt, summary = txt))
   }
@@ -595,7 +615,7 @@ report_text.htest <- function(x, table = NULL, ...) {
   call_args <- c(list(x, table = table, model_info = model_info), dot_args)
   model <- do.call(report_model, call_args)
 
-  if (.use_htest_statistics_only(model_info)) {
+  if (.use_htest_statistics_only(model_info, x)) {
     txt <- paste0("The ", model, " returned ", params, ".")
     return(as.report_text(txt, summary = txt))
   }

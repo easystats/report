@@ -112,10 +112,7 @@ test_that("report.htest-chi2 for given probabilities", {
 
 test_that("report.htest - unsupported tests raise an informative error", {
   tests <- list(
-    oneway.test(count ~ spray, data = InsectSprays),
-    prop.trend.test(c(83, 90, 129, 70), c(86, 93, 136, 82)),
-    fligner.test(count ~ spray, data = InsectSprays),
-    mantelhaen.test(UCBAdmissions)
+    prop.trend.test(c(83, 90, 129, 70), c(86, 93, 136, 82))
   )
   for (x in tests) {
     err <- tryCatch(suppressMessages(report(x)), error = conditionMessage)
