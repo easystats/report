@@ -38,7 +38,7 @@ test_that("report_ttest_summary() retrieves data from the test object", {
 test_that("report_ttest_summary() for one-sample and paired tests", {
   x <- t.test(mtcars$mpg, mu = 20)
   out <- report_ttest_summary(x)
-  expect_identical(nrow(out), 1L)
+  expect_length(out$Mean, 1L)
   expect_equal(c(out$CI_low, out$CI_high), as.vector(x$conf.int), tolerance = 1e-8)
   expect_equal(attr(out, "p")[["two_sided"]], x$p.value, tolerance = 1e-8)
 
