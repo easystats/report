@@ -693,6 +693,14 @@ report_model.lm <- function(x, table = NULL, ...) {
       " with ",
       datawizard::text_concatenate(.find_predictors(x))
     )
+    # absorbed fixed effects of fixest models
+    if (inherits(x, "fixest") && length(x$fixef_vars) > 0L) {
+      to_predict_text <- paste0(
+        to_predict_text,
+        " and absorbed fixed effects for ",
+        datawizard::text_concatenate(x$fixef_vars)
+      )
+    }
   }
 
   # Formula
@@ -809,6 +817,10 @@ report_info.lm <- function(
 # Predictors of the model. The design variables of survey models (cluster
 # ids, strata, finite population correction) are not predictors.
 .find_predictors <- function(x) {
+  if (inherits(x, "fixest")) {
+    return(.fixest_predictors(x))
+  }
+
   if (inherits(x, "svyglm")) {
     return(insight::find_predictors(
       x,
@@ -948,6 +960,12 @@ report_text.lm <- function(x, table = NULL, ...) {
   estimate
 }
 
+
+# Predictors of a fixest model. The variables of the absorbed fixed effects
+# are not predictors.
+.fixest_predictors <- function(x) {
+  insight::find_predictors(x, effects = "fixed")$conditional
+}
 
 # Standardizing the data before refitting turns terms such as `factor(cyl)` into
 # factors of standardized values, so effectsize names the coefficients
