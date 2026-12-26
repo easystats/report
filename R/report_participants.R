@@ -26,10 +26,20 @@
 #' @param spell_n Logical, fully spell the sample size (`"Three participants"`
 #'   instead of `"3 participants"`).
 #' @inheritParams report.numeric
+#' @param output Character, either `"text"` (default) or `"table"`. With
+#'   `"text"`, the function returns the description as a single character
+#'   string. With `"table"`, it returns a `report` object that holds the text
+#'   and the same information as a data frame in long format (see 'Value').
 #' @param group Deprecated. Use `by` instead.
 #'
-#' @return A character vector with description of the "participants", based on
-#'   the information provided in `data`.
+#' @return For `output = "text"`, a character vector with description of the
+#'   "participants", based on the information provided in `data`. For
+#'   `output = "table"`, an object of class `report`. [print()] shows the text and
+#'   [as.data.frame()] returns a data frame with the columns `Variable`, `Level` and
+#'   `Summary`, and one row for the number of participants and for each
+#'   statistic or category of the variables found in `data`. Counts are shown
+#'   as `n (percent)`. Missing values are shown in the `"missing"` category.
+#'   If `by` is set, the data frame has an additional first column `Group`.
 #'
 #' @examples
 #' library(report)
@@ -84,6 +94,9 @@
 #' # Race/ethnicity, control presentation treshold
 #' report_participants(data, threshold = 5)
 #'
+#' # Table output
+#' report_participants(data, output = "table")
+#'
 #' # Repeated measures data
 #' data <- data.frame(
 #'   "Age" = c(22, 22, 54, 54, 8, 8),
@@ -129,9 +142,11 @@ report_participants <- function(
   spell_n = FALSE,
   digits = 1,
   threshold = 10,
+  output = c("text", "table"),
   group = NULL,
   ...
 ) {
+  output <- match.arg(output)
   ## TODO: deprecate later
   if (!is.null(group)) {
     insight::format_warning(
@@ -177,51 +192,60 @@ report_participants <- function(
     race <- .find_race_in_data(data)
   }
 
-  if (is.null(by)) {
-    final_text <- .report_participants(
-      data,
-      age = age,
-      sex = sex,
-      gender = gender,
-      education = education,
-      country = country,
-      race = race,
-      participants = participants,
-      spell_n = spell_n,
-      digits = digits,
-      threshold = threshold,
-      ...
+  # arguments shared by all calls of the helper
+  shared_args <- list(
+    age = age,
+    sex = sex,
+    gender = gender,
+    education = education,
+    country = country,
+    race = race,
+    participants = participants,
+    spell_n = spell_n,
+    digits = digits,
+    threshold = threshold
+  )
+  describe <- function(d, output) {
+    do.call(
+      .report_participants,
+      c(list(d), shared_args, list(output = output))
     )
+  }
+
+  if (is.null(by)) {
+    final_text <- do.call(
+      .report_participants,
+      c(list(data), shared_args, list(output = "text", ...))
+    )
+    if (output == "table") {
+      final_table <- describe(data, "table")
+    }
   } else {
     final_text <- NULL
+    final_table <- NULL
     data[[by]] <- as.character(data[[by]])
     for (i in split(data, data[by])) {
-      current_text <- .report_participants(
-        i,
-        age = age,
-        sex = sex,
-        gender = gender,
-        education = education,
-        country = country,
-        race = race,
-        participants = participants,
-        spell_n = spell_n,
-        digits = digits,
-        threshold = threshold
+      group_label <- paste0(
+        names(i[by]),
+        " - ",
+        vapply(i[by], unique, "character"),
+        collapse = " and "
       )
 
-      pre_text <- paste0(
-        "the '",
-        paste0(
-          names(i[by]),
-          " - ",
-          vapply(i[by], unique, "character"),
-          collapse = " and "
-        ),
-        "' group: "
+      final_text <- c(
+        final_text,
+        paste0("the '", group_label, "' group: ", describe(i, "text"))
       )
-
-      final_text <- c(final_text, paste0(pre_text, current_text))
+      if (output == "table") {
+        final_table <- rbind(
+          final_table,
+          data.frame(
+            Group = group_label,
+            describe(i, "table"),
+            stringsAsFactors = FALSE
+          )
+        )
+      }
     }
     final_text <- paste(
       "For",
@@ -231,6 +255,11 @@ report_participants <- function(
         last = " and for "
       )
     )
+  }
+
+  if (output == "table") {
+    rownames(final_table) <- NULL
+    return(as.report(final_text, table = final_table))
   }
   final_text
 }
@@ -269,6 +298,7 @@ report_participants <- function(
   spell_n = FALSE,
   digits = 1,
   threshold = 10,
+  output = "text",
   ...
 ) {
   # Sanity checks
@@ -331,6 +361,20 @@ report_participants <- function(
     education <- "Education"
     country <- "Country"
     race <- "Race"
+  }
+
+  if (output == "table") {
+    return(.participants_table(
+      data,
+      age = age,
+      sex = sex,
+      gender = gender,
+      education = education,
+      country = country,
+      race = race,
+      digits = digits,
+      threshold = threshold
+    ))
   }
 
   n_participants <- nrow(data)
@@ -699,6 +743,147 @@ report_participants <- function(
     ")"
   )
   # nolint end
+}
+
+# table output -------------------------------------------------------------
+
+#' @keywords internal
+.participants_table <- function(
+  data,
+  age,
+  sex,
+  gender,
+  education,
+  country,
+  race,
+  digits = 1,
+  threshold = 10
+) {
+  n <- nrow(data)
+  fmt_n <- function(count) {
+    sprintf(
+      "%d (%s%%)",
+      as.integer(count),
+      insight::format_value(count / n * 100, digits = digits)
+    )
+  }
+  mk_row <- function(variable, level, summary) {
+    data.frame(
+      Variable = variable,
+      Level = level,
+      Summary = summary,
+      stringsAsFactors = FALSE
+    )
+  }
+  # numeric variable: mean (SD), range and, if any, missing values
+  numeric_rows <- function(x, variable) {
+    x <- as.numeric(x)
+    if (all(is.na(x))) {
+      return(NULL)
+    }
+    out <- rbind(
+      mk_row(
+        variable,
+        "Mean (SD)",
+        sprintf(
+          "%s (%s)",
+          insight::format_value(mean(x, na.rm = TRUE), digits = digits),
+          insight::format_value(stats::sd(x, na.rm = TRUE), digits = digits)
+        )
+      ),
+      mk_row(
+        variable,
+        "Range",
+        paste0(
+          "[",
+          insight::format_value(min(x, na.rm = TRUE), digits = digits),
+          ", ",
+          insight::format_value(max(x, na.rm = TRUE), digits = digits),
+          "]"
+        )
+      )
+    )
+    if (anyNA(x)) {
+      out <- rbind(out, mk_row(variable, "missing", fmt_n(sum(is.na(x)))))
+    }
+    out
+  }
+  # variable with predefined categories (sex, gender)
+  category_rows <- function(x, variable, lvls, other = "other") {
+    if (all(is.na(x))) {
+      return(NULL)
+    }
+    x <- tolower(as.character(x))
+    missing_x <- is.na(x) | x == "na"
+    counts <- vapply(lvls, function(l) sum(x %in% l), numeric(1))
+    counts <- c(counts, sum(!missing_x) - sum(counts), sum(missing_x))
+    out <- mk_row(variable, c(names(lvls), other, "missing"), fmt_n(counts))
+    out[counts > 0 | out$Level %in% names(lvls), ]
+  }
+  # free categories, rare ones are combined into "other"
+  frequency_rows <- function(x, variable, combine = TRUE) {
+    if (all(is.na(x))) {
+      return(NULL)
+    }
+    x <- as.character(x)
+    x[is.na(x) | x == "NA"] <- "missing"
+    freq <- table(x)
+    freq <- freq[order(-as.numeric(freq), names(freq))]
+    lvls <- names(freq)
+    counts <- as.numeric(freq)
+    if (combine) {
+      rare <- counts / n * 100 < threshold
+      if (any(rare)) {
+        lvls <- c(lvls[!rare], "other")
+        counts <- c(counts[!rare], sum(counts[rare]))
+      }
+    }
+    mk_row(variable, lvls, fmt_n(counts))
+  }
+
+  woman <- c(
+    "woman",
+    "w",
+    "female",
+    "f",
+    "women",
+    "girl",
+    "lady",
+    "miss",
+    "madam",
+    "dame",
+    "lass"
+  )
+  man <- c("man", "m", "male", "men", "boy", "guy", "dude", "lad", "sir")
+
+  education_rows <- if (all(is.na(data[[education]]))) {
+    NULL
+  } else if (is.numeric(data[[education]])) {
+    numeric_rows(data[[education]], "Education")
+  } else {
+    frequency_rows(data[[education]], "Education", combine = FALSE)
+  }
+
+  out <- rbind(
+    mk_row("Participants", "n", as.character(n)),
+    numeric_rows(data[[age]], "Age"),
+    category_rows(
+      data[[sex]],
+      "Sex",
+      list(female = c("female", "f"), male = c("male", "m"))
+    ),
+    category_rows(
+      data[[gender]],
+      "Gender",
+      list(women = woman, men = man),
+      other = "non-binary"
+    ),
+    education_rows,
+    frequency_rows(data[[country]], "Country"),
+    frequency_rows(data[[race]], "Race")
+  )
+  rownames(out) <- NULL
+  out
 }
 
 #' @keywords internal

@@ -113,6 +113,12 @@
 * `report()` now includes the instruments in the formula it prints for `ivreg`
   models (#281).
 
+* `report_participants()` gains the argument `output`. With `output = "table"`,
+  it returns a `report` object. `print()` shows the text and `as.data.frame()`
+  returns the participant summary with the columns `Variable`, `Level` and
+  `Summary`, and an additional `Group` column when `by` is set. The default
+  `output = "text"` returns the unchanged text (#61).
+
 ## Bug fixes
 
 * `display(format = "markdown")` for `report_table()` escapes `$` and `|` in table cells, so variable names such as `mtcars$mpg` in `cor.test()` tables are no longer rendered as inline math (#289).
