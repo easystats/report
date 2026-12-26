@@ -58,7 +58,7 @@ Imports:
     bayestestR (>= 0.20.0),
     effectsize (>= 1.0.3),
     insight (>= 1.7.0),
-    parameters (>= 0.30.0),
+    parameters (>= 0.32.0),
     performance (>= 0.20.0),
     datawizard (>= 1.5.0),
     stats,
