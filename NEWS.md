@@ -58,6 +58,10 @@
 
 ## Changes
 
+* New `as_latex()` and `print_latex()` convert report text to LaTeX. They
+  escape special characters, write common statistical notation as math,
+  and convert list items to an `itemize` environment (#105).
+
 * New `print_md()` and `print_html()` methods for the objects returned by
   `report()`, `report_text()`, `report_parameters()` and other text elements.
   They return Markdown or HTML for use in R Markdown and Quarto documents (#91).
