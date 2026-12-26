@@ -2,6 +2,8 @@
 
 ## New supported model classes
 
+* `report()` supports fixed-effects models fitted with `lfe::felm()` (#285).
+
 * `report()` and the other `report_*()` functions support cumulative link
   models from `ordinal::clm()` and `ordinal::clmm()` (#267).
 
