@@ -40,6 +40,7 @@ class:
 \item \link[=report.aov]{ANOVAs} (\verb{aov, anova, aovlist, ...})
 \item \link[=report.TukeyHSD]{Tukey post-hoc comparisons} (\code{TukeyHSD})
 \item \link[=report.lm]{Regression models} (\verb{glm, lm, ...})
+\item \link[=report.gwr]{Geographically weighted regression} (\code{gwr}, from \code{spgwr})
 \item \link[=report.lm]{Mixed models} (\verb{glmer, lmer, glmmTMB, ...})
 \item \link[=report.stanreg]{Bayesian models} (\verb{stanreg, brms...})
 \item \link[=report.bayesfactor_models]{Bayes factors} (from \code{bayestestR})
