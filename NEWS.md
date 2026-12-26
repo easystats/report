@@ -2,6 +2,9 @@
 
 ## New supported model classes
 
+* `report()`, `report_table()` and `report_text()` support the output of
+  `ggeffects::test_predictions()` (class `ggcomparisons`) (#429).
+
 * `report()` and the other `report_*()` functions support cumulative link
   models from `ordinal::clm()` and `ordinal::clmm()` (#267).
 
