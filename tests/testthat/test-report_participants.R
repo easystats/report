@@ -198,6 +198,28 @@ test_that("report_participants different gender spellings", {
   )
 })
 
+test_that("report_participants() range_style (#291)", {
+  data <- data.frame(Age = c(22, 23, 54, 21, 8, 42), Sex = c("M", "F", "M", "M", "F", "F"))
+  expect_match(report_participants(data, age = "Age"), "range: [8, 54]", fixed = TRUE)
+  expect_match(
+    report_participants(data, age = "Age", range_style = "dash"),
+    "range: 8\u201354",
+    fixed = TRUE
+  )
+  expect_match(
+    report_participants(data, age = "Age", by = "Sex", range_style = "dash"),
+    "range: 21\u201354",
+    fixed = TRUE
+  )
+  expect_match(
+    as.character(report_statistics(data$Age, range_style = "dash")),
+    "range: 8\u201354",
+    fixed = TRUE
+  )
+  expect_error(report_participants(data, age = "Age", range_style = "x"), "should be one of")
+})
+
+
 test_that("report_participants, singular for one participant", {
   d <- data.frame(Age = c(20, 30, 40), Sex = c("F", "M", "F"), stringsAsFactors = FALSE)
   expect_match(
