@@ -89,6 +89,7 @@ reference:
       contents:
           - report.afex_aov
           - report.aov
+          - report.Arima
           - report.art
           - report.bayesfactor_models
           - report.brmsfit
