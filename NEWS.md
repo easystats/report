@@ -17,6 +17,9 @@
   predictors and names the survey-weighted estimating equations. The table
   reports the design-based AIC and omits AICc, BIC, sigma and adjusted R2.
 
+* `report()` supports `vegan::adonis2()` (PERMANOVA) and `vegan::anosim()`
+  objects (#71).
+
 * `report()` supports `betareg` models and labels their pseudo R2 as Ferrari's
   R2. `report()` and `format_model()` describe beta regression models, including
   `glmmTMB` models with a beta family, as beta models instead of logistic models
