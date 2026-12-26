@@ -79,6 +79,7 @@ Suggests:
     lavaan,
     lme4,
     lmerTest,
+    mice,
     loo,
     nlme,
     ordinal,
@@ -146,6 +147,7 @@ Collate:
     'report.lavaan.R'
     'report.lme.R'
     'report.mediate.R'
+    'report.mira.R'
     'report.numeric.R'
     'report.rstatix_test.R'
     'report.sessionInfo.R'
