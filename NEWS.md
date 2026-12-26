@@ -108,6 +108,13 @@
   "ordinal probit" models, instead of "logistic" or "probit" models (@jmgirard,
   #616).
 
+* The print method of `report_table()` objects has new arguments `format`
+  (`"text"`, `"markdown"`, `"html"`, `"latex"`) and `layout` (`"horizontal"`,
+  `"vertical"`). New `print_md()`, `print_html()` and `knit_print()` methods
+  return the table as Markdown, HTML or in the format of the R Markdown or
+  Quarto document. Previously, `print(x, format = "markdown")` printed the table
+  on one line and `format = "html"` failed (#101).
+
 * Hypothesis-test reports now label one-sided confidence intervals (#205, #199).
 
 * `report()` now includes the instruments in the formula it prints for `ivreg`
