@@ -115,6 +115,10 @@
 
 ## Bug fixes
 
+* `report()` with `include_effectsize = FALSE` no longer computes standardized parameters in the text, statistics and info. Models whose standardization fails, such as `lm(iris$Sepal.Length ~ iris$Petal.Length)`, can be reported with this argument (#379).
+
+* `display(format = "markdown")` for `report_table()` escapes `$` and `|` in table cells, so variable names such as `mtcars$mpg` in `cor.test()` tables are no longer rendered as inline math (#289).
+
 * `report()` and `format_model()` describe `coxph` models as Cox proportional
   hazards models and `clogit` models as conditional logistic models, instead
   of logistic models. All `survreg` models are described as survival models,
@@ -132,7 +136,7 @@
   terms such as `factor(cyl)` to their parameters, so they are no longer printed
   in separate rows without a parameter name (#4).
 
-* `report()` with `include_effectsize = FALSE` no longer computes standardized parameters in the text, statistics and info. Models whose standardization fails, such as `lm(iris$Sepal.Length ~ iris$Petal.Length)`, can be reported with this argument (#379).
+* `report()` states that the response was not standardized for non-linear models (e.g., GLMs with a non-gaussian family) when `effectsize_method` is `"basic"`, `"smart"` or `"posthoc"`, instead of claiming that parameters were scaled by the SD of the response. The documentation of `effectsize_method` explains the standardization of GLMs (#403).
 
 * `report()` keeps `OR`, `RR`, and `IRR` labels when the parameter table's
   `Component` column is entirely `NA` (#182).
