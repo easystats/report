@@ -12,7 +12,12 @@
 #'   statistics, and fit indices in the text. The default is 2. p-values keep
 #'   the APA format.
 #' @param effectsize_method See documentation for
-#'   [effectsize::effectsize()].
+#'   [effectsize::effectsize()]. For non-Gaussian models such as Poisson and
+#'   logistic regression, standardization leaves the response on its original
+#'   scale. The default `"refit"` method also leaves categorical predictors
+#'   unchanged, so their standardized and unstandardized coefficients match.
+#'   Use `effectsize_method = "basic"` to scale coefficients by the dispersion
+#'   of model matrix columns, including the dummy-coded columns of factors.
 #' @param parameters Provide the output of `report_parameters()` to avoid
 #'   its re-computation.
 #' @inheritParams report
@@ -94,7 +99,7 @@ report_effectsize.lm <- function(
     ...
   ))
   effect_table <- .match_effectsize_names(effect_table, x)
-  method <- .text_standardize(effect_table)
+  method <- .text_standardize(effect_table, model = x)
   estimate <- names(effect_table)[effectsize::is_effectsize_name(names(
     effect_table
   ))]
