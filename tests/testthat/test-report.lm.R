@@ -236,6 +236,28 @@ test_that("report.lm - exponentiated estimates use 1 as null value", {
   expect_identical(interpretation(m, exponentiate = TRUE), interpretation(m))
 })
 
+test_that("report() describes standardization for Poisson GLMs (#403)", {
+  set.seed(123)
+  d <- data.frame(
+    y = rpois(100, 3),
+    w = factor(sample(c("a", "b", "c"), 100, TRUE)),
+    x = rnorm(100)
+  )
+  m <- glm(y ~ w + x, data = d, family = "poisson")
+  for (method in c("basic", "smart", "posthoc")) {
+    txt <- as.character(report(m, effectsize_method = method))
+    expect_match(txt, "The response was not standardized.", fixed = TRUE)
+    expect_no_match(txt, "of the response variable", fixed = TRUE)
+  }
+  # Gaussian models keep the description of the response.
+  txt_lm <- as.character(report(lm(mpg ~ wt, mtcars), effectsize_method = "basic"))
+  expect_match(txt_lm, "of the response variable", fixed = TRUE)
+  m_gauss <- glm(mpg ~ wt, data = mtcars, family = gaussian())
+  txt_gauss <- as.character(report(m_gauss, effectsize_method = "basic"))
+  expect_match(txt_gauss, "of the response variable", fixed = TRUE)
+  expect_no_match(txt_gauss, "The response was not standardized.", fixed = TRUE)
+})
+
 test_that("plot.report plots the checks of the model (#222)", {
   skip_if_not_installed("see")
   skip_if_not_installed("patchwork")
@@ -247,7 +269,6 @@ test_that("plot.report plots the checks of the model (#222)", {
   expect_s3_class(p, "patchwork")
   expect_error(plot(report(iris$Sepal.Length)), "stores its model")
 })
-
 
 test_that("report.lm writes 'not statistically significant' (#158)", {
   d <- data.frame(x = 1:10, y = rep(c(1, 2), 5))

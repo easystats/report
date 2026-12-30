@@ -61,7 +61,12 @@
 indices (standardized coefficients, etc.).}
 
 \item{effectsize_method}{See documentation for
-\code{\link[effectsize:effectsize]{effectsize::effectsize()}}.}
+\code{\link[effectsize:effectsize]{effectsize::effectsize()}}. For non-Gaussian models such as Poisson and
+logistic regression, standardization leaves the response on its original
+scale. The default \code{"refit"} method also leaves categorical predictors
+unchanged, so their standardized and unstandardized coefficients match.
+Use \code{effectsize_method = "basic"} to scale coefficients by the dispersion
+of model matrix columns, including the dummy-coded columns of factors.}
 
 \item{...}{Arguments passed to or from other methods.}
 
