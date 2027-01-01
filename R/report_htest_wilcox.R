@@ -9,6 +9,11 @@
 # report_effectsize ---------------------
 
 .report_effectsize_wilcox <- function(x, dot_args) {
+  # With conf.int, effectsize computes the CI at the level stored in the test,
+  # which exact tests set to the achieved level of the Hodges-Lehmann interval
+  # (e.g., 0.961), while the label uses `ci`. Without it, the CI is the same as
+  # for the test without conf.int.
+  x$conf.int <- NULL
   my_args <- c(list(x, es_type = "rank_biserial"), dot_args)
   wilcox_table <- do.call(parameters::model_parameters, my_args)
   ci <- attributes(wilcox_table)$ci
