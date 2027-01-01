@@ -58,12 +58,6 @@
 
 ## Changes
 
-* `report_table()` includes standard errors for standardized coefficients when
-  effectsize supplies them. The column is `Std_Coefficient_SE` for coefficients
-  and e.g. `Std_Odds_Ratio_SE` for odds ratios. The standard errors condition on
-  the scales used for standardization and use the delta method for exponentiated
-  estimates (#94).
-
 * New `print_md()` and `print_html()` methods for the objects returned by
   `report()`, `report_text()`, `report_parameters()` and other text elements.
   They return Markdown or HTML for use in R Markdown and Quarto documents (#91).
@@ -102,6 +96,12 @@
   `approximate` attribute. The documentation of `report.htest()` describes how
   to obtain the exact effect size.
 
+* `report_table()` includes standard errors for standardized coefficients when
+  effectsize supplies them. The column is `Std_Coefficient_SE` for coefficients
+  and e.g. `Std_Odds_Ratio_SE` for odds ratios. The standard errors condition on
+  the scales used for standardization and use the delta method for exponentiated
+  estimates (#94).
+
 * `report()` labels exponentiated coefficients as `OR` (logit link), `RR` or
   `IRR` (log link), and their standardized versions as `Std. OR`, `Std. RR` or
   `Std. IRR`, instead of `beta` when `exponentiate = TRUE` (#182).
@@ -121,6 +121,8 @@
 
 ## Bug fixes
 
+* `display(format = "markdown")` for `report_table()` escapes `$` and `|` in table cells, so variable names such as `mtcars$mpg` in `cor.test()` tables are no longer rendered as inline math (#289).
+
 * `report()` and `format_model()` describe `coxph` models as Cox proportional
   hazards models and `clogit` models as conditional logistic models, instead
   of logistic models. All `survreg` models are described as survival models,
@@ -137,6 +139,8 @@
 * `report_table()` for linear models matches the standardized coefficients of
   terms such as `factor(cyl)` to their parameters, so they are no longer printed
   in separate rows without a parameter name (#4).
+
+* `report()` states that the response was not standardized for non-linear models (e.g., GLMs with a non-gaussian family) when `effectsize_method` is `"basic"`, `"smart"` or `"posthoc"`, instead of claiming that parameters were scaled by the SD of the response. The documentation of `effectsize_method` explains the standardization of GLMs (#403).
 
 * `report()` keeps `OR`, `RR`, and `IRR` labels when the parameter table's
   `Component` column is entirely `NA` (#182).
