@@ -115,6 +115,10 @@
 
 ## Bug fixes
 
+* `report()` for `mgcv::gam()` models prints the F or chi-squared statistic and
+  effective degrees of freedom for smooth terms. Parametric terms show their t
+  or z statistic (#255).
+
 * `display(format = "markdown")` for `report_table()` escapes `$` and `|` in table cells, so variable names such as `mtcars$mpg` in `cor.test()` tables are no longer rendered as inline math (#289).
 
 * `report()` and `format_model()` describe `coxph` models as Cox proportional
