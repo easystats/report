@@ -405,7 +405,47 @@ report_statistics.aov <- function(x, table = NULL, ...) {
 }
 
 #' @export
-report_statistics.anova <- report_statistics.aov
+report_statistics.anova <- function(x, table = NULL, ...) {
+  if (.anova_kind(x) == "aov") {
+    return(report_statistics.aov(x, table = table, ...))
+  }
+
+  needed <- c("Parameter", "df", "df_error", "Statistic", "Value", "p")
+  if (!inherits(table, "report_table") || !all(needed %in% names(table))) {
+    table <- report_table(x, ...)
+  }
+  tab <- as.data.frame(table)
+
+  stat_text <- vapply(
+    seq_len(nrow(tab)),
+    function(i) {
+      dof <- insight::format_value(tab$df[i], protect_integers = TRUE)
+      p <- if (is.na(tab$p[i])) NULL else insight::format_p(tab$p[i], stars = FALSE)
+      if (is.na(tab$Statistic[i])) {
+        stats_i <- paste0("df = ", dof)
+      } else if (tab$Statistic[i] == "F" && !is.na(tab$df_error[i])) {
+        stats_i <- paste0(
+          "F(", dof, ", ", insight::format_value(tab$df_error[i], protect_integers = TRUE),
+          ") = ", insight::format_value(tab$Value[i])
+        )
+      } else if (tab$Statistic[i] == "F") {
+        stats_i <- paste0(
+          "F = ", insight::format_value(tab$Value[i]),
+          ", numerator df = ", dof
+        )
+      } else {
+        stats_i <- paste0(
+          if (tab$Statistic[i] == "Rao") "Rao score" else "chi2",
+          "(", dof, ") = ", insight::format_value(tab$Value[i])
+        )
+      }
+      toString(c(stats_i, p))
+    },
+    character(1L)
+  )
+
+  as.report_statistics(stat_text, summary = stat_text, table = table)
+}
 
 #' @export
 report_statistics.aovlist <- report_statistics.aov
@@ -705,40 +745,9 @@ report_text.aovlist <- report_text.aov
 }
 
 .anova_model_text <- function(x, kind, table = NULL) {
-  # reuse the table of `report()`, if available
-  needed <- c("Parameter", "df", "df_error", "Statistic", "Value", "p")
-  if (inherits(table, "report_table") && all(needed %in% names(table))) {
-    tab <- as.data.frame(table)
-  } else {
-    tab <- .anova_model_table(x)
-  }
-  stat_text <- vapply(
-    seq_len(nrow(tab)),
-    function(i) {
-      dof <- insight::format_value(tab$df[i], protect_integers = TRUE)
-      p <- if (is.na(tab$p[i])) NULL else insight::format_p(tab$p[i], stars = FALSE)
-      if (is.na(tab$Statistic[i])) {
-        stats_i <- paste0("df = ", dof)
-      } else if (tab$Statistic[i] == "F" && !is.na(tab$df_error[i])) {
-        stats_i <- paste0(
-          "F(", dof, ", ", insight::format_value(tab$df_error[i], protect_integers = TRUE),
-          ") = ", insight::format_value(tab$Value[i])
-        )
-      } else if (tab$Statistic[i] == "F") {
-        stats_i <- paste0(
-          "F = ", insight::format_value(tab$Value[i]),
-          ", numerator df = ", dof
-        )
-      } else {
-        stats_i <- paste0(
-          if (tab$Statistic[i] == "Rao") "Rao score" else "chi2",
-          "(", dof, ") = ", insight::format_value(tab$Value[i])
-        )
-      }
-      toString(c(stats_i, p))
-    },
-    character(1L)
-  )
+  statistics <- report_statistics.anova(x, table = table)
+  tab <- as.data.frame(attr(statistics, "table"))
+  stat_text <- as.vector(statistics)
 
   signif_text <- ifelse(
     is.na(tab$p),

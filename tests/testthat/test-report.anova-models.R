@@ -14,6 +14,16 @@ test_that("report.anova works for model comparisons of lm (#53)", {
   expect_equal(tab$p, a[["Pr(>F)"]][2:3], tolerance = 1e-8)
   expect_identical(tab$df_error, c(28, 28))
 
+  statistics <- report_statistics(a)
+  expect_length(statistics, nrow(tab))
+  expect_identical(as.vector(statistics)[1L], "F(1, 28) = 17.97, p < .001")
+
+  provided <- report_table(a)
+  provided$Value[1L] <- 99
+  statistics <- report_statistics(a, table = provided)
+  expect_identical(attr(statistics, "table"), provided)
+  expect_identical(as.vector(statistics)[1L], sprintf("F(1, 28) = %s, p < .001", insight::format_value(99)))
+
   # with test = "Chisq", the statistic is the sum of squares divided by the
   # residual variance of the largest model, which reproduces the p-values
   a_chi <- anova(m0, m1, m2, test = "Chisq")

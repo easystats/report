@@ -115,6 +115,10 @@
 
 ## Bug fixes
 
+* `report_statistics()` now formats mixed model ANOVA statistics, including
+  denominator degrees of freedom when they are available, and supports ANOVA
+  tables for model comparisons, analysis of deviance and `car::leveneTest()`.
+
 * `display(format = "markdown")` for `report_table()` escapes `$` and `|` in table cells, so variable names such as `mtcars$mpg` in `cor.test()` tables are no longer rendered as inline math (#289).
 
 * `report()` and `format_model()` describe `coxph` models as Cox proportional
