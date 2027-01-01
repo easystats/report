@@ -43,6 +43,7 @@ class:
 \item \link[=report.lm]{Mixed models} (\verb{glmer, lmer, glmmTMB, ...})
 \item \link[=report.stanreg]{Bayesian models} (\verb{stanreg, brms...})
 \item \link[=report.bayesfactor_models]{Bayes factors} (from \code{bayestestR})
+\item \link[=report.parameters_pca]{Principal component analyses} (\verb{prcomp, princomp, parameters_pca})
 \item \link[=report.lavaan]{Structural Equation Models (SEM)} (from \code{lavaan})
 \item \link[=report.compare_performance]{Model comparison} (from \code{\link[performance:compare_performance]{performance()}})
 }

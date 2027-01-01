@@ -96,6 +96,7 @@ reference:
           - report.htest
           - report.lavaan
           - report.lm
+          - report.parameters_pca
           - report.mediate
           - report.stanreg
           - report.survfit

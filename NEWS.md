@@ -2,6 +2,10 @@
 
 ## New supported model classes
 
+* `report()`, `report_table()` and `report_text()` support principal component
+  analyses of class `parameters_pca` (from `parameters::principal_components()`
+  and `psych::principal()`), `prcomp` and `princomp` (#180).
+
 * `report()` and the other `report_*()` functions support cumulative link
   models from `ordinal::clm()` and `ordinal::clmm()` (#267).
 
