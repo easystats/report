@@ -113,6 +113,10 @@
 * `report()` now includes the instruments in the formula it prints for `ivreg`
   models (#281).
 
+* `report()` for numeric vectors and `report_participants()` have a new argument
+  `range_style`. The default `"brackets"` keeps `range: [8, 54]`. `"dash"`
+  reports `range: 8-54` with an en dash and no spaces (#291).
+
 ## Bug fixes
 
 * `display(format = "markdown")` for `report_table()` escapes `$` and `|` in table cells, so variable names such as `mtcars$mpg` in `cor.test()` tables are no longer rendered as inline math (#289).

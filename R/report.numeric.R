@@ -9,6 +9,7 @@ report.numeric <- function(
   distribution = FALSE,
   missing_percentage = "auto",
   digits = 2,
+  range_style = "brackets",
   ...
 ) {
   # Print warning if only two different vars
@@ -54,6 +55,7 @@ report.numeric <- function(
     distribution = distribution,
     missing_percentage = missing_percentage,
     digits = digits,
+    range_style = range_style,
     ...
   )
 
@@ -175,6 +177,7 @@ report_parameters.numeric <- function(
   distribution = FALSE,
   missing_percentage = "auto",
   digits = 2,
+  range_style = "brackets",
   ...
 ) {
   missing_percentage <- .report_dataframe_percentage(x, missing_percentage)
@@ -215,17 +218,19 @@ report_parameters.numeric <- function(
   text_mad <- insight::format_value(table$MAD[1], digits = digits)
 
   # Range
-  text_range <- paste0(
-    "[",
-    insight::format_value(
-      table$Min[1],
-      protect_integers = TRUE,
-      digits = digits
-    ),
-    ", ",
-    insight::format_value(table$Max[1], protect_integers = TRUE),
-    "]"
+  range_style <- match.arg(range_style, c("brackets", "dash"))
+  text_min <- insight::format_value(
+    table$Min[1],
+    protect_integers = TRUE,
+    digits = digits
   )
+  text_max <- insight::format_value(table$Max[1], protect_integers = TRUE)
+  text_range <- if (range_style == "dash") {
+    # en dash without spaces, e.g., 8-54
+    paste0(text_min, "\u2013", text_max)
+  } else {
+    paste0("[", text_min, ", ", text_max, "]")
+  }
 
   # Distribution
   text_skewness <- paste0(
@@ -332,6 +337,7 @@ report_text.numeric <- function(
   distribution = FALSE,
   missing_percentage = "auto",
   digits = 2,
+  range_style = "brackets",
   ...
 ) {
   if (!is.null(list(...)$varname)) {
@@ -353,6 +359,7 @@ report_text.numeric <- function(
     distribution = distribution,
     missing_percentage = missing_percentage,
     digits = digits,
+    range_style = range_style,
     ...
   )
 
@@ -385,6 +392,7 @@ report_statistics.numeric <- function(
   distribution = FALSE,
   missing_percentage = "auto",
   digits = 2,
+  range_style = "brackets",
   ...
 ) {
   # Get parameters
@@ -398,6 +406,7 @@ report_statistics.numeric <- function(
     distribution = distribution,
     missing_percentage = missing_percentage,
     digits = digits,
+    range_style = range_style,
     ...
   )
 

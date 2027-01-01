@@ -41,6 +41,7 @@
   distribution = FALSE,
   missing_percentage = "auto",
   digits = 2,
+  range_style = "brackets",
   ...
 )
 }
@@ -73,6 +74,11 @@ observations larger than 100.}
 \item{distribution}{Show kurtosis and skewness.}
 
 \item{digits}{Number of significant digits.}
+
+\item{range_style}{Format of the range of numeric variables, either \code{"brackets"}
+(\verb{range: [8, 54]}, the default) or \code{"dash"} (\code{range: 8-54} with an en dash instead of the hyphen
+and without spaces). Used by \code{report()} for numeric vectors and by
+\code{\link[=report_participants]{report_participants()}}.}
 }
 \value{
 An object of class \code{\link[=report]{report()}}.

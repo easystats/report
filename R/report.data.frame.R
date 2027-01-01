@@ -9,6 +9,10 @@
 #' @param dispersion Show index of dispersion ([sd] if `centrality = "mean"`, or
 #'   [mad] if `centrality = "median"`).
 #' @param range Show range.
+#' @param range_style Format of the range of numeric variables, either `"brackets"`
+#'   (`range: [8, 54]`, the default) or `"dash"` (`range: 8-54` with an en dash instead of the hyphen
+#'   and without spaces). Used by `report()` for numeric vectors and by
+#'   [report_participants()].
 #' @param distribution Show kurtosis and skewness.
 #' @param n_entries Number of different character entries to show. Can be "all".
 #' @param levels_percentage Show characters entries and factor levels by number
