@@ -115,6 +115,8 @@
 
 ## Bug fixes
 
+* `report()` for brms models describes the intercept in its own sentence and names terms as for other models, e.g. `wt` instead of `b wt`. The prior text no longer labels the intercept prior as a slope prior. It states that the default intercept prior refers to centered predictors, names every standard deviation that shares a prior instead of calling them all "Residual SD", and lists terms of distributional parameters, such as `b_sigma_Intercept`, by name.
+
 * `display(format = "markdown")` for `report_table()` escapes `$` and `|` in table cells, so variable names such as `mtcars$mpg` in `cor.test()` tables are no longer rendered as inline math (#289).
 
 * `report()` and `format_model()` describe `coxph` models as Cox proportional
