@@ -96,6 +96,7 @@ reference:
           - report.htest
           - report.lavaan
           - report.lm
+          - report.mira
           - report.mediate
           - report.stanreg
           - report.survfit

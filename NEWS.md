@@ -44,6 +44,10 @@
   treatment-mediator interactions, it reports the averages over the control and
   treated conditions (#485).
 
+* `report()`, `report_table()` and `report_text()` support `mira` objects from
+  `mice::with.mids()`, which hold models fitted to multiply imputed data. The
+  estimates are pooled with Rubin's rules (#494).
+
 * `report()` now supports `geepack::geeglm()` models. The text names
   generalized estimating equations as the estimation method, the clustering
   variable and the working correlation structure, and no longer calls the model
