@@ -109,6 +109,8 @@ chi2_type <- function(x) {
     out <- "pearson"
   } else if (grepl("Fisher", x$method, fixed = TRUE)) {
     out <- "fisher"
+  } else if (grepl("McNemar", x$method, fixed = TRUE)) {
+    out <- "mcnemar"
   } else {
     out <- "other"
   }
