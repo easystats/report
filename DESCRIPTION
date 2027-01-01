@@ -96,7 +96,8 @@ Suggests:
     mediation,
     RcppEigen,
     BH,
-    testthat (>= 3.2.1)
+    testthat (>= 3.2.1),
+    withr
 VignetteBuilder:
     knitr
 Encoding: UTF-8
@@ -178,6 +179,7 @@ Collate:
     'utils_error_message.R'
     'utils_grouped_df.R'
     'utils_misspelled_variables.R'
+    'utils_translate.R'
     'zzz.R'
 Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.0.0
