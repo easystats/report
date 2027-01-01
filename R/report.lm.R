@@ -8,6 +8,9 @@
 #' @param include_diagnostic If `FALSE`, won't include diagnostic related
 #'   indices for Bayesian models (ESS, Rhat).
 #' @param include_intercept If `FALSE`, won't include the intercept.
+#' @param digits Number of decimals for estimates, confidence intervals, test
+#'   statistics, and fit indices in the text. The default is 2. p-values keep
+#'   the APA format.
 #' @param effectsize_method See documentation for
 #'   [effectsize::effectsize()]. For non-Gaussian models such as Poisson and
 #'   logistic regression, standardization leaves the response on its original
@@ -79,7 +82,12 @@ report.lm <- function(
 #' @rdname report.lm
 #' @export
 
-report_effectsize.lm <- function(x, effectsize_method = "refit", ...) {
+report_effectsize.lm <- function(
+  x,
+  effectsize_method = "refit",
+  ...,
+  digits = 2
+) {
   # Survey models cannot be refitted on standardized data, because the
   # refit drops the design. Fall back to the "basic" method.
   if (inherits(x, "svyglm") && identical(effectsize_method, "refit")) {
@@ -117,7 +125,7 @@ report_effectsize.lm <- function(x, effectsize_method = "refit", ...) {
       effect_table$Component
     ),
     " = ",
-    insight::format_value(effect_table[[estimate]])
+    insight::format_value(effect_table[[estimate]], digits = digits)
   )
 
   ci <- effect_table$CI
@@ -126,7 +134,12 @@ report_effectsize.lm <- function(x, effectsize_method = "refit", ...) {
   statistics <- paste0(
     main,
     ", ",
-    insight::format_ci(effect_table$CI_low, effect_table$CI_high, ci)
+    insight::format_ci(
+      effect_table$CI_low,
+      effect_table$CI_high,
+      ci,
+      digits = digits
+    )
   )
 
   if ("Component" %in% colnames(effect_table)) {
@@ -170,13 +183,18 @@ report_effectsize.lm <- function(x, effectsize_method = "refit", ...) {
 #' @rdname report.lm
 #' @include utils_combine_tables.R
 #' @export
-report_table.lm <- function(x, include_effectsize = TRUE, ...) {
+report_table.lm <- function(
+  x,
+  include_effectsize = TRUE,
+  ...,
+  digits = 2
+) {
   params <- parameters::model_parameters(x, ci_random = FALSE, ...)
 
   # Combine -----
   # Add effectsize
   if (include_effectsize && !.skip_intercept_only_refit(x, ...)) {
-    effsize <- report_effectsize(x, ...)
+    effsize <- report_effectsize(x, digits = digits, ...)
     params <- .combine_tables_effectsize(params, effsize)
   } else {
     effsize <- NULL
@@ -267,10 +285,11 @@ report_statistics.lm <- function(
   table = NULL,
   include_effectsize = TRUE,
   include_diagnostic = TRUE,
-  ...
+  ...,
+  digits = 2
 ) {
   if (is.null(table)) {
-    params_table <- report_table(x, ...)
+    params_table <- report_table(x, digits = digits, ...)
   } else {
     params_table <- table
   }
@@ -294,13 +313,13 @@ report_statistics.lm <- function(
         params_table$Component
       ),
       " = ",
-      insight::format_value(params_table[[estimate]])
+      insight::format_value(params_table[[estimate]], digits = digits)
     )
   } else {
     estimate_text <- paste0(
       estimate,
       " = ",
-      insight::format_value(params_table[[estimate]])
+      insight::format_value(params_table[[estimate]], digits = digits)
     )
   }
 
@@ -311,7 +330,8 @@ report_statistics.lm <- function(
       insight::format_ci(
         params_table$CI_low,
         params_table$CI_high,
-        ci = attributes(params_table)$ci
+        ci = attributes(params_table)$ci,
+        digits = digits
       )
     )
   }
@@ -337,7 +357,7 @@ report_statistics.lm <- function(
       paste0(
         statistic_text,
         " = ",
-        insight::format_value(params_table$t)
+        insight::format_value(params_table$t, digits = digits)
       )
     )
   }
@@ -430,7 +450,7 @@ report_statistics.lm <- function(
     if ("Rhat" %in% names(params_table)) {
       text_diagnostic <- paste0(
         "Rhat = ",
-        insight::format_value(params_table$Rhat)
+        insight::format_value(params_table$Rhat, digits = digits)
       )
     }
 
@@ -440,7 +460,7 @@ report_statistics.lm <- function(
     if (!is.null(ess)) {
       text_diagnostic <- datawizard::text_paste(
         text_diagnostic,
-        paste0("ESS = ", insight::format_value(ess))
+        paste0("ESS = ", insight::format_value(ess, digits = digits))
       )
     }
 
@@ -581,9 +601,9 @@ report_parameters.lm <- function(
 # report_intercept ------------------------------------------------------------
 #' @rdname report.lm
 #' @export
-report_intercept.lm <- function(x, table = NULL, ...) {
+report_intercept.lm <- function(x, table = NULL, ..., digits = 2) {
   if (is.null(table)) {
-    intercept_table <- report_table(x, ...)
+    intercept_table <- report_table(x, digits = digits, ...)
   } else {
     intercept_table <- table
   }
@@ -609,7 +629,7 @@ report_intercept.lm <- function(x, table = NULL, ...) {
   intercept <- intercept_table[idx, ]
 
   estimate <- .find_regression_estimate(intercept_table)
-  is_at <- insight::format_value(intercept[[estimate]])
+  is_at <- insight::format_value(intercept[[estimate]], digits = digits)
 
   intercept[[estimate]] <- NULL
 
@@ -620,7 +640,8 @@ report_intercept.lm <- function(x, table = NULL, ...) {
     insight::format_ci(
       intercept$CI_low,
       intercept$CI_high,
-      attributes(intercept)$ci
+      attributes(intercept)$ci,
+      digits = digits
     ),
     ")."
   )
@@ -630,7 +651,12 @@ report_intercept.lm <- function(x, table = NULL, ...) {
     " is at ",
     insight::format_value(is_at),
     " (",
-    report_statistics(x, intercept, include_effectsize = FALSE),
+    report_statistics(
+      x,
+      intercept,
+      include_effectsize = FALSE,
+      digits = digits
+    ),
     ")."
   )
 
@@ -726,9 +752,9 @@ report_model.lm <- function(x, table = NULL, ...) {
 
 #' @rdname report.lm
 #' @export
-report_performance.lm <- function(x, table = NULL, ...) {
+report_performance.lm <- function(x, table = NULL, ..., digits = 2) {
   if (is.null(table) || is.null(attributes(table)$performance)) {
-    perf_table <- report_table(x, ...)
+    perf_table <- report_table(x, digits = digits, ...)
   } else {
     perf_table <- table
   }
@@ -739,7 +765,12 @@ report_performance.lm <- function(x, table = NULL, ...) {
     return(as.report_performance("", summary = ""))
   }
 
-  out <- .text_r2(x, info = insight::model_info(x), performance)
+  out <- .text_r2(
+    x,
+    info = insight::model_info(x),
+    performance,
+    digits = digits
+  )
   as.report_performance(out$text_full, summary = out$text)
 }
 

@@ -115,6 +115,10 @@
 
 ## Bug fixes
 
+* The `digits` argument of `report()` for linear and generalized linear
+  models sets the number of decimals for estimates, confidence intervals,
+  test statistics and R2 in the text. The default is two decimal places (#277).
+
 * `display(format = "markdown")` for `report_table()` escapes `$` and `|` in table cells, so variable names such as `mtcars$mpg` in `cor.test()` tables are no longer rendered as inline math (#289).
 
 * `report()` and `format_model()` describe `coxph` models as Cox proportional
