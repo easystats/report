@@ -2,6 +2,10 @@ skip_if_not_installed("lme4")
 skip_on_cran() # lme4 mixed-effects models can be computationally intensive
 
 test_that("report-lmer", {
+  # parameters shows a hint about `ci_method` once per session, so the
+  # snapshot would depend on the order of the tests
+  withr::local_options(.suggest_satterthwaite_for_lmerMod = FALSE)
+
   df <- lme4::sleepstudy
   set.seed(123)
   df$mygrp <- sample.int(5, size = 180, replace = TRUE)
