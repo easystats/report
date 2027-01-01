@@ -205,6 +205,8 @@
 
 * Fixed duplicated report text for data frames grouped by multiple variables.
 
+* `report()` supports geographically weighted regression models from `spgwr::gwr()`. It reports the kernel, bandwidth, number of observations, fit statistics for models with a hat matrix, and the distribution of the local coefficients (#227).
+
 # report 0.6.4
 
 ## New features

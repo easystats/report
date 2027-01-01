@@ -9,6 +9,7 @@
 #'  - [ANOVAs][report.aov] (`aov, anova, aovlist, ...`)
 #'  - [Tukey post-hoc comparisons][report.TukeyHSD] (`TukeyHSD`)
 #'  - [Regression models][report.lm] (`glm, lm, ...`)
+#'  - [Geographically weighted regression][report.gwr] (`gwr`, from `spgwr`)
 #'  - [Mixed models][report.lm] (`glmer, lmer, glmmTMB, ...`)
 #'  - [Bayesian models][report.stanreg] (`stanreg, brms...`)
 #'  - [Bayes factors][report.bayesfactor_models] (from `bayestestR`)
