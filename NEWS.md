@@ -110,6 +110,9 @@
 
 * Hypothesis-test reports now label one-sided confidence intervals (#205, #199).
 
+* New `report_modification_indices()` reports the modification indices of
+  `lavaan` models above a threshold (#31).
+
 * `report()` now includes the instruments in the formula it prints for `ivreg`
   models (#281).
 
