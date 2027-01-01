@@ -115,6 +115,10 @@
 
 ## Bug fixes
 
+* `report()` for Wilcoxon, Kruskal-Wallis, and Friedman tests stops with an informative error if the data cannot be retrieved from the `htest` object, e.g., for tests that used the formula interface. It previously failed with unrelated errors, such as "arguments imply differing number of rows". Rank-based effect sizes need the data, which can be passed via `report(x, data = data)` (#466).
+
+* `report()` for `kruskal.test()` with a list of groups no longer describes the test as a test against a true location of 0.
+
 * `display(format = "markdown")` for `report_table()` escapes `$` and `|` in table cells, so variable names such as `mtcars$mpg` in `cor.test()` tables are no longer rendered as inline math (#289).
 
 * `report()` and `format_model()` describe `coxph` models as Cox proportional
