@@ -96,6 +96,12 @@
   `approximate` attribute. The documentation of `report.htest()` describes how
   to obtain the exact effect size.
 
+* `report_table()` includes standard errors for standardized coefficients when
+  effectsize supplies them. The column is `Std_Coefficient_SE` for coefficients
+  and e.g. `Std_Odds_Ratio_SE` for odds ratios. The standard errors condition on
+  the scales used for standardization and use the delta method for exponentiated
+  estimates (#94).
+
 * `report()` labels exponentiated coefficients as `OR` (logit link), `RR` or
   `IRR` (log link), and their standardized versions as `Std. OR`, `Std. RR` or
   `Std. IRR`, instead of `beta` when `exponentiate = TRUE` (#182).
