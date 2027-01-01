@@ -43,6 +43,13 @@
 #' @param digits Number of decimals.
 #' @param n Logical, actual sample size used in the calculation of the
 #' reported descriptive statistics (i.e., without the missing values).
+#' @param detail_indices Logical. If `TRUE` (default), the row labels name the
+#' statistic, e.g. `Mean x (SD)` or `Species [setosa], %`. If `FALSE`, the
+#' row labels contain only the variable names and levels, and the printed
+#' caption names the statistics instead, e.g. "Mean (SD) for numeric variables,
+#' % for levels of categorical variables". The caption note is stored in the
+#' `"indices"` attribute of the returned object and is only set when at least
+#' one label was recognized.
 #' @param test Logical, if `TRUE` and `by` is set, adds a column `p` with the
 #'   p-value of a test of the groups for each variable. The tests are
 #'   chosen by variable type and `centrality`:
@@ -115,6 +122,7 @@ report_sample <- function(
   total = TRUE,
   digits = 2,
   n = FALSE,
+  detail_indices = TRUE,
   test = FALSE,
   group_by = NULL,
   ...
@@ -324,6 +332,10 @@ report_sample <- function(
     )
   }
 
+  if (isFALSE(detail_indices)) {
+    out <- .remove_sample_indices(out, centrality, n)
+  }
+
   attr(out, "weighted") <- !is.null(weights)
   class(out) <- c("report_sample", class(out))
   out
@@ -331,6 +343,50 @@ report_sample <- function(
 
 
 # helper ------------------------
+
+# Remove the names of the statistics from the row labels and store them in an
+# attribute that is used for the caption of the printed table
+.remove_sample_indices <- function(out, centrality, n) {
+  labels <- out[["Variable"]]
+  numeric_pattern <- "^(Mean|Median) (.*) \\((SD|MAD)\\)(, n)?$"
+  factor_pattern <- "^(.*) (\\[[^]]*\\]), %(, n)?$"
+  is_numeric <- grepl(numeric_pattern, labels)
+  is_factor <- grepl(factor_pattern, labels)
+  labels <- sub(numeric_pattern, "\\2", labels)
+  labels <- sub(factor_pattern, "\\1 \\2", labels)
+  out[["Variable"]] <- labels
+
+  indices <- c(
+    if (any(is_numeric)) {
+      paste0(
+        if (centrality == "mean") "Mean (SD)" else "Median (MAD)",
+        " for numeric variables"
+      )
+    },
+    if (any(is_factor)) "% for levels of categorical variables"
+  )
+  note <- paste(indices, collapse = ", ")
+  if (isTRUE(n) && nzchar(note)) {
+    note <- paste0(note, ", each followed by n")
+  }
+  if (nzchar(note)) {
+    attr(out, "indices") <- note
+  }
+  out
+}
+
+# Caption of the printed table
+.sample_caption <- function(x) {
+  caption <- "Descriptive Statistics"
+  if (isTRUE(attributes(x)$weighted)) {
+    caption <- paste0(caption, " (weighted)")
+  }
+  note <- attributes(x)$indices
+  if (!is.null(note) && nzchar(note)) {
+    caption <- paste0(caption, ": ", note)
+  }
+  caption
+}
 
 .generate_descriptive_table <- function(
   x,
@@ -655,11 +711,7 @@ report_sample <- function(
 #' @export
 print.report_sample <- function(x, layout = "horizontal", ...) {
   layout <- match.arg(layout, choices = c("horizontal", "vertical"))
-  if (isTRUE(attributes(x)$weighted)) {
-    header <- "# Descriptive Statistics (weighted)\n\n"
-  } else {
-    header <- "# Descriptive Statistics\n\n"
-  }
+  header <- paste0("# ", .sample_caption(x), "\n\n")
 
   if (layout == "vertical") {
     x <- datawizard::data_transpose(x, colnames = TRUE, rownames = "Groups")
@@ -671,11 +723,7 @@ print.report_sample <- function(x, layout = "horizontal", ...) {
 #' @export
 print_html.report_sample <- function(x, layout = "horizontal", ...) {
   layout <- match.arg(layout, choices = c("horizontal", "vertical"))
-  if (isTRUE(attributes(x)$weighted)) {
-    caption <- "Descriptive Statistics (weighted)"
-  } else {
-    caption <- "Descriptive Statistics"
-  }
+  caption <- .sample_caption(x)
   if (layout == "vertical") {
     x <- datawizard::data_transpose(x, colnames = TRUE, rownames = "Groups")
   }
@@ -685,11 +733,7 @@ print_html.report_sample <- function(x, layout = "horizontal", ...) {
 #' @export
 print_md.report_sample <- function(x, layout = "horizontal", ...) {
   layout <- match.arg(layout, choices = c("horizontal", "vertical"))
-  if (isTRUE(attributes(x)$weighted)) {
-    caption <- "Descriptive Statistics (weighted)"
-  } else {
-    caption <- "Descriptive Statistics"
-  }
+  caption <- .sample_caption(x)
   if (layout == "vertical") {
     x <- datawizard::data_transpose(x, colnames = TRUE, rownames = "Groups")
   }

@@ -328,6 +328,41 @@ test_that("report_sample, print vertical", {
   expect_snapshot(variant = "windows", print(out, layout = "vertical"))
 })
 
+test_that("report_sample detail_indices = FALSE moves the indices to the caption (#411)", {
+  x <- report_sample(
+    iris,
+    select = c("Sepal.Length", "Petal.Length", "Species"),
+    detail_indices = FALSE
+  )
+  expect_identical(
+    x$Variable,
+    c("Sepal.Length", "Petal.Length", "Species [setosa]", "Species [versicolor]", "Species [virginica]")
+  )
+  expect_identical(
+    attributes(x)$indices,
+    "Mean (SD) for numeric variables, % for levels of categorical variables"
+  )
+  expect_match(
+    paste(capture.output(print_md(x)), collapse = "
+"),
+    "Mean (SD) for numeric variables",
+    fixed = TRUE
+  )
+  x <- report_sample(iris, select = "Sepal.Length", centrality = "median", detail_indices = FALSE)
+  expect_identical(attributes(x)$indices, "Median (MAD) for numeric variables")
+
+  x <- report_sample(iris, select = c("Sepal.Length", "Species"))
+  expect_identical(x$Variable[1], "Mean Sepal.Length (SD)")
+  expect_null(attributes(x)$indices)
+})
+
+test_that("report_sample detail_indices = FALSE sets no indices attribute without matches (#411)", {
+  out <- data.frame(Variable = c("a", "b"), Mean = c("1", "2"))
+  out <- report:::.remove_sample_indices(out, "mean", FALSE)
+  expect_null(attributes(out)$indices)
+})
+
+
 test_that("report_sample, logical columns", {
   d <- data.frame(
     l = c(TRUE, FALSE, NA, TRUE),
@@ -361,4 +396,21 @@ test_that("corrected logical proportions retain undefined intervals for missing 
   expect_length(corrected[["missing (n=2)"]], 1L)
   expect_identical(corrected[["missing (n=2)"]], ordinary[["missing (n=2)"]])
   expect_match(corrected[["observed (n=2)"]], "50.0 [", fixed = TRUE)
+})
+
+test_that("print.report_sample shows the caption of detail_indices = FALSE (#411)", {
+  x <- report_sample(
+    iris,
+    select = c("Sepal.Length", "Species"),
+    detail_indices = FALSE
+  )
+  out <- paste(capture.output(print(x)), collapse = "\n")
+  expect_match(
+    out,
+    "# Descriptive Statistics: Mean (SD) for numeric variables",
+    fixed = TRUE
+  )
+  out <- paste(capture.output(print(report_sample(iris, select = "Sepal.Length"))), collapse = "\n")
+  expect_match(out, "# Descriptive Statistics\n", fixed = TRUE)
+  expect_no_match(out, "Mean (SD) for", fixed = TRUE)
 })
