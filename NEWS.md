@@ -115,6 +115,8 @@
 
 ## Bug fixes
 
+* Reports with custom effect size rules from `effectsize::rules()` say that a custom set of rules was used. Before, the text read "labelled following  recommendations" without a name. Reports also name Cohen's (1992) rules and spell Sawilowsky's (2009) correctly (#458).
+
 * `display(format = "markdown")` for `report_table()` escapes `$` and `|` in table cells, so variable names such as `mtcars$mpg` in `cor.test()` tables are no longer rendered as inline math (#289).
 
 * `report()` and `format_model()` describe `coxph` models as Cox proportional

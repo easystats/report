@@ -136,7 +136,7 @@
     Code
       report(x, type = "cohens_h", rules = "sawilowsky2009")
     Output
-      Effect sizes were labelled following Savilowsky's (2009) recommendations.
+      Effect sizes were labelled following Sawilowsky's (2009) recommendations.
       
       The Pearson's Chi-squared test with Yates' continuity correction of
       independence between Diagnosis and Group suggests that the effect is
