@@ -56,6 +56,10 @@
 * `report()` supports `t_test()`, `wilcox_test()` and the pairwise tests of
   the rstatix package (#111).
 
+* `report()` supports `nnet::multinom()` models (#298). The text describes the
+  log odds of each response level versus the first level, and gives McFadden's
+  R2. Standardized parameters, adjusted R2, RMSE and sigma are not reported.
+
 ## Changes
 
 * New `print_md()` and `print_html()` methods for the objects returned by

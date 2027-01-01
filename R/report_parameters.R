@@ -222,6 +222,25 @@ print.report_parameters <- function(x, ...) {
     "character"
   )
 
+  # multinomial models have one set of coefficients per response level, each
+  # contrasted with the reference level (the first level of the response)
+  if (inherits(x, "multinom") && "Response" %in% colnames(params)) {
+    response <- insight::find_response(x)
+    text_output <- paste0(
+      text_output[params$Parameter],
+      " (log odds of ",
+      response,
+      " = ",
+      params$Response,
+      " versus ",
+      response,
+      " = ",
+      x$lev[1L],
+      ")"
+    )
+    names(text_output) <- params$Parameter
+  }
+
   text_output
 }
 
