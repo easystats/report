@@ -2,6 +2,10 @@
 
 ## New supported model classes
 
+* `report()`, `report_table()`, `report_text()` and the other `report_*()`
+  functions support `gamm` models from `mgcv::gamm()` by reporting their `gam`
+  element (#385).
+
 * `report()` and the other `report_*()` functions support cumulative link
   models from `ordinal::clm()` and `ordinal::clmm()` (#267).
 
