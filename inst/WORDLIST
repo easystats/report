@@ -28,6 +28,7 @@ Moher
 Montori
 Newcombe
 ORCID
+PERMANOVA
 RMarkdown
 Rhat
 rstatix
@@ -57,6 +58,7 @@ htest
 ivreg
 lmerTest
 participants’
+permutational
 pre
 randomised
 rstanarm

@@ -96,7 +96,8 @@ Suggests:
     mediation,
     RcppEigen,
     BH,
-    testthat (>= 3.2.1)
+    testthat (>= 3.2.1),
+    vegan
 VignetteBuilder:
     knitr
 Encoding: UTF-8
@@ -152,6 +153,7 @@ Collate:
     'report.survfit.R'
     'report.survreg.R'
     'report.test_performance.R'
+    'report.vegan.R'
     'report.zeroinfl.R'
     'report_ai.R'
     'report_effectsize.R'
