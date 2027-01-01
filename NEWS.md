@@ -56,6 +56,9 @@
 * `report()` supports `t_test()`, `wilcox_test()` and the pairwise tests of
   the rstatix package (#111).
 
+* `report()`, `report_table()` and `report_text()` support ARIMA models from
+  `stats::arima()` and `forecast::Arima()` (#413).
+
 ## Changes
 
 * New `print_md()` and `print_html()` methods for the objects returned by
