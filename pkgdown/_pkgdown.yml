@@ -68,6 +68,7 @@ reference:
           Functions for formatting content
       contents:
           - cite_easystats
+          - report_ttest_summary
           - format_citation
           - format_formula
           - format_model

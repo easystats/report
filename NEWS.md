@@ -81,6 +81,11 @@
   denominator degrees of freedom and p-values are reported only if available,
   which requires lmerTest.
 
+* New `report_ttest_summary()` creates a table of a `t.test()` in the layout of
+  Stata: observations, mean, standard error, standard deviation and confidence
+  interval per group, the difference, and the test statistic, degrees of freedom
+  and p-values of the three alternatives in the footer (#128).
+
 * `report()` for linear models and `estimate_contrasts` objects writes "not
   statistically significant" instead of "statistically non-significant" (#158).
 
