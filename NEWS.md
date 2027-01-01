@@ -89,6 +89,9 @@
   `"omega"` or `"epsilon"`). Non-partial omega squared was labeled "Epsilon2"
   and is now labeled "Omega2" (#108).
 
+* `report()` accepts a list of supported objects, such as the result of
+  `lapply()` over several tests, and returns the report of each element (#295).
+
 * `report()` adds `(approximate)` to the label of the effect size of a t-test
   when *effectsize* computed it from the test statistic because the data of the
   test could not be retrieved, for example for a formula test that is called
