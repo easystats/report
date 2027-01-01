@@ -115,6 +115,11 @@
 
 ## Bug fixes
 
+* Regression model reports handle tables without a bootstrap attribute (#187).
+
+* Model descriptions for univariate brms meta-analyses keep the response
+  expression from the fitted formula (#187).
+
 * `display(format = "markdown")` for `report_table()` escapes `$` and `|` in table cells, so variable names such as `mtcars$mpg` in `cor.test()` tables are no longer rendered as inline math (#289).
 
 * `report()` and `format_model()` describe `coxph` models as Cox proportional
