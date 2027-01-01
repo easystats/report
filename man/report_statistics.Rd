@@ -61,3 +61,6 @@ report_statistics(model)
 }
 \dontshow{\}) # examplesIf}
 }
+\seealso{
+\code{\link[=report_statistics.htest]{report_statistics.htest()}} for the compact \code{style = "apa"} result.
+}

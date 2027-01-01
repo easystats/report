@@ -58,6 +58,9 @@
 
 ## Changes
 
+* `report_statistics(style = "apa")` reports the test statistic, degrees of
+  freedom when available, and p-value from an `htest` object (#86).
+
 * New `print_md()` and `print_html()` methods for the objects returned by
   `report()`, `report_text()`, `report_parameters()` and other text elements.
   They return Markdown or HTML for use in R Markdown and Quarto documents (#91).

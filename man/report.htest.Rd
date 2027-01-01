@@ -17,7 +17,7 @@
 
 \method{report_table}{htest}(x, ...)
 
-\method{report_statistics}{htest}(x, table = NULL, ...)
+\method{report_statistics}{htest}(x, table = NULL, ..., style = c("full", "apa"))
 
 \method{report_parameters}{htest}(x, table = NULL, ...)
 
@@ -33,6 +33,10 @@
 \item{...}{Arguments passed to or from other methods.}
 
 \item{table}{Provide the output of \code{report_table()} to avoid its re-computation.}
+
+\item{style}{For \code{report_statistics()}, \code{"full"} (default) produces the usual
+statistics report. Use \code{"apa"} for a compact result with the stored test
+statistic, degrees of freedom when available, and p-value.}
 
 \item{effectsize}{Provide the output of \code{report_effectsize()} to avoid
 its re-computation.}
@@ -62,6 +66,7 @@ report(t.test(iris$Sepal.Width, iris$Sepal.Length, var.equal = TRUE))
 report(t.test(mtcars$mpg ~ mtcars$vs))
 report(t.test(mtcars$mpg, mtcars$vs, paired = TRUE), verbose = FALSE)
 report(t.test(iris$Sepal.Width, mu = 1))
+report_statistics(t.test(iris$Sepal.Width, mu = 1), style = "apa")
 
 # Correlations
 report(cor.test(iris$Sepal.Width, iris$Sepal.Length))

@@ -10,6 +10,7 @@
 #' @inheritParams as.report
 #'
 #' @return An object of class [report_statistics()].
+#' @seealso [report_statistics.htest()] for the compact `style = "apa"` result.
 #'
 #' @examples
 #' \donttest{
