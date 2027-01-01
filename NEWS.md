@@ -58,6 +58,10 @@
 
 ## Changes
 
+* `report()`, `report_text()` and `report_performance()` gain the optional
+  `include_icc` argument. It adds the adjusted intraclass correlation coefficient
+  from `performance::icc()` to the performance text of mixed models (#14).
+
 * New `print_md()` and `print_html()` methods for the objects returned by
   `report()`, `report_text()`, `report_parameters()` and other text elements.
   They return Markdown or HTML for use in R Markdown and Quarto documents (#91).
