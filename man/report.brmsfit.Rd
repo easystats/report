@@ -5,12 +5,17 @@
 \alias{report_effectsize.brmsfit}
 \title{Reporting Bayesian Models from brms}
 \usage{
-\method{report}{brmsfit}(x, ...)
+\method{report}{brmsfit}(x, metrics = "all", ...)
 
 \method{report_effectsize}{brmsfit}(x, effectsize_method = "basic", ...)
 }
 \arguments{
 \item{x}{Object of class \code{lm} or \code{glm}.}
+
+\item{metrics}{Character vector of performance indices passed to
+\code{\link[performance:model_performance]{performance::model_performance()}}, for example \code{c("R2", "SIGMA")}.
+The default \code{"all"} computes LOO, WAIC and Bayesian R2, which takes
+minutes for large models. A subset of metrics reduces the run time.}
 
 \item{...}{Arguments passed to or from other methods.}
 

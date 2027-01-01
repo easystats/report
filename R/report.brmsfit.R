@@ -12,6 +12,10 @@
 #'   defaults to `"basic"` (faster, no refitting) instead of `"refit"` to improve
 #'   performance with large Bayesian models. See documentation for
 #'   [effectsize::effectsize()].
+#' @param metrics Character vector of performance indices passed to
+#'   [performance::model_performance()], for example `c("R2", "SIGMA")`.
+#'   The default `"all"` computes LOO, WAIC and Bayesian R2, which takes
+#'   minutes for large models. A subset of metrics reduces the run time.
 #' @inheritParams report.lm
 #' @inherit report return seealso
 #'
@@ -32,8 +36,8 @@
 #' @return An object of class [report()].
 #' @include report.lm.R report.stanreg.R report.lme4.R
 #' @export
-report.brmsfit <- function(x, ...) {
-  tbl <- report_table(x, include_effectsize = FALSE, ...)
+report.brmsfit <- function(x, metrics = "all", ...) {
+  tbl <- report_table(x, include_effectsize = FALSE, metrics = metrics, ...)
   txt <- report_text(x, table = tbl, ...)
 
   as.report(txt, table = tbl, ...)
