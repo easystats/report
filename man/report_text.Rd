@@ -2,9 +2,12 @@
 % Please edit documentation in R/report_text.R
 \name{report_text}
 \alias{report_text}
+\alias{print.report_text}
 \title{Report a textual description of an object}
 \usage{
 report_text(x, table = NULL, ...)
+
+\method{print}{report_text}(x, width = NULL, ..., highlight = getOption("report_highlight", FALSE))
 }
 \arguments{
 \item{x}{The R object that you want to report (see list of of supported
@@ -14,6 +17,17 @@ objects above).}
 will run it.}
 
 \item{...}{Arguments passed to or from other methods.}
+
+\item{width}{Width of the printed text, passed to
+\code{\link[datawizard:text_format]{datawizard::text_format()}}.}
+
+\item{highlight}{Logical or character. If \code{TRUE}, the parenthesized
+statistics in the console output, such as \verb{(beta = 0.50, 95\% CI [0.2, 0.8], p < .001)}, are printed in color. A character value sets the color, for
+example \code{"red"} (see \code{\link[insight:print_color]{insight::print_color()}} for supported colors).
+\code{TRUE} uses \code{"cyan"}. Defaults to \code{getOption("report_highlight", FALSE)}.
+The text is printed without color if the console does not support ANSI
+colors. The color does not change the text, the line breaks or the
+result of \code{as.character()}.}
 }
 \value{
 An object of class \code{\link[=report_text]{report_text()}}.
@@ -22,6 +36,13 @@ An object of class \code{\link[=report_text]{report_text()}}.
 Creates text containing a description of the parameters of R objects (see
 list of supported objects in \code{\link[=report]{report()}}).
 }
+\section{Highlighting statistics}{
+
+\code{print()} marks the statistics of a report in color when \code{highlight = TRUE}
+or \code{options(report_highlight = TRUE)} is set. Bold, italic and other
+formatting is not supported. Use \code{\link[=as.character]{as.character()}} to get the plain text.
+}
+
 \examples{
 library(report)
 

@@ -62,6 +62,11 @@
   `report()`, `report_text()`, `report_parameters()` and other text elements.
   They return Markdown or HTML for use in R Markdown and Quarto documents (#91).
 
+* `print()` for `report_text()` objects gains the argument `highlight` (default
+  `getOption("report_highlight", FALSE)`). With `highlight = TRUE` or a color
+  name, the parenthesized statistics are printed in color in consoles that
+  support ANSI colors. The default output is unchanged (#7).
+
 * `report_sample()` gains the argument `test` (default `FALSE`). With `by`,
   `test = TRUE` adds a column `p` with the p-value of a group test per
   variable: Welch t-test or Welch one-way ANOVA for numeric variables with
