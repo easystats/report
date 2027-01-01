@@ -8,6 +8,8 @@
 #' @param include_diagnostic If `FALSE`, won't include diagnostic related
 #'   indices for Bayesian models (ESS, Rhat).
 #' @param include_intercept If `FALSE`, won't include the intercept.
+#' @param compute_effectsize If `FALSE`, `report_info()` does not compute
+#'   standardized parameters when `effectsize` is `NULL`.
 #' @param effectsize_method See documentation for
 #'   [effectsize::effectsize()]. For non-Gaussian models such as Poisson and
 #'   logistic regression, standardization leaves the response on its original
@@ -68,7 +70,16 @@ report.lm <- function(
     effectsize_method = effectsize_method,
     ...
   )
-  result_text <- report_text(x, table = result_table, ...)
+  if (isFALSE(include_effectsize)) {
+    result_text <- report_text(
+      x,
+      table = result_table,
+      include_effectsize = FALSE,
+      ...
+    )
+  } else {
+    result_text <- report_text(x, table = result_table, ...)
+  }
 
   as.report(result_text, table = result_table, ...)
 }
@@ -270,7 +281,11 @@ report_statistics.lm <- function(
   ...
 ) {
   if (is.null(table)) {
-    params_table <- report_table(x, ...)
+    params_table <- report_table(
+      x,
+      include_effectsize = include_effectsize,
+      ...
+    )
   } else {
     params_table <- table
   }
@@ -753,9 +768,14 @@ report_info.lm <- function(
   effectsize = NULL,
   include_effectsize = FALSE,
   parameters = NULL,
+  compute_effectsize = TRUE,
   ...
 ) {
-  if (is.null(effectsize) && !.skip_intercept_only_refit(x, ...)) {
+  if (
+    is.null(effectsize) &&
+      compute_effectsize &&
+      !.skip_intercept_only_refit(x, ...)
+  ) {
     effectsize <- report_effectsize(x, ...)
   }
 
@@ -766,7 +786,11 @@ report_info.lm <- function(
   )
 
   if (is.null(parameters)) {
-    parameters <- report_parameters(x, ...)
+    parameters <- report_parameters(
+      x,
+      include_effectsize = compute_effectsize,
+      ...
+    )
   }
   if (inherits(parameters, "report_parameters")) {
     att <- attributes(attributes(parameters)$table)
@@ -843,6 +867,7 @@ report_text.lm <- function(x, table = NULL, ...) {
     x,
     effectsize = attributes(params)$effectsize,
     parameters = params,
+    compute_effectsize = !isFALSE(list(...)$include_effectsize),
     ...
   )
   model <- report_model(x, table = report_table_data, ...)
