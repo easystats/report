@@ -108,6 +108,10 @@
   "ordinal probit" models, instead of "logistic" or "probit" models (@jmgirard,
   #616).
 
+* `report_statistics()` and `report_parameters()` for regression models gain the
+  argument `include_ci`. `include_ci = FALSE` omits the intervals of the
+  estimates, e.g., `beta = 1.2, t(30) = 4.5, p < .001` (#196).
+
 * Hypothesis-test reports now label one-sided confidence intervals (#205, #199).
 
 * `report()` now includes the instruments in the formula it prints for `ivreg`
