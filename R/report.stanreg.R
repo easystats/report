@@ -116,6 +116,8 @@ report_parameters.stanreg <- function(
 
   # Parameters' names
   param_text <- .parameters_starting_text(x, params)
+  # `sexit()` has no rows for parameters such as sigma
+  param_text <- param_text[names(param_text) %in% params$Parameter]
 
   # Replace parameters names
   for (i in seq_along(param_text)) {

@@ -30,6 +30,7 @@ Newcombe
 ORCID
 RMarkdown
 Rhat
+rOpenSci
 rstatix
 SDs
 SEXIT
@@ -46,6 +47,7 @@ anova
 bayestestR
 brms
 chen
+codecov
 eXistence
 easystats
 effectsize
