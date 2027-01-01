@@ -56,6 +56,12 @@
 * `report()` supports `t_test()`, `wilcox_test()` and the pairwise tests of
   the rstatix package (#111).
 
+* `report()` supports quantile regression models fitted with `quantreg::rq()`
+  for one quantile (#412, #157). The text names tau and the algorithm, uses the
+  "nid" standard errors of `parameters::model_parameters()`, and gives the
+  pseudo R2 of Koenker and Machado (1999). RMSE and sigma are not reported.
+  Models with several quantiles (`rqs`) are not supported.
+
 ## Changes
 
 * New `print_md()` and `print_html()` methods for the objects returned by
