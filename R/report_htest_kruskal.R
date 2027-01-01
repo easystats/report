@@ -119,20 +119,14 @@
 
 .report_parameters_kruskal <- function(table, stats, effsize, ...) {
   text_full <- paste0(
-    "statistically ",
-    effectsize::interpret_p(table$p, rules = "default"),
-    ", and ",
-    attributes(effsize)$interpretation,
+    .sig_and(table$p, attributes(effsize)$interpretation),
     " (",
     paste0("Kruskal-Wallis ", stats),
     ")"
   )
 
   text_short <- paste0(
-    "statistically ",
-    effectsize::interpret_p(table$p, rules = "default"),
-    ", and ",
-    attributes(effsize)$interpretation,
+    .sig_and(table$p, attributes(effsize)$interpretation),
     " (",
     paste0("Kruskal-Wallis ", summary(stats)),
     ")"

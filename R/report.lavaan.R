@@ -105,15 +105,18 @@ report_performance.lavaan <- function(x, table = NULL, ...) {
   # Chi2
   text_chi2 <- ""
   if (all(c("p_Chi2", "Chi2", "Chi2_df") %in% names(performance))) {
-    sig <- "significantly"
+    sig <- "is significantly different from"
     if (performance$p_Chi2 > 0.05) {
-      sig <- "not significantly"
+      sig <- "is not significantly different from"
+    }
+    if (!.interpret_p_enabled()) {
+      sig <- "was compared with"
     }
     text_chi2 <- paste0(
       text_chi2,
-      "The model is ",
+      "The model ",
       sig,
-      " different from a baseline model (Chi2(",
+      " a baseline model (Chi2(",
       insight::format_value(performance$Chi2_df, protect_integers = TRUE),
       ") = ",
       insight::format_value(performance$Chi2),

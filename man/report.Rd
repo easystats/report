@@ -58,6 +58,18 @@ intermediate steps are accessible (depending on the object) via specific
 functions (e.g., \code{report_parameters}).
 }
 
+\subsection{Wording of p-values}{
+By default, texts describe p-values as "statistically significant" or
+"statistically non-significant" (threshold 0.05). Setting
+\code{options(report_interpret_p = FALSE)} removes this wording from the texts of
+linear models, ANOVAs,
+\code{htest} objects (t-tests, correlations, chi-squared, Fisher, Friedman,
+Kruskal-Wallis and Wilcoxon tests), the R2 sentence of performance reports
+and \code{lavaan} models. The p-values stay in the reported statistics, e.g.,
+"The effect of wt is negative (beta = -5.34, t(30) = -9.56, p < .001)".
+Texts of \code{estimate_contrasts} objects are not affected.
+}
+
 \subsection{Output}{
 
 The \code{report()} function generates a report-object that contain in itself
