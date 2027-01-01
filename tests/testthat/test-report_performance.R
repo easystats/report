@@ -138,3 +138,29 @@ test_that("report_performance Bayesian 2)", {
     report_performance(x7)
   )
 })
+
+test_that("report_performance() names the F-test with explicit_test (#381)", {
+  model <- lm(Sepal.Length ~ Petal.Length * Species, data = iris)
+  default <- as.character(report_performance(model))
+  expect_match(default, "explains a statistically significant and substantial", fixed = TRUE)
+
+  explicit <- as.character(report_performance(model, explicit_test = TRUE))
+  expect_match(
+    explicit,
+    "The model explains a substantial proportion of variance (R2 = 0.84, adj. R2 = 0.83). The F-test",
+    fixed = TRUE
+  )
+  expect_match(
+    explicit,
+    "The F-test of the model against an intercept-only model is statistically significant (F(5, 144) = 151.71, p < .001)",
+    fixed = TRUE
+  )
+  expect_false(grepl("statistically significant and", explicit, fixed = TRUE))
+
+  # forwarded by report_text()
+  expect_match(
+    as.character(report_text(model, explicit_test = TRUE)),
+    "intercept-only model",
+    fixed = TRUE
+  )
+})

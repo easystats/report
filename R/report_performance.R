@@ -83,7 +83,8 @@ print.report_performance <- print.report_text
 # Utils -------------------------------------------------------------------
 
 #' @keywords internal
-.text_r2 <- function(x, info, performance, ...) {
+.text_r2 <- function(x, info, performance, explicit_test = FALSE, ...) {
+  f_sentence <- NULL
   r2_text <- ""
   text_full <- ""
 
@@ -104,14 +105,8 @@ print.report_performance <- print.report_text
 
     # Frequentist
     if (all(c("p", "df", "df_residual") %in% names(r2))) {
-      text_full <- paste0(
-        "The model explains a statistically ",
-        effectsize::interpret_p(r2$p),
-        " and ",
-        effectsize::interpret_r2(performance$R2, ...),
-        " proportion of variance (R2 = ",
-        insight::format_value(performance$R2),
-        ", F(",
+      f_text <- paste0(
+        "F(",
         insight::format_value(r2$df, protect_integers = TRUE),
         ", ",
         insight::format_value(r2$df_residual, protect_integers = TRUE),
@@ -120,6 +115,39 @@ print.report_performance <- print.report_text
         ", ",
         insight::format_p(r2$p)
       )
+      if (explicit_test) {
+        # state which test the p-value belongs to
+        text_full <- paste0(
+          "The model explains a ",
+          effectsize::interpret_r2(performance$R2, ...),
+          " proportion of variance (R2 = ",
+          insight::format_value(performance$R2)
+        )
+        f_sentence <- paste0(
+          "The F-test of the model against an intercept-only model is ",
+          "statistically ",
+          sub(
+            "not significant",
+            "non-significant",
+            effectsize::interpret_p(r2$p),
+            fixed = TRUE
+          ),
+          " (",
+          f_text,
+          ")"
+        )
+      } else {
+        text_full <- paste0(
+          "The model explains a statistically ",
+          effectsize::interpret_p(r2$p),
+          " and ",
+          effectsize::interpret_r2(performance$R2, ...),
+          " proportion of variance (R2 = ",
+          insight::format_value(performance$R2),
+          ", ",
+          f_text
+        )
+      }
     } else {
       text_full <- r2_text
     }
@@ -157,6 +185,10 @@ print.report_performance <- print.report_text
         r2_text <- paste0(r2_text, ")")
       }
     }
+  }
+
+  if (!is.null(f_sentence)) {
+    text_full <- paste0(text_full, ". ", f_sentence)
   }
 
   # Tjur's R2
