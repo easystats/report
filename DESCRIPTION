@@ -96,6 +96,8 @@ Suggests:
     mediation,
     RcppEigen,
     BH,
+    parsnip,
+    workflows,
     testthat (>= 3.2.1)
 VignetteBuilder:
     knitr
@@ -146,6 +148,7 @@ Collate:
     'report.lavaan.R'
     'report.lme.R'
     'report.mediate.R'
+    'report.model_fit.R'
     'report.numeric.R'
     'report.rstatix_test.R'
     'report.sessionInfo.R'
