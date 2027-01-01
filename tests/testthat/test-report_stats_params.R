@@ -119,3 +119,40 @@ test_that("report_parameters methods work", {
   # Test print
   expect_output(print(result), "Test parameters")
 })
+
+test_that("report_performance() can report sigma as is (#100)", {
+  model <- lm(mpg ~ wt, data = mtcars)
+  residual_sd <- stats::sigma(model)
+  sigma_sentence <- paste0(
+    "The residual standard deviation (sigma) is ",
+    insight::format_value(residual_sd),
+    "."
+  )
+  default <- report_performance(model)
+  with_sigma <- report_performance(model, include_sigma = TRUE)
+
+  expect_identical(attr(report_table(model), "performance")$Sigma, residual_sd)
+  expect_no_match(as.character(default), "sigma", fixed = TRUE)
+  expect_no_match(as.character(report_performance(model, NULL, TRUE)), "sigma", fixed = TRUE)
+  expect_identical(
+    as.character(with_sigma),
+    paste0(as.character(default), ". ", sigma_sentence)
+  )
+  expect_identical(
+    as.character(summary(with_sigma)),
+    paste0(as.character(summary(default)), ". ", sigma_sentence)
+  )
+  expect_match(
+    as.character(report_text(model, include_sigma = TRUE)),
+    paste(sigma_sentence, "The model's intercept"),
+    fixed = TRUE
+  )
+
+  # sigma is a fixed constant for binomial models
+  model <- glm(vs ~ disp, data = mtcars, family = "binomial")
+  expect_no_match(
+    as.character(report_performance(model, include_sigma = TRUE)),
+    "sigma",
+    fixed = TRUE
+  )
+})
