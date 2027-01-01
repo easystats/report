@@ -19,6 +19,18 @@ An object of class \code{\link[=report_effectsize]{report_effectsize()}}.
 Computes, interpret and formats the effect sizes of a variety of models and
 statistical tests (see list of supported objects in \code{\link[=report]{report()}}).
 }
+\details{
+For regression models (except logistic models), standardized slopes of
+single continuous predictors are labelled with the benchmarks for \emph{r}
+(\code{\link[effectsize:interpret_r]{effectsize::interpret_r()}}, Funder's 2019 rules by default). Standardized
+slopes of the levels of a single factor, character or logical predictor are
+labelled with the benchmarks for Cohen's \emph{d}
+(\code{\link[effectsize:interpret_cohens_d]{effectsize::interpret_cohens_d()}}, Cohen's 1988 rules by default). The
+intercept, interaction terms and transformed terms are not labelled.
+These benchmarks describe zero-order effects. A standardized slope is a
+partial effect and depends on the correlations among the predictors, so the
+labels are rough guides.
+}
 \examples{
 library(report)
 
