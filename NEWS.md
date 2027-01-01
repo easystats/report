@@ -113,6 +113,11 @@
 * `report()` now includes the instruments in the formula it prints for `ivreg`
   models (#281).
 
+* New exported functions `text_long()` and `text_short()` return the detailed
+  and the short text of a report object as a plain character vector.
+  `text_short()` equals `as.character(summary(x))`. The documentation of
+  `report()` has a new section "Long and short versions" (#153).
+
 ## Bug fixes
 
 * `display(format = "markdown")` for `report_table()` escapes `$` and `|` in table cells, so variable names such as `mtcars$mpg` in `cor.test()` tables are no longer rendered as inline math (#289).

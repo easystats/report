@@ -75,6 +75,26 @@ available indices.
 Note that for some report objects, some of these representations might be
 identical.
 }
+
+\subsection{Long and short versions}{
+
+Reports store a detailed text and, where available, a short text. The short
+text is kept as the attribute \code{"summary"} of the detailed text. The
+following calls return them:
+\itemize{
+\item \strong{\code{text_long(r)}}: The detailed text as a plain character vector.
+\item \strong{\code{text_short(r)}}: The short text as a plain character vector. It equals
+\code{as.character(summary(r))}. If an object has no short text, it returns the
+detailed text.
+\item \strong{\code{summary(r)}}: The short text as a \code{report_text} object.
+\item \strong{\code{as.report_text(r, summary = TRUE)}}: The short text as a \code{report_text}
+object.
+}
+
+The two texts are created when \code{report()} runs. Printing and \code{summary()}
+select between them and do not change their content, so arguments such as
+the number of digits are set in \code{report()}.
+}
 }
 \examples{
 
