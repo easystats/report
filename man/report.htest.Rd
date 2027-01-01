@@ -44,6 +44,16 @@ An object of class \code{\link[=report]{report()}}.
 Create reports for \code{htest} objects (\code{t.test()}, \code{cor.test()},
 etc.).
 }
+\details{
+\code{report_table()} adds an \code{n_Obs} column with the number of observations
+for one-sample, paired and equal-variance two-sample t-tests, Pearson
+correlation tests, and chi-squared tests. The count follows from the test
+result and excludes observations omitted by the test. Paired tests count
+pairs. The column is omitted for other tests.
+
+For chi-squared tests, \code{report_table()} stores the original observed and
+expected counts in the \code{"observed"} and \code{"expected"} attributes.
+}
 \section{Effect sizes of tests with a formula}{
 
 Effect sizes of t-tests are computed from the data of the test. If the data

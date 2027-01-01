@@ -115,6 +115,11 @@
 
 ## Bug fixes
 
+* `report_table()` adds `n_Obs` for one-sample, paired and equal-variance
+  two-sample t-tests, Pearson correlation tests, and chi-squared tests. The
+  count follows from the test result. Chi-squared tables also carry the
+  original `"observed"` and `"expected"` counts as attributes (#365).
+
 * `display(format = "markdown")` for `report_table()` escapes `$` and `|` in table cells, so variable names such as `mtcars$mpg` in `cor.test()` tables are no longer rendered as inline math (#289).
 
 * `report()` and `format_model()` describe `coxph` models as Cox proportional
