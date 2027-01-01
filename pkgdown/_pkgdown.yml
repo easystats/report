@@ -94,6 +94,7 @@ reference:
           - report.brmsfit
           - report.compare_performance
           - report.htest
+          - report.easycorrelation
           - report.lavaan
           - report.lm
           - report.mediate
