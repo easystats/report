@@ -126,3 +126,20 @@ test_that("report.htest - unsupported tests raise an informative error", {
     )
   }
 })
+
+test_that("report_effectsize() labels the effect sizes for contingency tables", {
+  m <- as.table(rbind(c(762, 327), c(484, 239)))
+  labels <- c(
+    cramers_v = "Cramer's v",
+    tschuprows_t = "Tschuprow's t",
+    pearsons_c = "Pearson's c",
+    cohens_w = "Cohen's w",
+    cohens_h = "Cohen's h",
+    oddsratio = "Odds ratio",
+    riskratio = "Risk ratio"
+  )
+  for (type in names(labels)) {
+    out <- as.character(report_effectsize(chisq.test(m), type = type))
+    expect_match(out, paste0("[(](Adjusted )?", labels[[type]], " = [0-9.]+, 95% CI"))
+  }
+})

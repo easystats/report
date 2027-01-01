@@ -117,7 +117,7 @@
       
       The Pearson's Chi-squared test of independence between gender and party
       suggests that the effect is statistically significant, and small (chi2 = 30.07,
-      p < .001; Cohens_w = 0.10, 95% CI [0.07, 1.00])
+      p < .001; Cohen's w = 0.10, 95% CI [0.07, 1.00])
 
 ---
 
@@ -152,7 +152,7 @@
       
       The Pearson's Chi-squared test with Yates' continuity correction of
       independence between Diagnosis and Group suggests that the effect is
-      statistically significant (chi2 = 31.57, p < .001; Risk_ratio = 2.54, 95% CI
+      statistically significant (chi2 = 31.57, p < .001; Risk ratio = 2.54, 95% CI
       [1.80, 3.60])
 
 ---
