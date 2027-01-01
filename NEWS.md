@@ -58,6 +58,8 @@
 
 ## Changes
 
+* `report()` for `performance::compare_performance()` objects names the models by their `Name` column instead of their class. For ranked comparisons (`rank = TRUE`), the text names the model with the best performance score, the number of indices on which it performs best, and the differences of the other models to it. `report_statistics()` includes the information criterion weights of ranked comparisons (#21).
+
 * New `print_md()` and `print_html()` methods for the objects returned by
   `report()`, `report_text()`, `report_parameters()` and other text elements.
   They return Markdown or HTML for use in R Markdown and Quarto documents (#91).
