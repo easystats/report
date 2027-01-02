@@ -1,7 +1,7 @@
 Package: report
 Type: Package
 Title: Automated Reporting of Results and Statistical Models
-Version: 0.6.4.30
+Version: 0.6.4.31
 Authors@R:
     c(person(given = "Dominique",
              family = "Makowski",
@@ -82,6 +82,7 @@ Suggests:
     loo,
     nlme,
     ordinal,
+    psych,
     dplyr,
     Formula,
     rmarkdown,
@@ -147,6 +148,7 @@ Collate:
     'report.lme.R'
     'report.mediate.R'
     'report.numeric.R'
+    'report.parameters_efa.R'
     'report.rstatix_test.R'
     'report.sessionInfo.R'
     'report.survfit.R'
