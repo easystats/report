@@ -2,6 +2,15 @@
 
 ## New supported model classes
 
+* `report()`, `report_table()`, `report_text()`, `report_model()`,
+  `report_performance()`, and `report_parameters()` now support exploratory
+  factor analyses from `stats::factanal()`, `psych::fa()`, and
+  `parameters::factor_analysis()` (classes `factanal`, `fa`, and
+  `parameters_efa`). The text reports the extraction method, rotation, sample
+  size, variance accounted for (accounting for factor correlations under
+  oblique rotations), goodness-of-fit indices when available, and salient
+  loadings (#430).
+
 * `report()` and the other `report_*()` functions support cumulative link
   models from `ordinal::clm()` and `ordinal::clmm()` (#267).
 
