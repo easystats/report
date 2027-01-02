@@ -1,7 +1,7 @@
 Package: report
 Type: Package
 Title: Automated Reporting of Results and Statistical Models
-Version: 0.6.4.30
+Version: 0.6.4.31
 Authors@R:
     c(person(given = "Dominique",
              family = "Makowski",
@@ -84,6 +84,7 @@ Suggests:
     ordinal,
     dplyr,
     Formula,
+    forecast,
     rmarkdown,
     rstatix,
     rstanarm,
@@ -138,6 +139,7 @@ Collate:
     'report.data.frame.R'
     'report.default.R'
     'report.estimate_contrasts.R'
+    'report.ets.R'
     'report.factor.R'
     'report.geeglm.R'
     'report.glm.R'

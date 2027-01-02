@@ -95,6 +95,7 @@ reference:
           - report.compare_performance
           - report.htest
           - report.lavaan
+          - report.ets
           - report.lm
           - report.mediate
           - report.stanreg
