@@ -8,6 +8,7 @@
 #'  - [Correlations and t-tests][report.htest] (`htest`)
 #'  - [ANOVAs][report.aov] (`aov, anova, aovlist, ...`)
 #'  - [Tukey post-hoc comparisons][report.TukeyHSD] (`TukeyHSD`)
+#'  - [Exponential smoothing models][report.ets] (`ets`, ETS-based `forecast`)
 #'  - [Regression models][report.lm] (`glm, lm, ...`)
 #'  - [Mixed models][report.lm] (`glmer, lmer, glmmTMB, ...`)
 #'  - [Bayesian models][report.stanreg] (`stanreg, brms...`)

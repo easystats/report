@@ -2,6 +2,12 @@
 
 ## New supported model classes
 
+* `report()`, `report_table()` and `report_text()` now support exponential
+  smoothing state space models from `forecast::ets()` and ETS-based
+  forecast objects, including `ses()`, `holt()`, and `hw()`. Reports include
+  smoothing parameters, initial states, available fit indices and an optional
+  unadjusted Ljung-Box residual diagnostic (#413).
+
 * `report()` and the other `report_*()` functions support cumulative link
   models from `ordinal::clm()` and `ordinal::clmm()` (#267).
 
